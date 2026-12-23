@@ -811,7 +811,7 @@ function buildReading(L, topic, dateStr, f, salt, profile = {}, question = '') {
     };
   }).filter(item => item.meaning).map(item => ({
     ...item,
-    meaning: bank.topicReadings?.[topic]?.[item.key] || item.meaning
+    meaning: bank.topicReadings?.[readingTopic]?.[item.key] || item.meaning
   }));
 
   const hash = value => Array.from(String(value || '')).reduce(
@@ -841,25 +841,20 @@ function buildReading(L, topic, dateStr, f, salt, profile = {}, question = '') {
         cls: 'trait',
         focus: dailyReadings[0].focus
       });
+      const dailyFocus = bank.dailyReadingIntro || (isEnglish ? 'A traditional symbolic reading suggests:' : 'Theo lối đọc biểu tượng dân gian:');
       paras.push({
-        text: isEnglish
-          ? 'In traditional face-reading folklore, these features are associated with ' + meaningText(dailyReadings) + '.'
-          : 'Theo lối luận tướng dân gian, những nét này gợi ' + meaningText(dailyReadings) + '.',
+        text: dailyFocus + ' ' + meaningText(dailyReadings),
         cls: 'close',
         focus: dailyReadings[0].focus
       });
     } else {
       paras.push({
         text: isEnglish
-          ? 'The facial details are not stable enough for a specific reading today; I will not invent one.'
+          ? 'The facial details are not stable enough for a specific symbolic reflection today; I will not invent one.'
           : 'Hôm nay các nét khuôn mặt chưa đủ ổn định để luận riêng. Ta không tự ý đoán thêm.',
         cls: 'trait',
         focus: 'face'
       });
-    }
-    if (dailyReadings.length) {
-      const dailyFocus = bank.dailyReadingIntro || (isEnglish ? 'A traditional symbolic reading suggests:' : 'Theo lối đọc biểu tượng dân gian:');
-      paras.push({ text: dailyFocus + ' ' + meaningText(dailyReadings), cls: 'close', focus: dailyReadings[0].focus });
     }
   } else if (readingTopic === 'chung') {
     // A general question receives a compact overview, not topic-specific fortune filler.
