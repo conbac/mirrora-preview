@@ -773,49 +773,157 @@ function buildFeatureReading(L, feature, f, confidence, question = '') {
   return {paras,topic,name:feature.title,closing:character,cardText:paras.map(p=>p.text).join(' ').slice(0,330),speech:paras.map(p=>p.text).join(' '),focused:true};
 }
 function buildReading(L, topic, dateStr, f, salt, profile = {}, question = '') {
-  const name = TOPIC_NAME[topic] || TOPIC_NAME.chung;
   const confidence = confidenceFor(L, window.__gtSamples || []);
   const detectedFeature = question ? detectFeatureQuestion(question) : null;
-  const feature = detectedFeature ? { ...detectedFeature, title: activeReadingContent?.featureNames?.[detectedFeature.id] || detectedFeature.title } : null;
-  if (feature) return buildFeatureReading(L, feature, f, confidence);
-  const labels = {
-    thirds:'tam đình',spacing:'khoảng cách đôi mắt',open:'ánh mắt',slant:'đuôi mắt',
-    browGap:'khoảng mày mắt',browShape:'dáng lông mày',browLen:'chiều dài lông mày',
-    glabella:'ấn đường',noseW:'cánh mũi',noseL:'sống mũi',mouthW:'khuôn miệng',
-    lip:'đôi môi',smile:'khóe miệng',jaw:'cằm và đường hàm',shape:'dáng khuôn mặt'
-  };
-  let selected = TRAITS.filter(t =>
-    (profile.focusKeys.length ? profile.focusKeys.includes(t.key) :
-      (topic==='chung' || topic==='nay' || t.tags.includes(topic))) &&
+  const feature = detectedFeature ? {
+    ...detectedFeature,
+    title: activeReadingContent?.featureNames?.[detectedFeature.id] || detectedFeature.title
+  } : null;
+
+  // A question about a named facial feature must be answered by that feature,
+  // and the original question must reach the feature-reading function.
+  if (feature) return buildFeatureReading(L, feature, f, confidence, question);
+
+  const isEnglish = activeReadingContent?.locale === 'en';
+  const bank = activeReadingContent || {};
+  const traits = TRAITS.filter(t =>
+    (profile.focusKeys?.length ? profile.focusKeys.includes(t.key) :
+      (topic === 'chung' || topic === 'nay' || t.tags.includes(topic))) &&
     FEATURE_OBS[t.key] && FEATURE_OBS[t.key][L[t.key]] &&
     (confidence[t.key] ?? 0) >= 0.68
   );
-  if (profile.focusKeys.length) selected=selected.filter(t=>profile.focusKeys.includes(t.key));
-  selected=selected.slice(0,3);
-  const shapeText=OPEN[L.shape]||OPEN.mix;
-  const readings=selected.map(t=>{
-    const line=t.lines[L[t.key]]||'', p=line.indexOf(': ');
-    return {key:t.key,focus:t.focus||'face',
-      observation:p>=0?line.slice(0,p).replace(/\\s*\\([^)]*\\)\\s*/g,' ').trim():line,
-      meaning:p>=0?line.slice(p+2).trim():line};
-  }).filter(t=>t.meaning);
-  const paras=[];
-  paras.push({text:activeReadingContent ? activeReadingContent.phrases.generalIntro : 'Để ta nhìn sâu hơn… ánh gương đã hiện ra vài nét đáng chú ý trên khuôn mặt ngươi.',focus:'face'});
-  if(readings.length){
-    paras.push({text:activeReadingContent ? activeReadingContent.phrases.generalCharacter.replace('{shape}',shapeText).replace('{observations}',readings.map(t=>t.observation.toLowerCase()).join('; ')).replace('{meanings}',readings.map(t=>t.meaning.replace(/\.$/,'')).join('; ')) : 'Về căn tính, '+shapeText+' Những nét '+readings.map(t=>t.observation.toLowerCase()).join('; ')+' càng gợi hình ảnh một người '+readings.map(t=>t.meaning.replace(/\.$/,'')).join('; ')+'. Ngươi có sở trường riêng, nhưng cũng dễ vướng vào mặt trái của chính nó.',cls:'trait',focus:readings[0].focus});
-  ;
+
+  const readings = traits.map(t => {
+    const line = t.lines[L[t.key]] || '';
+    const split = line.indexOf(': ');
+    return {
+      key: t.key,
+      focus: t.focus || 'face',
+      observation: split >= 0
+        ? line.slice(0, split).replace(/\\s*\\([^)]*\\)\\s*/g, ' ').trim()
+        : line,
+      meaning: split >= 0 ? line.slice(split + 2).trim() : line
+    };
+  }).filter(item => item.meaning);
+
+  const hash = value => Array.from(String(value || '')).reduce(
+    (sum, char) => (sum * 31 + char.charCodeAt(0)) >>> 0, 7
+  );
+  const seed = hash(String(question) + '|' + String(dateStr) + '|' + String(salt));
+  const chooseRelevant = (items, count) => {
+    if (!items.length) return [];
+    const offset = seed % items.length;
+    const rotated = items.slice(offset).concat(items.slice(0, offset));
+    return rotated.slice(0, Math.min(count, rotated.length));
+  };
+  const shapeText = OPEN[L.shape] || OPEN.mix;
+  const observedText = items => items.map(item => item.observation.toLowerCase()).join('; ');
+  const meaningText = items => items.map(item => item.meaning.replace(/[.]$/, '')).join('; ');
+  const paras = [];
+
+  // "Today" is its own daily reading: one or two detected features plus
+  // one short daily prompt. It is not a full face/fate report.
+  if (topic === 'nay') {
+    const dailyReadings = chooseRelevant(readings, 2);
+    if (dailyReadings.length) {
+      paras.push({
+        text: isEnglish
+          ? 'Today, the mirror notices: ' + observedText(dailyReadings) + '.'
+          : 'Hôm nay, ánh gương ghi nhận: ' + observedText(dailyReadings) + '.',
+        cls: 'trait',
+        focus: dailyReadings[0].focus
+      });
+      paras.push({
+        text: isEnglish
+          ? 'In traditional face-reading folklore, these features are associated with ' + meaningText(dailyReadings) + '.'
+          : 'Theo lối luận tướng dân gian, những nét này gợi ' + meaningText(dailyReadings) + '.',
+        cls: 'close',
+        focus: dailyReadings[0].focus
+      });
+    } else {
+      paras.push({
+        text: isEnglish
+          ? 'The facial details are not stable enough for a specific reading today; I will not invent one.'
+          : 'Hôm nay các nét khuôn mặt chưa đủ ổn định để luận riêng. Ta không tự ý đoán thêm.',
+        cls: 'trait',
+        focus: 'face'
+      });
+    }
+    const dailyBank = bank.close?.nay || [];
+    if (dailyBank.length) {
+      paras.push({ text: dailyBank[seed % dailyBank.length], cls: 'close', focus: 'face' });
+    }
+  } else if (topic === 'chung') {
+    // A general question receives a compact overview, not topic-specific fortune filler.
+    const overview = chooseRelevant(readings, 2);
+    paras.push({
+      text: isEnglish
+        ? 'Looking at your overall face shape: ' + shapeText
+        : 'Xét tổng thể, ' + shapeText,
+      cls: 'trait',
+      focus: 'face'
+    });
+    if (overview.length) {
+      paras.push({
+        text: isEnglish
+          ? 'The clearest detected details are ' + observedText(overview) + '. In traditional folklore, they are associated with ' + meaningText(overview) + '.'
+          : 'Những nét nổi bật được nhận diện là ' + observedText(overview) + '. Theo quan niệm nhân tướng học dân gian, chúng gợi ' + meaningText(overview) + '.',
+        cls: 'close',
+        focus: overview[0].focus
+      });
+    } else {
+      paras.push({
+        text: isEnglish
+          ? 'There is not enough stable detail for a deeper reading of individual features.'
+          : 'Chưa có đủ dữ liệu ổn định để luận sâu từng bộ phận trên khuôn mặt.',
+        cls: 'close',
+        focus: 'face'
+      });
+    }
   } else {
-    paras.push({text:activeReadingContent ? activeReadingContent.phrases.generalCharacterNoTraits.replace('{shape}',shapeText) : 'Dáng mặt '+shapeText+' Ta chưa có đủ nét ổn định để luận sâu từng cung; hãy xem lời này như tấm gương soi lại bản tính và lựa chọn của ngươi.',cls:'trait',focus:'face'});
-  ;
+    // Each life topic draws only on facial traits tagged for that topic.
+    // Rotate the relevant evidence using the question itself, so distinct
+    // questions do not always receive the same fixed paragraph sequence.
+    const relevant = chooseRelevant(readings, 2);
+    const topicLabels = isEnglish
+      ? { tinh:'relationships', nghiep:'career', tai:'finances', binh:'peace of mind' }
+      : { tinh:'tình duyên', nghiep:'sự nghiệp', tai:'tài lộc', binh:'bình an' };
+    const topicLabel = topicLabels[topic] || (isEnglish ? 'your question' : 'điều ngươi hỏi');
+    if (relevant.length) {
+      paras.push({
+        text: isEnglish
+          ? 'For ' + topicLabel + ', the mirror has identified: ' + observedText(relevant) + '.'
+          : 'Xét về ' + topicLabel + ', gương nhận diện: ' + observedText(relevant) + '.',
+        cls: 'trait',
+        focus: relevant[0].focus
+      });
+      paras.push({
+        text: isEnglish
+          ? 'In traditional face-reading folklore, these details are associated with ' + meaningText(relevant) + '.'
+          : 'Theo quan niệm nhân tướng học dân gian, những nét này gợi ' + meaningText(relevant) + '.',
+        cls: 'close',
+        focus: relevant[0].focus
+      });
+    } else {
+      paras.push({
+        text: isEnglish
+          ? 'I do not yet have stable facial details related to ' + topicLabel + '. I will not fill the gap with a generic prediction.'
+          : 'Ta chưa nhận diện đủ nét ổn định liên quan đến ' + topicLabel + '. Ta sẽ không lấp chỗ trống bằng một lời phán chung chung.',
+        cls: 'trait',
+        focus: 'face'
+      });
+    }
   }
-  const fortune = activeReadingContent ? (activeReadingContent.phrases.fortune[L.shape] || activeReadingContent.phrases.fortune.mix) : ({moc:'Wood favors learning and long-range vision; steady effort matters more than changing direction too quickly.',kim:'Metal favors discipline and trust; flexibility keeps cooperation possible.',tho:'Earth favors patience and accumulation; build solid foundations and avoid rushing.',thuy:'Water favors adaptability and connection; keep a clear goal amid changing opportunities.',hoa:'Fire favors initiative and bold action; restraint protects what you build.',heart:'This face shape is traditionally linked with sensitivity and insight; turn ideas into action.',mix:'A balanced face shape is associated with adaptability and steady progress.'}[L.shape] || 'A balanced path favors strong foundations, good timing, and persistence.');
-  let period = activeReadingContent ? (activeReadingContent.phrases.period[L.thirds] || activeReadingContent.phrases.period.B) : (L.thirds==='U'?'The upper third is traditionally linked with early learning and exploration.':L.thirds==='M'?'The middle third is traditionally linked with building skills and achievement.':L.thirds==='L'?'The lower third is traditionally linked with lasting foundations and responsibility.':'Balanced facial thirds suggest a steady, step-by-step path.');
-  paras.push({text:'On your path: '+fortune+' '+period,cls:'trait',focus:'face'});
-  const topicText = activeReadingContent ? (activeReadingContent.phrases.topic[topic] || activeReadingContent.phrases.topic.chung) : 'The way you live is what writes the next chapter.';
-  paras.push({text:topicText,cls:'close',focus:'face'});
-  const challenge = activeReadingContent ? (activeReadingContent.phrases.challenge[L.shape] || activeReadingContent.phrases.challenge.mix) : 'Stay grounded, choose a clear direction, and keep going.';
-  paras.push({text:activeReadingContent ? activeReadingContent.phrases.closing.replace('{challenge}',challenge) : challenge,cls:'close',focus:'face'});
-  return {paras,topic,name,closing:paras[paras.length-1].text,cardText:paras.map(p=>p.text).join(' ').slice(0,330)};
+
+  const speech = paras.map(p => p.text).join(' ');
+  return {
+    paras,
+    topic,
+    name: TOPIC_NAME[topic] || TOPIC_NAME.chung,
+    closing: paras[paras.length - 1]?.text || '',
+    cardText: speech.slice(0, 330),
+    speech
+  };
 }
 
 /*PURE:END*/
