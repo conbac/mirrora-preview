@@ -793,7 +793,11 @@ function buildReading(L, topic, dateStr, f, salt, profile = {}, question = '') {
   const bank = activeReadingContent || {};
   const traits = TRAITS.filter(t =>
     (profile.focusKeys?.length ? profile.focusKeys.includes(t.key) :
-      (readingTopic === 'chung' || readingTopic === 'nay' || t.tags.includes(readingTopic) || (readingTopic === 'hauvan' && ['thirds','jaw','noseW','browLen','glabella'].includes(t.key)))) &&
+      (readingTopic === 'chung'
+        ? true
+        : bank.topicReadings?.[readingTopic]
+          ? Object.prototype.hasOwnProperty.call(bank.topicReadings[readingTopic], t.key)
+          : t.tags.includes(readingTopic))) &&
     FEATURE_OBS[t.key] && FEATURE_OBS[t.key][L[t.key]] &&
     (confidence[t.key] ?? 0) >= 0.68
   );
