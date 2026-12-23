@@ -639,7 +639,8 @@ const KW = {
   nghiep: ['su nghiep', 'cong viec', 'viec lam', 'thang chuc', 'sep', 'kinh doanh', 'khoi nghiep', 'hoc', 'thi', 'du an', 'xin viec', 'nghe nghiep', 'phong van', 'dong nghiep', 'career', 'job', 'work', 'business', 'promotion'],
   tai: ['tien', 'tai loc', 'giau', 'luong', 'dau tu', 'chung khoan', 'trade', 'forex', 'lam an', 'loi nhuan', 'tai chinh', 'may man', 'money', 'wealth', 'prosperity', 'finance', 'income', 'savings'],
   binh: ['binh an', 'binh yen', 'hanh phuc', 'lo lang', 'tuong lai', 'ap luc', 'met moi', 'buon', 'tam trang', 'peace', 'calm', 'happiness', 'stress', 'wellbeing'],
-  nay: ['hom nay', 'ngay mai', 'tuan nay', 'thang nay', 'nam nay', 'sap toi', 'today', 'tomorrow', 'this week']
+  nay: ['hom nay', 'ngay mai', 'tuan nay', 'thang nay', 'nam nay', 'sap toi', 'today', 'tomorrow', 'this week'],
+  hauvan: ['hau van', 'tuoi gia', 've gia', 'cuoi doi', 'later life', 'old age', 'later years']
 };
 const CRISIS = ['tu tu', 'tu sat', 'muon chet', 'chet di', 'khong muon song', 'ket thuc cuoc doi', 'tu lam hai', 'het muon song', 'suicide', 'kill myself', 'want to die', 'end my life', 'self harm'];
 const HEALTH = ['benh', 'suc khoe', 'ung thu', 'mang thai', 'co thai', 'bac si', 'chan doan', 'thuoc men', 'health', 'illness', 'disease', 'cancer', 'pregnant', 'doctor', 'diagnosis', 'medication'];
@@ -756,13 +757,16 @@ function buildFeatureReading(L, feature, f, confidence, question = '') {
     : 'Ngươi hỏi về ' + feature.title + '. Nét gương đang nhận diện là ' + readings.map(r=>r.observation.toLowerCase()).join('; ') + '.';
   const topic = question ? detectTopic(question).topic : 'chung';
   const topicLead = isEnglish ? ({
-    tai:'For finances, ', tinh:'For relationships, ', nghiep:'For career, ', binh:'For peace of mind, '
+    tai:'For finances, ', tinh:'For relationships, ', nghiep:'For career, ', binh:'For peace of mind, ', nay:'For today, ', hauvan:'For later life, '
   }[topic] || '') : ({
-    tai:'Xét về tài lộc, ', tinh:'Xét về tình cảm, ', nghiep:'Xét về công danh, ', binh:'Xét về bình an, '
+    tai:'Xét về tài lộc, ', tinh:'Xét về tình duyên, ', nghiep:'Xét về công danh, ', binh:'Xét về bình an, ', nay:'Xét về hôm nay, ', hauvan:'Xét về hậu vận, '
   }[topic] || '');
-  const meaningText = readings.map(r=>r.meaning.replace(/\\.$/,'')).join('; ');
+  const meaningText = readings.map(r => {
+    const specialist = activeReadingContent?.topicReadings?.[topic]?.[r.key];
+    return (specialist || r.meaning).replace(/[.]$/,'');
+  }).join(' ');
   const character = topicLead + (activeReadingContent
-    ? activeReadingContent.phrases.featureMeaning.replace('{meanings}',meaningText)
+    ? (topic === 'chung' ? activeReadingContent.phrases.featureMeaning.replace('{meanings}',meaningText) : meaningText)
     : 'Theo lối luận tướng dân gian, nét này gợi ' + meaningText + '.');
   // Keep focused readings concise: observed feature + its relevant traditional interpretation only.
   const focus = readings[0].focus || 'face';
@@ -774,6 +778,7 @@ function buildFeatureReading(L, feature, f, confidence, question = '') {
 }
 function buildReading(L, topic, dateStr, f, salt, profile = {}, question = '') {
   const confidence = confidenceFor(L, window.__gtSamples || []);
+  const readingTopic = question ? detectTopic(question).topic : topic;
   const detectedFeature = question ? detectFeatureQuestion(question) : null;
   const feature = detectedFeature ? {
     ...detectedFeature,
@@ -788,7 +793,7 @@ function buildReading(L, topic, dateStr, f, salt, profile = {}, question = '') {
   const bank = activeReadingContent || {};
   const traits = TRAITS.filter(t =>
     (profile.focusKeys?.length ? profile.focusKeys.includes(t.key) :
-      (topic === 'chung' || topic === 'nay' || t.tags.includes(topic))) &&
+      (readingTopic === 'chung' || readingTopic === 'nay' || t.tags.includes(readingTopic) || (readingTopic === 'hauvan' && ['thirds','jaw','noseW','browLen','glabella'].includes(t.key)))) &&
     FEATURE_OBS[t.key] && FEATURE_OBS[t.key][L[t.key]] &&
     (confidence[t.key] ?? 0) >= 0.68
   );
@@ -804,7 +809,10 @@ function buildReading(L, topic, dateStr, f, salt, profile = {}, question = '') {
         : line,
       meaning: split >= 0 ? line.slice(split + 2).trim() : line
     };
-  }).filter(item => item.meaning);
+  }).filter(item => item.meaning).map(item => ({
+    ...item,
+    meaning: bank.topicReadings?.[topic]?.[item.key] || item.meaning
+  }));
 
   const hash = value => Array.from(String(value || '')).reduce(
     (sum, char) => (sum * 31 + char.charCodeAt(0)) >>> 0, 7
@@ -823,7 +831,7 @@ function buildReading(L, topic, dateStr, f, salt, profile = {}, question = '') {
 
   // "Today" is its own daily reading: one or two detected features plus
   // one short daily prompt. It is not a full face/fate report.
-  if (topic === 'nay') {
+  if (readingTopic === 'nay') {
     const dailyReadings = chooseRelevant(readings, 2);
     if (dailyReadings.length) {
       paras.push({
@@ -849,11 +857,11 @@ function buildReading(L, topic, dateStr, f, salt, profile = {}, question = '') {
         focus: 'face'
       });
     }
-    const dailyBank = bank.close?.nay || [];
-    if (dailyBank.length) {
-      paras.push({ text: dailyBank[seed % dailyBank.length], cls: 'close', focus: 'face' });
+    if (dailyReadings.length) {
+      const dailyFocus = bank.dailyReadingIntro || (isEnglish ? 'A traditional symbolic reading suggests:' : 'Theo lối đọc biểu tượng dân gian:');
+      paras.push({ text: dailyFocus + ' ' + meaningText(dailyReadings), cls: 'close', focus: dailyReadings[0].focus });
     }
-  } else if (topic === 'chung') {
+  } else if (readingTopic === 'chung') {
     // A general question receives a compact overview, not topic-specific fortune filler.
     const overview = chooseRelevant(readings, 2);
     paras.push({
@@ -886,9 +894,9 @@ function buildReading(L, topic, dateStr, f, salt, profile = {}, question = '') {
     // questions do not always receive the same fixed paragraph sequence.
     const relevant = chooseRelevant(readings, 2);
     const topicLabels = isEnglish
-      ? { tinh:'relationships', nghiep:'career', tai:'finances', binh:'peace of mind' }
-      : { tinh:'tình duyên', nghiep:'sự nghiệp', tai:'tài lộc', binh:'bình an' };
-    const topicLabel = topicLabels[topic] || (isEnglish ? 'your question' : 'điều ngươi hỏi');
+      ? { tinh:'relationships', nghiep:'career', tai:'finances', binh:'peace of mind', nay:'today', hauvan:'later life' }
+      : { tinh:'tình duyên', nghiep:'sự nghiệp', tai:'tài lộc', binh:'bình an', nay:'hôm nay', hauvan:'hậu vận' };
+    const topicLabel = topicLabels[readingTopic] || (isEnglish ? 'your question' : 'điều ngươi hỏi');
     if (relevant.length) {
       paras.push({
         text: isEnglish
@@ -918,8 +926,8 @@ function buildReading(L, topic, dateStr, f, salt, profile = {}, question = '') {
   const speech = paras.map(p => p.text).join(' ');
   return {
     paras,
-    topic,
-    name: TOPIC_NAME[topic] || TOPIC_NAME.chung,
+    topic: readingTopic,
+    name: TOPIC_NAME[readingTopic] || TOPIC_NAME.chung,
     closing: paras[paras.length - 1]?.text || '',
     cardText: speech.slice(0, 330),
     speech
