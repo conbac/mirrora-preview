@@ -723,17 +723,17 @@ function detectFeatureQuestion(question) {
   return matches.length ? matches[0].item : null;
 }
 
-function buildFeatureReading(L, feature, f, confidence) {
+function buildFeatureReading(L, feature, f, confidence, question = '') {
   const keys = feature.keys.filter(key => key === 'shape' || (confidence[key] ?? 0) >= 0.68);
   if (!keys.length) {
-    const msg = activeReadingContent ? activeReadingContent.phrases.featureLow.replace('{feature}',feature.title) : 'Ánh gương hôm nay còn mờ ở vùng ' + feature.title + '. Ta chưa muốn phán vội khi nét tướng chưa hiện rõ. Hãy chỉnh ánh sáng, nhìn thẳng rồi hỏi ta thêm lần nữa.';
+    const msg = activeReadingContent ? activeReadingContent.phrases.featureLow.replace('{feature}',feature.title) : 'Ánh gương hôm nay còn mờ ở vùng ' + feature.title + '. Ta chưa muốn phán vội khi nét tướng chưa hiện rõ.';
     return { paras:[{text:msg,focus:'face'}], topic:'chung', name:feature.title, closing:msg, cardText:msg, speech:msg, lowQuality:true };
   }
   const readings = [];
   for (const key of keys) {
     if (key === 'shape') {
       const meaning = OPEN[L.shape] || OPEN.mix;
-      readings.push({key,focus:'face',observation:activeReadingContent ? 'Face shape' : meaning,meaning});
+      readings.push({key,focus:'face',observation:activeReadingContent?.locale === 'en' ? 'Face shape' : 'Dáng khuôn mặt',meaning});
       continue;
     }
     const trait = TRAITS.find(item => item.key === key);
@@ -747,24 +747,31 @@ function buildFeatureReading(L, feature, f, confidence) {
     });
   }
   if (!readings.length) {
-    const msg = activeReadingContent ? activeReadingContent.phrases.featureMissing.replace('{feature}',feature.title) : 'Nét ' + feature.title + ' chưa cho ta đủ dấu hiệu để luận sâu. Ta không phán bừa một lời chỉ để làm vui tai ngươi.';
+    const msg = activeReadingContent ? activeReadingContent.phrases.featureMissing.replace('{feature}',feature.title) : 'Nét ' + feature.title + ' chưa cho ta đủ dấu hiệu để luận sâu.';
     return {paras:[{text:msg,focus:'face'}],topic:'chung',name:feature.title,closing:msg,cardText:msg,lowQuality:true};
   }
-  const lead = activeReadingContent ? activeReadingContent.phrases.featureLead.replace('{feature}',feature.title).replace('{observations}',readings.map(r=>r.observation.toLowerCase()).join('; ')) : 'Ngươi hỏi về ' + feature.title + '. Ta đã nhìn kỹ: ' + readings.map(r=>r.observation.toLowerCase()).join('; ') + '.';
-  const character = activeReadingContent ? activeReadingContent.phrases.featureMeaning.replace('{meanings}',readings.map(r=>r.meaning.replace(/\.$/,'')).join('; ')) : 'Trong lối luận tướng dân gian, nét này gợi ' + readings.map(r=>r.meaning.replace(/\.$/,'')).join('; ') + '.';
-  const challenge = activeReadingContent ? activeReadingContent.phrases.featureChallenge : 'Mặt sáng của nét tướng này là một lợi thế; mặt trái là ngươi có thể đi quá đà ở chính điểm mạnh ấy. Hãy biết lúc tiến, lúc lùi, và đừng để cảm xúc nhất thời quyết định chuyện lâu dài.';
-  const future = activeReadingContent ? activeReadingContent.phrases.featureFuture : 'Về đường phía trước, ta không thấy một số phận đã đóng kín. Vận tốt thường mở khi ngươi phát huy sở trường, sửa điểm yếu và chọn người đồng hành xứng đáng.';
-  const action = activeReadingContent ? activeReadingContent.phrases.featureAction : 'Muốn chuyển vận theo nghĩa tốt đẹp nhất, hãy biến thế mạnh thành năng lực thật, giữ một mục tiêu rõ ràng và bắt đầu bằng một việc cụ thể ngay hôm nay.';
-  ;
+  const isEnglish = activeReadingContent?.locale === 'en';
+  const lead = activeReadingContent
+    ? activeReadingContent.phrases.featureLead.replace('{feature}',feature.title).replace('{observations}',readings.map(r=>r.observation.toLowerCase()).join('; '))
+    : 'Ngươi hỏi về ' + feature.title + '. Nét gương đang nhận diện là ' + readings.map(r=>r.observation.toLowerCase()).join('; ') + '.';
+  const topic = question ? detectTopic(question).topic : 'chung';
+  const topicLead = isEnglish ? ({
+    tai:'For finances, ', tinh:'For relationships, ', nghiep:'For career, ', binh:'For peace of mind, '
+  }[topic] || '') : ({
+    tai:'Xét về tài lộc, ', tinh:'Xét về tình cảm, ', nghiep:'Xét về công danh, ', binh:'Xét về bình an, '
+  }[topic] || '');
+  const meaningText = readings.map(r=>r.meaning.replace(/\\.$/,'')).join('; ');
+  const character = topicLead + (activeReadingContent
+    ? activeReadingContent.phrases.featureMeaning.replace('{meanings}',meaningText)
+    : 'Theo lối luận tướng dân gian, nét này gợi ' + meaningText + '.');
+  // Keep focused readings concise: observed feature + its relevant traditional interpretation only.
   const focus = readings[0].focus || 'face';
   const paras = [
     {text:lead,cls:'trait',focus},
-    {text:character + ' ' + challenge,cls:'trait',focus},
-    {text:future + ' ' + action,cls:'close',focus:'face'}
+    {text:character,cls:'close',focus}
   ];
-  return {paras,topic:'chung',name:feature.title,closing:action,cardText:paras.map(p=>p.text).join(' ').slice(0,330),speech:paras.map(p=>p.text).join(' '),focused:true};
+  return {paras,topic,name:feature.title,closing:character,cardText:paras.map(p=>p.text).join(' ').slice(0,330),speech:paras.map(p=>p.text).join(' '),focused:true};
 }
-
 function buildReading(L, topic, dateStr, f, salt, profile = {}, question = '') {
   const name = TOPIC_NAME[topic] || TOPIC_NAME.chung;
   const confidence = confidenceFor(L, window.__gtSamples || []);
