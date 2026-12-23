@@ -1,0 +1,244 @@
+{
+  "version": "1.0",
+  "locale": "vi",
+  "topics": {
+    "tinh": "tình duyên",
+    "nghiep": "sự nghiệp",
+    "tai": "tài lộc",
+    "binh": "sự bình an trong lòng",
+    "nay": "ngày hôm nay",
+    "chung": "điều ngươi hỏi"
+  },
+  "intros": [
+    "Hừm… để ta nhìn kỹ nào.",
+    "Mặt gương gợn sóng… ta thấy rồi.",
+    "Lại gần thêm chút nữa nào… ừ, được rồi.",
+    "Ánh sáng đang tụ lại nơi trán ngươi…"
+  ],
+  "open": {
+    "moc": "Khuôn mặt thanh dài thuộc hình Mộc — tướng cây cao: tầm nhìn xa, có chí, hợp đường học hỏi và vươn lên bền bỉ.",
+    "kim": "Khuôn mặt vuông vức thuộc hình Kim — ngay thẳng, có nguyên tắc, đã nói là làm, rất đáng tin.",
+    "tho": "Khuôn mặt đầy đặn, rộng, hơi ngắn thuộc hình Thổ — điềm tĩnh, vững chãi, ai cũng muốn nương tựa.",
+    "thuy": "Khuôn mặt tròn đầy thuộc hình Thủy — linh hoạt, dễ thích nghi, giàu thấu cảm nên đi đến đâu cũng dễ được lòng người.",
+    "hoa": "Trán gọn, hàm rộng thuộc hình Hỏa — nhiệt huyết, can đảm, làm gì cũng dốc hết mình.",
+    "heart": "Trán rộng, cằm thon — người xưa cho là tướng thiên về trí tuệ: nhạy cảm, tinh tế, có duyên được quý nhân để mắt.",
+    "mix": "Khuôn mặt trái xoan cân đối, vừa dài vừa tròn — hòa giữa Mộc và Thủy (có trường phái xếp vào hình Kim): hài hòa, mềm mỏng mà vẫn có nội lực."
+  },
+  "traits": {
+    "slant": {
+      "up": "Đuôi mắt vút lên (ngư vĩ — Phu thê cung): thường có duyên, được người đối diện chú ý ngay từ ánh nhìn.",
+      "flat": "Đuôi mắt ngang đều (ngư vĩ — Phu thê cung): tình cảm bền, chân thành, dễ tạo niềm tin.",
+      "down": "Đuôi mắt mềm rủ nhẹ (ngư vĩ — Phu thê cung): nét hiền, giàu tình cảm; người ở bên thấy được che chở."
+    },
+    "open": {
+      "big": "Mắt to, sáng (Giám sát quan): tâm hồn trong, nhiều cảm xúc; ngươi quan sát tinh và nhớ lâu những điều đẹp.",
+      "narrow": "Mắt dài, khép vừa (Giám sát quan): ánh nhìn sâu và điềm đạm, hợp người suy nghĩ kỹ rồi mới nói.",
+      "mid": "Mắt vừa vặn (Giám sát quan): nhìn được cả thực tế lẫn mơ mộng, biết cân bằng."
+    },
+    "spacing": {
+      "wide": "Hai mắt cách nhau hơn một chiều dài mắt (ngũ nhãn thoáng): phóng khoáng, nhìn rộng, ít chấp nhặt.",
+      "close": "Hai mắt gần nhau hơn một chiều dài mắt (ngũ nhãn gọn): tập trung, kiên định, đã chọn thì theo đến cùng.",
+      "mid": "Khoảng cách hai mắt xấp xỉ một chiều dài mắt — đúng chuẩn ngũ nhãn: tâm tính ổn định, biết giữ mình."
+    },
+    "browGap": {
+      "high": "Khoảng mày – mắt rộng thoáng (Điền trạch cung): đời sống thong dong, hợp tích lũy nền tảng dần dần.",
+      "close": "Khoảng mày – mắt gọn (Điền trạch cung): quyết đoán, nghĩ nhanh làm nhanh, biết gom góp từng chút.",
+      "mid": "Khoảng mày – mắt vừa phải (Điền trạch cung): biết cân bằng giữa tham vọng và an cư."
+    },
+    "browShape": {
+      "arch": "Mày cong như trăng non (Bảo thọ quan): mềm mà có chí, dễ được quý nhân nâng đỡ.",
+      "rise": "Mày vút lên như kiếm (kiếm mi): chí lớn, quyết đoán, hợp vai trò dẫn dắt hay việc cần bản lĩnh.",
+      "flat": "Mày ngang như chữ nhất (Bảo thọ quan): nhân nghĩa, sớm định hình mục tiêu và đi đều bước.",
+      "down": "Mày xuôi nhẹ về đuôi (Bảo thọ quan): hiền hậu, nhẫn nại; người xung quanh thấy dễ gần và an tâm."
+    },
+    "browLen": {
+      "long": "Mày dài vượt đuôi mắt (Huynh đệ cung): nhiều bạn tốt, anh em và quý nhân giúp sức.",
+      "short": "Mày gọn, không vượt đuôi mắt (Huynh đệ cung): tự lực, quyết liệt; hãy chủ động vun đắp thêm tình bạn và anh em.",
+      "mid": "Mày dài vừa đuôi mắt (Huynh đệ cung): quan hệ anh em, bạn bè hài hòa, ít xích mích."
+    },
+    "glabella": {
+      "wide": "Ấn đường rộng thoáng (Mệnh cung): lòng dạ rộng, tầm nhìn xa, dễ gặp thời cơ.",
+      "narrow": "Ấn đường gọn (Mệnh cung): tập trung, cẩn trọng, làm gì chắc nấy.",
+      "mid": "Ấn đường cân đối (Mệnh cung): tâm thế ổn, đứng giữa ngã ba vẫn chọn được hướng."
+    },
+    "thirds": {
+      "U": "Thượng đình vượng (vùng trán, tiền vận): đầu óc linh hoạt, thuận đường học hành, sáng tạo từ sớm.",
+      "M": "Trung đình vượng (mày đến chóp mũi, trung vận): quãng giữa đời là lúc ngươi bứt phá, sức bền tốt.",
+      "L": "Hạ đình vững (mũi đến cằm, hậu vận): càng về sau càng có nền tảng, càng nhiều người nương tựa.",
+      "B": "Tam đình cân đối (trán – mũi – cằm gần bằng nhau): tiền, trung, hậu vận đều đặn, ít sóng gió lớn."
+    },
+    "noseW": {
+      "wide": "Cánh mũi đầy đặn (Tài bạch cung): tướng giữ của, biết tích lũy; tiền đến có thể chậm nhưng vững.",
+      "slim": "Cánh mũi thanh (Tài bạch cung): tinh tế trong chi tiêu, biết dồn công sức đúng chỗ.",
+      "mid": "Cánh mũi cân đối (Tài bạch cung): tài vận hanh thông khi ngươi kiên trì với kế hoạch."
+    },
+    "noseL": {
+      "long": "Sống mũi dài, thẳng (Thẩm biện quan): chí hướng rõ ràng, biết tự lập sớm.",
+      "short": "Sống mũi gọn (Thẩm biện quan): nhanh nhẹn, hợp việc linh hoạt, nắm bắt thời cơ đúng lúc.",
+      "mid": "Sống mũi vừa vặn (Thẩm biện quan): có chính kiến mà vẫn biết lắng nghe, hợp làm việc nhóm."
+    },
+    "mouthW": {
+      "wide": "Miệng rộng (Xuất nạp quan): ăn nói có duyên, dễ kết nối, có sức thuyết phục và lộc từ lời nói.",
+      "small": "Miệng gọn (Xuất nạp quan): kín đáo, biết giữ lời; người ta yên tâm giao việc.",
+      "mid": "Miệng cân đối (Xuất nạp quan): lời nói vừa đủ, đúng lúc nên thường được tin."
+    },
+    "lip": {
+      "full": "Môi đầy: tình cảm nồng ấm, sống chân thành và biết yêu thương hết lòng.",
+      "thin": "Môi thanh: lý trí, rõ ràng, biết điều gì đáng giữ trong tình cảm.",
+      "mid": "Môi hài hòa: tình cảm vừa sâu vừa tỉnh táo, ít khi bốc đồng."
+    },
+    "smile": {
+      "lift": "Khóe môi cong nhẹ: ngươi mang năng lượng dễ chịu, nụ cười là nam châm hút quý nhân.",
+      "flat": "Khóe môi thẳng, nghiêm nghị: ngươi sống có nguyên tắc, và khi cười thì ai cũng thấy ấm."
+    },
+    "jaw": {
+      "square": "Địa các vuông vức (cằm – hàm, cũng là Nô bộc cung): bền bỉ, hậu vận vững, được người dưới tin cậy.",
+      "taper": "Địa các thon (cằm – hàm): tâm hồn nhạy cảm, hợp việc đòi hỏi sự tinh tế; nhớ nghỉ ngơi và thương lấy mình.",
+      "soft": "Địa các mềm tròn (cằm – hàm): dễ hòa hợp, người xung quanh thấy thoải mái khi ở bên."
+    }
+  },
+  "combos": [
+    "Mắt dài, đuôi vút (dáng mắt phượng): thần thái cuốn hút, nhiều duyên và dễ được quý nhân nâng đỡ.",
+    "Mắt to, đuôi mềm: nhân hậu, giàu cảm xúc, dễ được người khác thương mến.",
+    "Mày dài và cong như trăng non: mềm mỏng mà có chí, dễ được quý nhân đề bạt.",
+    "Tài bạch cung đầy, Xuất nạp quan rộng: vừa biết giữ vừa biết nói — có lộc từ lời nói lẫn sự tích lũy.",
+    "Hạ đình vượng cùng địa các vững: hậu vận có nền, càng đi càng chắc.",
+    "Mày mắt gần, ấn đường gọn: tập trung cao độ, đã làm thì làm đến nơi đến chốn.",
+    "Ngũ nhãn chuẩn, tam đình đều: tướng hài hòa, tâm tính vững nên ít bị cuốn theo sóng gió."
+  ],
+  "close": {
+    "tinh": [
+      "Duyên đến khi ngươi sống thật với mình — cứ là ngươi, đúng người sẽ tự nhìn thấy.",
+      "Đừng vội tìm, hãy mở lòng; duyên lành thường đến lúc ngươi đang làm điều mình yêu.",
+      "Một lời hỏi han chân thành hôm nay có thể là hạt giống của duyên lành.",
+      "Duyên của ngươi nở muộn mà thơm — kiên nhẫn là bí quyết.",
+      "Trước khi mong người hiểu mình, hãy kể cho họ nghe một điều thật về ngươi."
+    ],
+    "nghiep": [
+      "Việc lớn bắt đầu từ một bước nhỏ ngươi dám đi trong tuần này.",
+      "Quý nhân thường xuất hiện sau khi ngươi chủ động chia sẻ điều mình đang làm.",
+      "Hãy tin vào sự bền bỉ của mình; con đường ngươi đi sẽ sáng dần theo năm tháng.",
+      "Học thêm một kỹ năng nhỏ mỗi tháng — ba năm sau ngươi sẽ tự ngạc nhiên.",
+      "Đừng so mình với người khác; so với ngươi của năm ngoái là đủ."
+    ],
+    "tai": [
+      "Tài lộc đến từ giá trị ngươi tạo ra — và từ thói quen giữ gìn đều đặn.",
+      "Ngươi hợp lối đi chậm mà chắc; tiền bạc quý người đối xử với nó có kế hoạch.",
+      "Lộc hay đến với người biết cảm ơn và biết chia sẻ — ngươi nhớ làm điều ấy.",
+      "Mở thêm một nguồn nhỏ, giữ chặt một nguyên tắc — đó là cách tài vận lớn lên.",
+      "Người ta nói của cải do công, phúc do tâm — ngươi có đủ cả hai."
+    ],
+    "binh": [
+      "Bình an không phải là hết việc phải lo, mà là biết mình đủ vững để đón việc ấy. Ngươi có điều đó.",
+      "Hãy dành mười phút hôm nay chỉ cho riêng mình; ngươi xứng đáng được vậy.",
+      "Người có tướng như ngươi càng sống chậm lại, càng thấy phúc đến gần.",
+      "Hít một hơi dài, nhìn lại những gì đã vượt qua — ngươi mạnh hơn ngươi nghĩ.",
+      "Một cuộc gọi cho người thương hôm nay sẽ làm lòng ngươi nhẹ hơn trăm lời gương nói."
+    ],
+    "nay": [
+      "Hôm nay hợp để bắt đầu điều ngươi hay trì hoãn.",
+      "Hôm nay một lời khen chân thành sẽ trở lại với ngươi gấp đôi.",
+      "Hôm nay hãy ưu tiên một việc quan trọng nhất; xong nó, ngươi sẽ thấy nhẹ cả ngày.",
+      "Có tin nhỏ vui đến vào buổi chiều — hãy để ý những điều giản dị.",
+      "Gặp ai hôm nay cũng mỉm cười trước; vận may thích những người tử tế.",
+      "Hôm nay là ngày tốt để nói lời cảm ơn mà ngươi vẫn còn giữ.",
+      "Đừng vội quyết khi đang mệt; để mai, đầu óc ngươi sẽ sáng hơn.",
+      "Hôm nay ngươi hợp học điều mới — dù chỉ năm phút."
+    ],
+    "chung": [
+      "Điều ngươi hỏi, câu trả lời nằm ở lần ngươi dám hành động đầu tiên.",
+      "Phúc tướng của ngươi nằm ở sự tử tế và bền bỉ — cứ giữ lấy.",
+      "Cứ đi, đường sẽ hiện; gương thấy nhiều ánh sáng phía trước.",
+      "Hỏi hay lắm, và ngươi đã có sẵn nửa câu trả lời trong lòng.",
+      "Ngươi có nhiều điều tốt hơn ngươi tưởng; hãy cho người khác thấy chúng."
+    ]
+  },
+  "lessons": [
+    "Bài học nhỏ: người giàu lòng biết ơn thường thấy mình đủ đầy hơn. Tối nay hãy kể ra ba điều tốt của ngày hôm nay.",
+    "Bài học nhỏ: một lời xin lỗi đúng lúc nhẹ hơn nghìn lời giải thích. Đừng để đến mai.",
+    "Bài học nhỏ: đừng so mình với người khác, hãy so với chính ngươi của hôm qua.",
+    "Bài học nhỏ: việc lớn nào cũng bắt đầu từ mười phút đầu tiên. Hãy bắt đầu ngay hôm nay.",
+    "Bài học nhỏ: lắng nghe trọn vẹn là món quà hiếm nhất ngươi có thể tặng ai đó.",
+    "Bài học nhỏ: nghỉ ngơi không phải lười biếng, đó là cách ngươi giữ sức đi đường dài.",
+    "Bài học nhỏ: lời nói lúc nóng giận khó thu lại, hãy hít sâu ba nhịp rồi hãy đáp.",
+    "Bài học nhỏ: giúp người một việc nhỏ mà không cần ai biết, lòng sẽ nhẹ đi nhiều.",
+    "Bài học nhỏ: sai lầm là thầy giỏi nếu ngươi chịu ngồi lại học nó.",
+    "Bài học nhỏ: tiền kiếm được nhờ chăm chỉ, giữ được nhờ biết đủ và biết tính.",
+    "Bài học nhỏ: dành cho người thân một bữa cơm không điện thoại, đó là khoản đầu tư lãi nhất.",
+    "Bài học nhỏ: nói lời tử tế với chính mình, ngươi sẽ có sức tử tế với người khác.",
+    "Bài học nhỏ: điều ngươi lặp lại mỗi ngày mới là điều làm nên con người ngươi.",
+    "Bài học nhỏ: đừng đợi sẵn sàng hoàn hảo, hãy sẵn sàng bắt đầu rồi sửa dần."
+  ],
+  "notes": {
+    "tai": "Chuyện tiền bạc thật, ngươi hãy tự cân nhắc kỹ — gương chỉ gửi lời vui.",
+    "all": "Lời gương theo nhân tướng học truyền thống, chỉ mang tính giải trí ✨"
+  },
+  "questionPrompts": {
+    "love": "Tình duyên của ta thế nào?",
+    "career": "Sự nghiệp của ta ra sao?",
+    "wealth": "Tài lộc của ta thế nào?",
+    "peace": "Ta có được bình an không?",
+    "today": "Hôm nay của ta thế nào?"
+  },
+  "featureNames": {
+    "eyeTail": "đuôi mắt",
+    "eyeSpacing": "khoảng cách hai mắt",
+    "eyeOpen": "độ mở mắt",
+    "eye": "đôi mắt",
+    "brow": "lông mày",
+    "glabella": "ấn đường",
+    "noseWing": "cánh mũi",
+    "noseBridge": "sống mũi",
+    "nose": "chiếc mũi",
+    "lips": "đôi môi",
+    "mouth": "miệng và môi",
+    "chinJaw": "cằm và đường hàm",
+    "forehead": "vùng trán và tam đình",
+    "faceShape": "dáng khuôn mặt"
+  },
+  "phrases": {
+    "featureLow": "Ánh gương hôm nay còn mờ ở vùng {feature}. Ta chưa muốn phán vội khi nét tướng chưa hiện rõ. Hãy chỉnh ánh sáng, nhìn thẳng rồi hỏi ta thêm lần nữa.",
+    "featureMissing": "Nét {feature} chưa cho ta đủ dấu hiệu để luận sâu. Ta không phán bừa một lời chỉ để làm vui tai ngươi.",
+    "featureLead": "Ngươi hỏi về {feature}. Ta đã nhìn kỹ: {observations}.",
+    "featureMeaning": "Trong lối luận tướng dân gian, nét này gợi {meanings}.",
+    "featureChallenge": "Mặt sáng của nét tướng này là một lợi thế; mặt trái là ngươi có thể đi quá đà ở chính điểm mạnh ấy. Hãy biết lúc tiến, lúc lùi, và đừng để cảm xúc nhất thời quyết định chuyện lâu dài.",
+    "featureFuture": "Về đường phía trước, ta không thấy một số phận đã đóng kín. Vận tốt thường mở khi ngươi phát huy sở trường, sửa điểm yếu và chọn người đồng hành xứng đáng.",
+    "featureAction": "Muốn chuyển vận theo nghĩa tốt đẹp nhất, hãy biến thế mạnh thành năng lực thật, giữ một mục tiêu rõ ràng và bắt đầu bằng một việc cụ thể ngay hôm nay.",
+    "generalIntro": "Để ta nhìn sâu hơn… ánh gương đã hiện ra vài nét đáng chú ý trên khuôn mặt ngươi.",
+    "generalCharacter": "Về căn tính, {shape} Những nét {observations} càng gợi hình ảnh một người {meanings}. Ngươi có sở trường riêng, nhưng cũng dễ vướng vào mặt trái của chính nó.",
+    "generalCharacterNoTraits": "Dáng mặt {shape} Ta chưa có đủ nét ổn định để luận sâu từng cung; hãy xem lời này như tấm gương soi lại bản tính và lựa chọn của ngươi.",
+    "fortune": {
+      "moc": "Đường vận hình Mộc thiên về học hỏi và tầm nhìn. Thành quả thường đến qua đường dài; nóng lòng đổi hướng giữa chừng dễ làm công sức phân tán.",
+      "kim": "Đường vận hình Kim thiên về kỷ luật, nguyên tắc và chữ tín. Khi biết mềm đúng lúc, ngươi dễ tạo nền vững; quá cứng có thể làm cơ hội hợp tác trôi qua.",
+      "tho": "Đường vận hình Thổ thiên về tích lũy và bền bỉ. Càng biết giữ nền tảng, vun đắp quan hệ và tránh hấp tấp, đường dài càng có chỗ dựa.",
+      "thuy": "Đường vận hình Thủy thiên về linh hoạt và giao kết. Cơ hội có thể đến từ người và hoàn cảnh mới; điều cần giữ là mục tiêu rõ ràng để không bị cuốn theo quá nhiều ngả.",
+      "hoa": "Đường vận hình Hỏa thiên về hành động và dám mở lối. Khí thế giúp ngươi tiến nhanh, nhưng biết tiết chế nóng vội mới giữ được thành quả.",
+      "heart": "Dáng trán rộng, cằm thon thường được lối luận dân gian gắn với sự nhạy bén. Hãy biến ý tưởng thành việc làm cụ thể, đừng để suy nghĩ lấn át hành động.",
+      "mix": "Đường vận của dáng mặt hài hòa thiên về thích nghi và dung hòa. Cơ hội sáng hơn khi ngươi chọn đúng người, đúng việc và kiên trì."
+    },
+    "period": {
+      "U": "Thượng đình nổi bật gợi quãng đầu đời thiên về học hỏi, mở mang và tìm đường.",
+      "M": "Trung đình nổi bật gợi giai đoạn giữa đời là lúc dồn sức gây dựng vị thế và thành tựu.",
+      "L": "Hạ đình vững gợi hậu vận đặt trên nền tích lũy, trách nhiệm và những mối gắn bó lâu dài.",
+      "B": "Tam đình tương đối cân gợi đường đời nên đi từng chặng, lấy sự ổn định làm gốc hơn là trông chờ một bước đổi đời."
+    },
+    "topic": {
+      "tinh": "Trong chuyện tình cảm, nét tướng chỉ gợi cách ngươi thường bước vào một mối quan hệ. Duyên bền đến từ việc biết mở lòng, giữ lòng tự trọng và chọn người đối đãi tử tế.",
+      "nghiep": "Trong đường công danh, vận mở khi sở trường gặp đúng việc. Đừng chỉ chờ quý nhân; hãy làm năng lực của mình đủ rõ để người khác nhận ra, đồng thời học cách hợp tác.",
+      "tai": "Trong đường tài lộc, lối luận xưa xem đây là biểu tượng của cách giữ và dùng của. Muốn tài vận bền, hãy tích lũy, tránh ham lợi nhanh và đừng đặt tương lai vào một quyết định thiếu cân nhắc.",
+      "binh": "Trong đường bình an, điều cần giữ là tâm thế vững trước đổi thay. Biết nghỉ, biết nhờ cậy và biết buông điều ngoài tầm tay cũng là một dạng phúc khí.",
+      "nay": "Vận hôm nay không cần một lời sấm lớn: chọn đúng việc quan trọng, tránh quyết định lúc nóng lòng và để một hành động nhỏ mở đường cho bước kế tiếp.",
+      "chung": "Điều gương muốn nhắn là tướng có thể gợi một câu chuyện, nhưng chính cách ngươi sống mới viết tiếp câu chuyện ấy."
+    },
+    "challenge": {
+      "moc": "Kiên định với mục tiêu; đừng thấy đường người khác sáng mà bỏ dở con đường mình đã chọn.",
+      "kim": "Bớt khắt khe với bản thân và người khác; mềm mỏng không làm ngươi yếu đi.",
+      "tho": "Dám bước khỏi vùng an toàn khi thời cơ đến; đừng vì muốn chắc chắn mà để cơ hội qua tay.",
+      "thuy": "Giữ ranh giới và một hướng đi rõ ràng; đừng phân tán sức lực vì quá nhiều lời mời gọi.",
+      "hoa": "Làm chủ sự nóng vội; thắng một phút bốc đồng có khi giữ được thành quả nhiều năm.",
+      "heart": "Đừng để nhạy cảm biến thành do dự; chọn một việc quan trọng rồi kiên trì thực hiện.",
+      "mix": "Đừng cố làm vừa lòng tất cả; chọn điều thật sự quan trọng và dành sức cho nó."
+    },
+    "closing": "Muốn vượt qua điều cản vận, hãy nhớ: {challenge} Ta không phán ngươi bị số phận trói buộc; vận tốt được bồi đắp bằng lựa chọn, bản lĩnh và người đồng hành."
+  }
+}

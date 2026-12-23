@@ -1,0 +1,244 @@
+{
+  "version": "1.0",
+  "locale": "en",
+  "topics": {
+    "tinh": "love and relationships",
+    "nghiep": "career",
+    "tai": "prosperity",
+    "binh": "peace of mind",
+    "nay": "today",
+    "chung": "your question"
+  },
+  "intros": [
+    "Hmm… let me look more closely.",
+    "The mirror ripples… I see.",
+    "A little closer… yes, that will do.",
+    "Light gathers around your brow…"
+  ],
+  "open": {
+    "moc": "An elongated face is associated with Wood in traditional Five Forms reading: long-range vision, ambition, and steady growth through learning.",
+    "kim": "A squarer face is associated with Metal: principles, directness, and a reputation for keeping one's word.",
+    "tho": "A broad, softly rounded face is associated with Earth: steadiness, patience, and a reassuring presence.",
+    "thuy": "A rounder face is associated with Water: adaptability, sensitivity, and ease in connecting with others.",
+    "hoa": "A compact forehead with a broader jaw is associated with Fire: drive, courage, and wholehearted action.",
+    "heart": "A broader forehead and tapered chin are traditionally linked with sensitivity, perception, and thoughtful insight.",
+    "mix": "A balanced oval face blends Wood and Water qualities in some traditions: flexibility, composure, and quiet resilience."
+  },
+  "traits": {
+    "slant": {
+      "up": "An outer eye corner that gently rises (the traditional fish-tail area): often read as charm and a memorable gaze.",
+      "flat": "A level outer eye corner (the traditional fish-tail area): associated with steadiness, sincerity, and trust.",
+      "down": "A softly lowered outer eye corner (the traditional fish-tail area): traditionally read as gentleness, warmth, and a protective nature."
+    },
+    "open": {
+      "big": "Large, bright-looking eyes (the traditional Supervising Official): associated with emotional openness, close observation, and a good memory for meaningful moments.",
+      "narrow": "Longer, gently narrowed eyes (the traditional Supervising Official): associated with a thoughtful, composed manner.",
+      "mid": "Balanced eye proportions (the traditional Supervising Official): traditionally associated with seeing both practical details and the bigger picture."
+    },
+    "spacing": {
+      "wide": "Eyes spaced a little farther apart than one eye-width: traditionally associated with openness and a broad outlook.",
+      "close": "Eyes spaced a little less than one eye-width apart: traditionally associated with focus, persistence, and commitment.",
+      "mid": "Eye spacing close to one eye-width: traditionally associated with balance and measured judgment."
+    },
+    "browGap": {
+      "high": "A more open brow-to-eye space (the traditional Property Palace): associated with patience and building security gradually.",
+      "close": "A compact brow-to-eye space (the traditional Property Palace): associated with decisiveness and practical focus.",
+      "mid": "A moderate brow-to-eye space (the traditional Property Palace): associated with balancing ambition and stability."
+    },
+    "browShape": {
+      "arch": "Gently arched brows (the traditional Longevity Official): associated with tact, determination, and social ease.",
+      "rise": "Brows that angle upward like a blade: associated with ambition, decisiveness, and leadership.",
+      "flat": "Straight brows (the traditional Longevity Official): associated with reliability, fairness, and steady goals.",
+      "down": "Brows that soften toward the outer ends: associated with patience, kindness, and an approachable manner."
+    },
+    "browLen": {
+      "long": "Brows extending beyond the outer eye corners (the traditional Sibling Palace): associated with supportive relationships and helpful connections.",
+      "short": "Brows ending around or before the outer eye corners (the traditional Sibling Palace): associated with self-reliance; friendships benefit from deliberate care.",
+      "mid": "Brows ending near the outer eye corners (the traditional Sibling Palace): associated with balanced family and friendship ties."
+    },
+    "glabella": {
+      "wide": "An open space between the brows (the traditional Life Palace): associated with an open outlook and room to notice opportunities.",
+      "narrow": "A compact space between the brows (the traditional Life Palace): associated with concentration, caution, and careful planning.",
+      "mid": "A balanced space between the brows (the traditional Life Palace): associated with composure when choosing a direction."
+    },
+    "thirds": {
+      "U": "The upper third (forehead) is prominent: traditionally linked with early learning, curiosity, and exploration.",
+      "M": "The middle third (brows to nose tip) is prominent: traditionally linked with the drive to build skills and establish a place in the world.",
+      "L": "The lower third (nose to chin) is prominent: traditionally linked with later-life stability, responsibility, and lasting bonds.",
+      "B": "The three facial thirds appear balanced: traditionally associated with an even pace across life's stages."
+    },
+    "noseW": {
+      "wide": "Fuller nostril wings (the traditional Wealth Palace): associated with resourcefulness and the ability to build savings steadily.",
+      "slim": "Narrower nostril wings (the traditional Wealth Palace): associated with careful spending and directing effort thoughtfully.",
+      "mid": "Balanced nostril width (the traditional Wealth Palace): traditionally linked with steady progress through consistent planning."
+    },
+    "noseL": {
+      "long": "A longer, straight-looking bridge (the traditional Discernment Official): associated with clear aims and independence.",
+      "short": "A shorter-looking bridge (the traditional Discernment Official): associated with adaptability and quick responses to changing circumstances.",
+      "mid": "A moderate bridge length (the traditional Discernment Official): associated with having one's own view while listening to others."
+    },
+    "mouthW": {
+      "wide": "A wider mouth (the traditional Receiving-and-Expressing Official): associated with communication, connection, and persuasive expression.",
+      "small": "A smaller mouth (the traditional Receiving-and-Expressing Official): associated with discretion and thoughtful speech.",
+      "mid": "Balanced mouth width (the traditional Receiving-and-Expressing Official): associated with measured words and good timing."
+    },
+    "lip": {
+      "full": "Fuller lips: traditionally associated with warmth, affection, and wholehearted care.",
+      "thin": "Slimmer lips: traditionally associated with clear boundaries and a thoughtful approach to relationships.",
+      "mid": "Balanced lips: traditionally associated with warmth guided by good judgment."
+    },
+    "smile": {
+      "lift": "Slightly lifted mouth corners: traditionally associated with a welcoming expression and approachable energy.",
+      "flat": "A more level, composed mouth line: traditionally associated with restraint and a principled manner."
+    },
+    "jaw": {
+      "square": "A squarer jawline (the traditional Lower Court): associated with persistence, a steady later-life foundation, and reliability.",
+      "taper": "A tapered jawline (the traditional Lower Court): associated with sensitivity and attention to detail; remember to make room for rest.",
+      "soft": "A softly rounded jawline (the traditional Lower Court): associated with adaptability and ease in getting along with others."
+    }
+  },
+  "combos": [
+    "Long eyes with gently lifted outer corners (a phoenix-eye shape): traditionally associated with a compelling presence and social charm.",
+    "Large eyes with softly lowered outer corners: associated with warmth, empathy, and an affectionate nature.",
+    "Long, gently arched brows: traditionally associated with tact, determination, and supportive connections.",
+    "A fuller Wealth Palace paired with a broader mouth: traditionally read as an ability to both manage resources and communicate value.",
+    "A prominent lower third with a firm jawline: associated with building a solid foundation over time.",
+    "A compact brow-to-eye space with a narrow space between the brows: associated with concentration and follow-through.",
+    "Balanced eye spacing and balanced facial thirds: traditionally associated with composure and steadiness."
+  ],
+  "close": {
+    "tinh": [
+      "A good connection grows when you are genuine. Let the right person meet the real you.",
+      "Do not rush to search for love. Stay open; meaningful connections often appear while you are doing what matters to you.",
+      "A sincere check-in today can be the beginning of a closer bond.",
+      "Some connections take time to bloom. Patience can be part of their strength.",
+      "Before hoping to be understood, share one honest thing about yourself."
+    ],
+    "nghiep": [
+      "A meaningful achievement begins with one step you are willing to take this week.",
+      "Helpful allies often appear after you share your work and make your intentions clear.",
+      "Trust steady effort; a path becomes clearer as you keep moving.",
+      "Learn one useful skill each month. In a few years, the progress may surprise you.",
+      "Measure yourself against who you were last year, not against someone else's pace."
+    ],
+    "tai": [
+      "Prosperity grows from the value you create and the habits that help you preserve it.",
+      "A steady, planned approach may serve you better than chasing quick gains.",
+      "Be grateful, share thoughtfully, and keep your spending aligned with your priorities.",
+      "Build one additional source of value while keeping a clear financial rule.",
+      "Wealth is shaped by effort, judgment, and the way you treat others."
+    ],
+    "binh": [
+      "Peace does not mean having nothing to worry about; it means trusting that you can meet what comes.",
+      "Set aside ten minutes today for yourself. You deserve that space.",
+      "A slower pace can help you notice the good already around you.",
+      "Take a breath and remember what you have already made it through. You are more capable than you think.",
+      "A call to someone you care about may bring more comfort than another hundred words from the mirror."
+    ],
+    "nay": [
+      "Today is a good time to begin something you have been putting off.",
+      "A sincere compliment today may brighten someone's day — and yours.",
+      "Choose the one task that matters most. Finishing it can make the day feel lighter.",
+      "Notice the small good things that might otherwise pass you by.",
+      "Offer the first smile when you meet someone; kindness has a way of returning.",
+      "Today is a good day to say the thank-you you have been holding back.",
+      "Do not make a rushed decision when tired. A rested mind sees more clearly.",
+      "Be open to learning something new today, even if you have only five minutes."
+    ],
+    "chung": [
+      "The answer you seek may begin with the first action you dare to take.",
+      "One of your strongest qualities is the kindness and persistence you choose to practice.",
+      "Keep going; the next step often becomes visible once you take the first.",
+      "A thoughtful question is a sign that part of the answer may already be forming within you.",
+      "You may have more strengths than you give yourself credit for. Let them be seen."
+    ]
+  },
+  "lessons": [
+    "A small lesson: gratitude can make ordinary days feel abundant. Name three good things from today.",
+    "A small lesson: a timely apology can matter more than a thousand explanations.",
+    "A small lesson: compare yourself with who you were yesterday, not with everyone else.",
+    "A small lesson: every large undertaking begins with the first ten minutes. Begin today.",
+    "A small lesson: listening fully is one of the rarest gifts you can give another person.",
+    "A small lesson: rest is not laziness; it helps you keep going for the long journey.",
+    "A small lesson: words spoken in anger are hard to take back. Pause and breathe before replying.",
+    "A small lesson: helping quietly, without seeking praise, can lighten the heart.",
+    "A small lesson: a mistake becomes a good teacher when you take time to learn from it.",
+    "A small lesson: effort helps you earn; planning and moderation help you keep.",
+    "A small lesson: share a meal with someone you love, without a phone between you.",
+    "A small lesson: speak kindly to yourself so you have more kindness to offer others.",
+    "A small lesson: what you repeat each day gradually shapes who you become.",
+    "A small lesson: do not wait to be perfect. Begin, then improve as you go."
+  ],
+  "notes": {
+    "tai": "For real financial decisions, consider the facts carefully. The mirror offers a playful reflection, not financial guidance.",
+    "all": "Inspired by traditional face-reading folklore. For entertainment only ✨"
+  },
+  "phrases": {
+    "featureLow": "The light is unclear around {feature}. I will not rush to judge while the details remain uncertain. Adjust the lighting, face the mirror, and ask me again.",
+    "featureMissing": "The features around {feature} do not yet give me enough detail for a deeper reading. I will not invent an answer just to please you.",
+    "featureLead": "You asked about {feature}. I have looked closely: {observations}.",
+    "featureMeaning": "In traditional face-reading folklore, these features are associated with {meanings}.",
+    "featureChallenge": "Their strength can become a weakness when taken too far. Knowing when to advance and when to pause matters more than any single feature.",
+    "featureFuture": "Your future is not sealed. Good possibilities grow when you use your strengths, work on weak spots, and choose your companions wisely.",
+    "featureAction": "Turn your strengths into real skills, keep one clear goal, and begin with one concrete step today.",
+    "generalIntro": "Let me look more closely… the mirror has noticed a few features worth considering.",
+    "generalCharacter": "In traditional folklore, {shape} The features {observations} are associated with {meanings}. Every strength has a possible blind spot.",
+    "generalCharacterNoTraits": "Your face shape is {shape} There are not yet enough stable details for a deeper reading of individual areas; take this as a traditional reflection, not a verdict.",
+    "fortune": {
+      "moc": "The Wood path is associated with learning and long-range vision. Results tend to come through sustained effort; changing direction too quickly can scatter that effort.",
+      "kim": "The Metal path is associated with discipline, principles, and trust. Flexibility at the right moment can strengthen your foundations; excessive rigidity may close doors to cooperation.",
+      "tho": "The Earth path is associated with patience and accumulation. Build solid foundations, nurture relationships, and avoid rushing; steady progress gives you support over time.",
+      "thuy": "The Water path is associated with adaptability and connection. Opportunities may come through new people and circumstances; keep a clear goal so you are not pulled in too many directions.",
+      "hoa": "The Fire path is associated with initiative and bold action. Drive can help you move quickly, while restraint helps protect what you build.",
+      "heart": "A broad forehead and tapered chin are traditionally linked with sensitivity and insight. Turn ideas into concrete action rather than letting thought replace action.",
+      "mix": "A balanced face shape is traditionally associated with adaptability. Opportunities become clearer when you choose the right people and work, then stay consistent."
+    },
+    "period": {
+      "U": "A prominent upper third is traditionally linked with early learning, exploration, and finding your direction.",
+      "M": "A prominent middle third is traditionally linked with the years of building skills, reputation, and achievement.",
+      "L": "A strong lower third is traditionally linked with later-life foundations, responsibility, and lasting bonds.",
+      "B": "Balanced facial thirds suggest a steady, step-by-step path rather than relying on one dramatic turning point."
+    },
+    "topic": {
+      "tinh": "In relationships, these traditional features suggest a style of approaching connection. Lasting love depends on openness, self-respect, and choosing someone who treats you well.",
+      "nghiep": "In work, progress comes when your strengths meet the right opportunity. Do not simply wait for a benefactor; make your skills visible and learn to collaborate.",
+      "tai": "Traditional face reading treats this area as a symbol of how resources are gained and managed. For lasting financial stability, build savings, avoid quick-profit promises, and do not stake your future on one poorly considered decision.",
+      "binh": "For peace of mind, the important thing is staying grounded through change. Resting, asking for support, and releasing what you cannot control are strengths too.",
+      "nay": "Today does not need a grand prophecy: choose the important task, avoid decisions made in haste, and let one small action open the way.",
+      "chung": "The face may suggest a story, but the way you live is what writes its next chapter."
+    },
+    "challenge": {
+      "moc": "Stay committed to your goal. Do not abandon your path simply because someone else's seems brighter.",
+      "kim": "Be less demanding of yourself and others. Being gentle does not make you weak.",
+      "tho": "When an opportunity comes, dare to step beyond what feels familiar. Certainty can sometimes cost you the moment.",
+      "thuy": "Keep clear boundaries and one direction. Do not scatter your energy across every invitation.",
+      "hoa": "Master impatience. One moment of restraint can protect years of progress.",
+      "heart": "Do not let sensitivity turn into hesitation. Choose one important task and follow it through.",
+      "mix": "You do not have to please everyone. Choose what truly matters and give it your energy."
+    },
+    "closing": "To move beyond an obstacle, remember: {challenge} Your future is not bound by fate; it is shaped by choices, courage, and the people who walk beside you."
+  },
+  "questionPrompts": {
+    "love": "What does traditional face reading suggest about my love life?",
+    "career": "What does my face suggest about my career?",
+    "wealth": "What does traditional face reading suggest about prosperity?",
+    "peace": "What does my face suggest about peace of mind?",
+    "today": "What should I keep in mind today?"
+  },
+  "featureNames": {
+    "eyeTail": "outer eye corners",
+    "eyeSpacing": "eye spacing",
+    "eyeOpen": "eye openness",
+    "eye": "eyes",
+    "brow": "eyebrows",
+    "glabella": "space between the brows",
+    "noseWing": "nostril wings",
+    "noseBridge": "nose bridge",
+    "nose": "nose",
+    "lips": "lips",
+    "mouth": "mouth and lips",
+    "chinJaw": "chin and jawline",
+    "forehead": "forehead and facial thirds",
+    "faceShape": "face shape"
+  }
+}

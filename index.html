@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070a1f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Thần Gương</title>
+<style>
+#brandSplash{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;z-index:99999;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#140c2b;opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
+#brandSplash img{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center center}#brandSplash .preview-mirror{width:min(62vw,340px);aspect-ratio:1;border:8px double #d8b35f;border-radius:50%;display:grid;place-items:center;color:#f0cf7a;font-size:clamp(90px,24vw,180px);text-shadow:0 0 30px #e2b75d;box-shadow:0 0 70px #b8862b,inset 0 0 50px #b8862b;background:radial-gradient(circle,#49316c 0%,#21123d 58%,#10091f 100%)}
+#brandSplash.hide{opacity:0;visibility:hidden;pointer-events:none}
+:root{--gold:#f0cf7a;--gold2:#b8862b;--ink:#f6efe0;--muted:#b9acd6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:radial-gradient(120% 90% at 50% 0%,#2a2a8f 0%,#1a1050 35%,#070a1f 70%) fixed;color:var(--ink);
+  font-family:"Palatino Linotype","Book Antiqua",Georgia,"Times New Roman",serif}
+body{overscroll-behavior:none}
+button{font-family:inherit;cursor:pointer}
+.screen{display:none;min-height:100vh;min-height:100dvh;flex-direction:column;align-items:center;
+  padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 14px)}
+.screen.active{display:flex}
+
+/* ---------- intro ---------- */
+#intro{justify-content:center;text-align:center;gap:14px}
+.logo{font-size:84px;filter:drop-shadow(0 0 24px rgba(240,207,122,.6));animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+h1{margin:0;font-size:44px;letter-spacing:2px;background:linear-gradient(180deg,#fff2c4,#e0b04a 60%,#9a6a1c);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{max-width:340px;color:var(--muted);line-height:1.55;font-size:17px;margin:0}
+.big{margin-top:10px;padding:15px 34px;border-radius:999px;border:0;font-size:20px;font-weight:700;color:#2a1a05;
+  background:linear-gradient(145deg,#fbe9a8,#d9a73e 55%,#f1d07a);box-shadow:0 6px 30px rgba(240,207,122,.35)}
+.big:active{transform:scale(.97)}
+.fine{max-width:330px;color:#8f84ad;font-size:13px;line-height:1.5;margin:6px 0 0}
+
+/* ---------- main ---------- */
+#main{gap:7px}
+.top{width:100%;max-width:460px;display:flex;align-items:center;justify-content:space-between}
+.top b{color:var(--gold);letter-spacing:1px;font-size:18px}
+.icon{background:rgba(255,255,255,.07);border:1px solid rgba(240,207,122,.25);color:var(--ink);border-radius:12px;
+  width:40px;height:40px;font-size:18px}
+.mirror{position:relative;width:min(64vw,300px,30vh);aspect-ratio:3/4;border-radius:50%/44%;padding:9px;flex:none;
+  background:linear-gradient(145deg,#f7e3a1,#b8862b 32%,#f3d98a 55%,#8a5f17 80%,#e9c76a);
+  box-shadow:0 0 40px rgba(240,207,122,.32),0 0 120px rgba(120,80,220,.4),inset 0 0 12px rgba(0,0,0,.6)}
+.glass{position:relative;width:100%;height:100%;border-radius:50%/44%;overflow:hidden;
+  background:radial-gradient(circle at 50% 40%,#3a2670,#0b0a1a 70%)}
+video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);filter:saturate(1.1) contrast(1.05)}
+.glass::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(120deg,rgba(255,255,255,.16),rgba(255,255,255,0) 35%),radial-gradient(circle,transparent 55%,rgba(10,6,30,.55) 100%)}
+#sparkles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.mirror.thinking{animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 70px rgba(240,207,122,.7),0 0 150px rgba(150,100,255,.6),inset 0 0 12px rgba(0,0,0,.6)}}
+.mirror.ripple::before{content:"";position:absolute;inset:-4px;border-radius:50%/44%;border:3px solid rgba(255,236,170,.9);
+  animation:rip 1.5s ease-out forwards;pointer-events:none}
+@keyframes rip{from{transform:scale(1);opacity:.9}to{transform:scale(1.35);opacity:0}}
+#hint{min-height:20px;font-size:14px;color:var(--muted);text-align:center}
+#geometryToggle.active,#spotToggle.active{background:rgba(240,207,122,.24);border-color:var(--gold);box-shadow:0 0 16px rgba(240,207,122,.28)}
+
+.bubble{width:100%;max-width:460px;background:rgba(255,255,255,.06);border:1px solid rgba(240,207,122,.28);border-radius:18px;
+  padding:10px 12px;min-height:64px;max-height:24vh;overflow:auto;font-size:15.5px;line-height:1.55}
+.bubble p{margin:0 0 .45em}
+.bubble .trait{color:#efe6ff}
+.bubble .close{color:var(--gold);font-style:italic}
+.bubble .measure{color:#cfc3ea;font-size:14.5px}
+.bubble .note{color:#8f84ad;font-size:13px}
+.dots::after{content:"";animation:dots 1.2s steps(4,end) infinite}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+#actions{display:none;gap:8px;width:100%;max-width:460px}
+#actions.show{display:flex}
+.ghost{flex:1;padding:10px;border-radius:12px;border:1px solid rgba(240,207,122,.4);background:rgba(240,207,122,.08);color:var(--gold);font-size:15px}
+#retry{display:none}
+#retry.show{display:block}
+.chips{display:flex;gap:7px;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;width:100%;max-width:460px}
+.chip{padding:7px 12px;border-radius:999px;border:1px solid rgba(240,207,122,.35);background:rgba(255,255,255,.05);color:var(--ink);font-size:14.5px}
+.chip:active{background:rgba(240,207,122,.2)}
+.row{display:flex;gap:8px;width:100%;max-width:460px;margin-top:2px}
+.row input{flex:1;min-width:0;padding:12px 14px;border-radius:14px;border:1px solid rgba(240,207,122,.4);background:rgba(10,6,30,.7);
+  color:var(--ink);font-size:16px;font-family:inherit;outline:none}
+.row input:focus{border-color:var(--gold)}
+.row .icon{height:46px;width:46px}
+.row .go{background:linear-gradient(145deg,#fbe9a8,#d9a73e);color:#2a1a05;border:0;font-weight:700}
+#mic.on{background:#c0392b;border-color:#c0392b}
+
+/* ---------- responsive compact layout v0.4 ---------- */
+.screen{padding-left:12px;padding-right:12px}
+#main{gap:6px;justify-content:flex-start}
+.top{min-height:34px}
+.mirror{width:min(58vw,280px,29vh);padding:8px}
+#hint{min-height:18px;max-width:460px;line-height:1.35}
+.bubble{padding:9px 11px;min-height:54px;max-height:20vh;font-size:15px;line-height:1.45}
+.bubble .measure{font-size:14px}
+.bubble .note{font-size:12.5px}
+.chips{padding:1px 0 3px}
+.chip{padding:7px 11px;font-size:14px;white-space:nowrap}
+.row{margin-top:0}
+.row input{padding:11px 12px}
+.row .icon{height:44px;width:44px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-height:720px){
+  .screen{padding-top:calc(env(safe-area-inset-top) + 8px);padding-bottom:calc(env(safe-area-inset-bottom) + 8px)}
+  #main{gap:4px}
+  .mirror{width:min(50vw,230px,25vh);padding:7px}
+  #hint{font-size:13px;min-height:16px}
+  .bubble{max-height:17vh;min-height:46px;padding:8px 10px;font-size:14px}
+  .chip{padding:6px 10px;font-size:13px}
+  .row .icon{height:42px;width:42px}
+}
+@media(min-width:700px){
+  .mirror{width:min(280px,30vh)}
+}
+#dbg{position:fixed;left:6px;top:6px;margin:0;padding:6px 8px;border-radius:8px;background:rgba(0,0,0,.7);color:#9f9;font:11px/1.35 monospace;
+  z-index:9;pointer-events:none;display:none;max-width:60vw}
+
+/* ---------- modal ---------- */
+#modal{position:fixed;inset:0;background:rgba(5,3,15,.88);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+#modal.show{display:flex}
+.sheet{display:flex;flex-direction:column;gap:12px;align-items:center;max-height:100%}
+.sheet img{max-width:100%;max-height:72vh;border-radius:14px;box-shadow:0 10px 50px rgba(0,0,0,.6)}
+.sheet .btns{display:flex;gap:8px;width:100%;max-width:420px}
+
+.lang-switch{display:flex;align-items:center;gap:4px;padding:3px;border:1px solid rgba(240,207,122,.28);border-radius:999px;background:rgba(8,5,25,.55)}
+.lang-switch button{border:0;border-radius:999px;padding:5px 9px;background:transparent;color:var(--muted);font:600 12px/1.2 Arial,sans-serif}
+.lang-switch button.active{background:linear-gradient(145deg,#fbe9a8,#d9a73e);color:#2a1a05}
+</style>
+<meta name="description" content="Thần Gương: soi khuôn mặt, hỏi theo từng bộ phận và nhận lời luận giải nhân tướng học mang tính giải trí." data-i18n-content="app.metaDescription">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Thần Gương – Gương biết xem tướng" data-i18n-content="app.ogTitle">
+<meta property="og:description" content="Soi gương, hỏi điều ngươi muốn biết, nhận lời luận giải theo từng bộ phận." data-i18n-content="app.ogDescription">
+<meta property="og:url" content="https://conbac.github.io/guong-than/">
+</head>
+<body>
+<div id="brandSplash" aria-hidden="true"><div class="preview-mirror">◉</div></div>
+<pre id="dbg"></pre>
+
+<!-- ============ MÀN GIỚI THIỆU ============ -->
+<section id="intro" class="screen active">
+  <div class="lang-switch" aria-label="Language"><button type="button" data-locale="vi">VI</button><button type="button" data-locale="en">EN</button></div>
+  <div class="logo">🪞</div>
+  <h1 data-i18n="app.name">Thần Gương</h1>
+  <p class="sub" data-i18n="app.tagline">Soi mặt vào gương, hỏi điều ngươi muốn biết — gương sẽ luận bàn nhân tướng của ngươi theo hướng tích cực.</p>
+  <button class="big" id="start" data-i18n="actions.start">✨ Soi gương</button>
+  <div class="fine"><p data-i18n="app.privacy">Khuôn mặt chỉ được xử lý ngay trên máy của bạn, không tải ảnh lên đâu cả.</p><p data-i18n="app.entertainment">Nội dung chỉ mang tính giải trí, không phải dự đoán khoa học.</p><p data-i18n="app.microphonePrivacy">Nếu dùng mic, trình duyệt có thể gửi giọng nói tới máy chủ nhận dạng của hãng trình duyệt.</p></div>
+</section>
+
+<!-- ============ MÀN GƯƠNG ============ -->
+<section id="main" class="screen">
+  <div class="top">
+    <span class="lang-switch" aria-label="Language"><button type="button" data-locale="vi">VI</button><button type="button" data-locale="en">EN</button></span>
+    <b data-i18n="mirror.title">🪞 Thần Gương</b>
+    <div style="display:flex;gap:6px">
+      <button class="icon" id="spotToggle" title="Bật/tắt hiệu ứng soi khuôn mặt" aria-label="Bật/tắt hiệu ứng soi" data-i18n-title="mirror.spotlight" data-i18n-aria-label="mirror.spotlight" aria-pressed="false">🔦</button>
+      <button class="icon" id="geometryToggle" title="Bật/tắt bản đồ hình học" data-i18n-title="mirror.geometry">📐</button>
+      <button class="icon" id="sound" title="Bật/tắt giọng gương" data-i18n-title="mirror.sound">🔇</button>
+    </div>
+  </div>
+  <div class="mirror" id="mirror">
+    <div class="glass">
+      <video id="video" playsinline muted autoplay></video>
+      <canvas id="sparkles"></canvas>
+    </div>
+  </div>
+  <div id="hint"></div>
+  <div class="bubble" id="bubble"><div id="speech"></div></div>
+  <button class="ghost" id="retry" style="max-width:460px;width:100%" data-i18n="actions.retry">Thử lại</button>
+  <div id="actions">
+    <button class="ghost" id="replayBtn" data-i18n="actions.replay">🔊 Nghe lại</button>
+    <button class="ghost" id="cardBtn" data-i18n="actions.shareCard">📜 Thẻ chia sẻ</button>
+    <button class="ghost" id="againBtn" data-i18n="actions.askAgain">🔁 Hỏi tiếp</button>
+  </div>
+  <div class="chips" id="chips">
+    <button class="chip" data-q="Tình duyên của ta thế nào?" data-i18n="topics.love">❤️ Tình duyên</button>
+    <button class="chip" data-q="Sự nghiệp của ta ra sao?" data-i18n="topics.career">💼 Sự nghiệp</button>
+    <button class="chip" data-q="Tài lộc của ta thế nào?" data-i18n="topics.wealth">💰 Tài lộc</button>
+    <button class="chip" data-q="Ta có được bình an không?" data-i18n="topics.peace">🕊️ Bình an</button>
+    <button class="chip" data-q="Hôm nay của ta thế nào?" data-i18n="topics.today">🌙 Hôm nay</button>
+  </div>
+  <div class="row">
+    <input id="q" type="text" placeholder="Ngươi muốn biết gì?" data-i18n-placeholder="question.placeholder" autocomplete="off" maxlength="200">
+    <button class="icon" id="mic" title="Nói với gương" data-i18n-title="actions.speak">🎤</button>
+    <button class="icon go" id="send" title="Hỏi" data-i18n-title="actions.ask">➤</button>
+  </div>
+</section>
+
+<!-- ============ THẺ CHIA SẺ ============ -->
+<div id="modal">
+  <div class="sheet">
+    <img id="cardImg" alt="Thẻ Thần Gương">
+    <div class="btns">
+      <button class="ghost" id="shareBtn" data-i18n="actions.share">📤 Chia sẻ</button>
+      <button class="ghost" id="dlBtn" data-i18n="actions.saveImage">⬇️ Lưu ảnh</button>
+      <button class="ghost" id="closeBtn" data-i18n="actions.close">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<noscript>Thần Gương cần bật JavaScript.</noscript>
+<script src="./locales/i18n.js"></script>
+
+<script>
+(function(){
+  const splash=document.getElementById('brandSplash');
+  const hide=()=>{ if(splash) splash.classList.add('hide'); };
+  // Sau splash logo Android, giữ ảnh gương đồng toàn màn hình rồi mới vào giao diện.
+  let dismissed=false;
+  const dismiss=()=>{if(dismissed)return;dismissed=true;hide();};
+  // Giữ hình gương đồng đủ lâu để tạo cảm giác mở màn trang trọng.
+  // Thời gian tính từ khi trang đã tải xong; lớp phủ tự mờ dần sau 4,8 giây.
+  window.addEventListener('load',()=>setTimeout(dismiss,4800),{once:true});
+  // Dự phòng trên máy tải chậm; vẫn bảo đảm ứng dụng không bị che vô hạn.
+  setTimeout(dismiss,8000);
+})();
+</script>
+<script type="module">
+
+/*PURE:BEGIN*/
+/* ===================================================================
+   PHẦN LOGIC THUẦN (không đụng DOM): landmark -> đặc điểm -> nhãn -> lời gương
+   Khung luận giải theo nhân tướng học truyền thống: Ngũ hình, Tam đình, Ngũ nhãn,
+   Ngũ quan (mày – mắt – mũi – miệng) và Thập nhị cung. Luôn diễn đạt theo hướng tích cực.
+   Mọi ngưỡng nằm trong CFG; mở trang với ?debug=1 để xem số đo thật rồi chỉnh.
+   Ưu tiên các số đo "so sánh nội tại" (tỉ lệ giữa các bộ phận trên cùng một khuôn mặt)
+   vì ít phụ thuộc vào camera, khoảng cách và góc chụp.
+   =================================================================== */
+const CFG = {
+  minFaceW: 0.26, maxFaceW: 0.85, maxRoll: 0.30, yawLo: 0.72, yawHi: 1.39,
+  face: { long: 1.40, round: 1.22, squareJaw: 0.85, taperJaw: 0.75, kimTho: 1.27, fire: 0.88, heart: 1.18 },
+  thirdsBias: 1.25, thirdsGap: 0.04,
+  spacing: { wide: 1.12, close: 0.92 },
+  open: { big: 0.36, narrow: 0.27 },
+  slant: { up: 0.10, down: 0.02 },
+  browGap: { high: 1.05, close: 0.75 },
+  browShape: { arch: 0.11, rise: 0.10, down: -0.03 },
+  browLen: { long: 0.30, short: 0.05 },
+  glabella: { wide: 1.40, narrow: 1.00 },
+  noseW: { wide: 0.30, slim: 0.25 },
+  noseL: { long: 0.33, short: 0.27 },
+  mouthW: { wide: 0.40, small: 0.34 },
+  lip: { full: 0.45, thin: 0.30 },
+  lift: 0.025,
+  mouthOpen: 0.15};
+
+function computeFeatures(lm, W, H) {
+  const C = CFG;
+  const P = i => ({ x: lm[i].x * W, y: lm[i].y * H });
+  const d = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+  let a, b;
+  if (lm.length >= 478) { a = P(468); b = P(473); }
+  else { a = mid(P(33), P(133)); b = mid(P(362), P(263)); }
+  if (a.x > b.x) { const t = a; a = b; b = t; }
+  const th = Math.atan2(b.y - a.y, b.x - a.x), c = Math.cos(th), s = Math.sin(th);
+  const R = p => ({ x: p.x * c + p.y * s, y: -p.x * s + p.y * c });
+  const RP = i => R(P(i));
+
+  const faceW = d(P(234), P(454)), faceH = d(P(10), P(152));
+  const out = { ok: false, hint: 'Gương chưa thấy rõ mặt ngươi', f: null, mouthOpen: false, theta: th };
+  if (!(faceW > 0 && faceH > 0)) return out;
+
+  const fw = faceW / W;
+  const yaw = d(P(1), P(234)) / Math.max(1e-6, d(P(1), P(454)));
+  out.hint = '';
+  if (fw < C.minFaceW) out.hint = 'Lại gần gương thêm một chút nhé';
+  else if (fw > C.maxFaceW) out.hint = 'Lùi ra xa một chút nhé';
+  else if (Math.abs(th) > C.maxRoll) out.hint = 'Giữ đầu thẳng một chút nhé';
+  else if (yaw < C.yawLo || yaw > C.yawHi) out.hint = 'Nhìn thẳng vào gương nhé';
+  else out.ok = true;
+
+  const eyeW = (d(P(33), P(133)) + d(P(263), P(362))) / 2;
+  const mouthWpx = d(P(61), P(291));
+  const up = d(P(10), P(9)) * C.thirdsBias, mi = d(P(9), P(2)), lo = d(P(2), P(152));
+  const sum = up + mi + lo;
+  const cy = (RP(13).y + RP(14).y) / 2;
+  const cornerY = (RP(61).y + RP(291).y) / 2;
+
+  /* lông mày: độ dốc đuôi mày, độ cong, độ dài so với mắt */
+  const browStat = (inner, outer, mids) => {
+    const I = RP(inner), O = RP(outer), span = Math.abs(I.x - O.x) || 1e-6;
+    let arch = -1e9;
+    for (const m of mids) {
+      const M = RP(m), t = (M.x - O.x) / ((I.x - O.x) || 1e-6);
+      arch = Math.max(arch, (O.y + t * (I.y - O.y) - M.y) / span);
+    }
+    return { slope: (I.y - O.y) / span, arch };
+  };
+  const bl = browStat(107, 70, [63, 105, 66]), br = browStat(336, 300, [296, 334, 293]);
+
+  const f = {
+    faceRatio: faceH / faceW,
+    jawRatio: d(P(172), P(397)) / faceW,
+    foreheadVsJaw: d(P(54), P(284)) / d(P(172), P(397)),
+    tU: up / sum, tM: mi / sum, tL: lo / sum,
+    eyeSpacing: d(P(133), P(362)) / eyeW,
+    eyeOpen: (d(P(159), P(145)) + d(P(386), P(374))) / 2 / eyeW,
+    eyeSlant: ((RP(133).y - RP(33).y) + (RP(362).y - RP(263).y)) / 2 / eyeW,
+    browGap: (d(P(105), P(159)) + d(P(334), P(386))) / 2 / eyeW,
+    browSlope: (bl.slope + br.slope) / 2,
+    browArch: (bl.arch + br.arch) / 2,
+    browOver: ((RP(33).x - RP(70).x) + (RP(300).x - RP(263).x)) / 2 / eyeW,
+    glabella: d(P(107), P(336)) / eyeW,
+    noseW: d(P(129), P(358)) / faceW,
+    noseL: d(P(168), P(2)) / faceH,
+    mouthW: mouthWpx / faceW,
+    lip: (d(P(0), P(17)) - d(P(13), P(14))) / mouthWpx,
+    lift: (cy - cornerY) / mouthWpx
+  };
+  out.mouthOpen = d(P(13), P(14)) / mouthWpx > C.mouthOpen;
+  if (!Object.values(f).every(Number.isFinite)) { out.ok = false; return out; }
+  out.f = f;
+  return out;
+}
+
+function median(buf) {
+  const keys = Object.keys(buf[0]), out = {};
+  for (const k of keys) {
+    const v = buf.map(o => o[k]).sort((x, y) => x - y);
+    const m = v.length >> 1;
+    out[k] = v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
+  }
+  return out;
+}
+
+function classify(f) {
+  const C = CFG, L = {};
+  /* Ngũ hình: Mộc (dài) – Kim (vuông) – Thổ (đầy, rộng, hơi ngắn) – Thủy (tròn) – Hỏa (trán gọn, hàm rộng) */
+  if (f.faceRatio >= C.face.long) L.shape = 'moc';
+  else if (f.foreheadVsJaw <= C.face.fire && f.jawRatio >= 0.80) L.shape = 'hoa';
+  else if (f.jawRatio >= C.face.squareJaw) L.shape = f.faceRatio >= C.face.kimTho ? 'kim' : 'tho';
+  else if (f.faceRatio <= C.face.round) L.shape = 'thuy';
+  else if (f.jawRatio <= C.face.taperJaw || f.foreheadVsJaw >= C.face.heart) L.shape = 'heart';
+  else L.shape = 'mix';
+  L.jaw = f.jawRatio >= C.face.squareJaw ? 'square' : f.jawRatio <= C.face.taperJaw ? 'taper' : 'soft';
+
+  const sh = { U: f.tU, M: f.tM, L: f.tL };
+  const top = Object.keys(sh).sort((x, y) => sh[y] - sh[x])[0];
+  const others = Object.keys(sh).filter(k => k !== top);
+  const gap = sh[top] - (sh[others[0]] + sh[others[1]]) / 2;
+  L.thirds = gap > C.thirdsGap ? top : 'B';
+
+  L.spacing = f.eyeSpacing >= C.spacing.wide ? 'wide' : f.eyeSpacing <= C.spacing.close ? 'close' : 'mid';
+  L.open = f.eyeOpen >= C.open.big ? 'big' : f.eyeOpen <= C.open.narrow ? 'narrow' : 'mid';
+  L.slant = f.eyeSlant >= C.slant.up ? 'up' : f.eyeSlant <= C.slant.down ? 'down' : 'flat';
+  L.browGap = f.browGap >= C.browGap.high ? 'high' : f.browGap <= C.browGap.close ? 'close' : 'mid';
+  L.browShape = f.browArch >= C.browShape.arch ? 'arch' : f.browSlope >= C.browShape.rise ? 'rise' : f.browSlope <= C.browShape.down ? 'down' : 'flat';
+  L.browLen = f.browOver >= C.browLen.long ? 'long' : f.browOver <= C.browLen.short ? 'short' : 'mid';
+  L.glabella = f.glabella >= C.glabella.wide ? 'wide' : f.glabella <= C.glabella.narrow ? 'narrow' : 'mid';
+  L.noseW = f.noseW >= C.noseW.wide ? 'wide' : f.noseW <= C.noseW.slim ? 'slim' : 'mid';
+  L.noseL = f.noseL >= C.noseL.long ? 'long' : f.noseL <= C.noseL.short ? 'short' : 'mid';
+  L.mouthW = f.mouthW >= C.mouthW.wide ? 'wide' : f.mouthW <= C.mouthW.small ? 'small' : 'mid';
+  L.lip = f.lip >= C.lip.full ? 'full' : f.lip <= C.lip.thin ? 'thin' : 'mid';
+  L.smile = f.lift >= C.lift ? 'lift' : 'flat';
+  return L;
+}
+
+/* ---------- nội dung: luôn tích cực, mơ hồ vừa đủ; không phán sức khỏe/tuổi thọ/chủng tộc/độ "đẹp" ---------- */
+let TOPIC_NAME = { tinh: 'tình duyên', nghiep: 'sự nghiệp', tai: 'tài lộc', binh: 'sự bình an trong lòng', nay: 'ngày hôm nay', chung: 'điều ngươi hỏi' };
+
+let INTROS = [
+  'Hừm… để ta nhìn kỹ nào.',
+  'Mặt gương gợn sóng… ta thấy rồi.',
+  'Lại gần thêm chút nữa nào… ừ, được rồi.',
+  'Ánh sáng đang tụ lại nơi trán ngươi…'
+];
+
+/* Ngũ hình — mỗi trường phái xếp hơi khác nhau; gương theo cách phổ biến nhất */
+let OPEN = {
+  moc: 'Khuôn mặt thanh dài thuộc hình Mộc — tướng cây cao: tầm nhìn xa, có chí, hợp đường học hỏi và vươn lên bền bỉ.',
+  kim: 'Khuôn mặt vuông vức thuộc hình Kim — ngay thẳng, có nguyên tắc, đã nói là làm, rất đáng tin.',
+  tho: 'Khuôn mặt đầy đặn, rộng, hơi ngắn thuộc hình Thổ — điềm tĩnh, vững chãi, ai cũng muốn nương tựa.',
+  thuy: 'Khuôn mặt tròn đầy thuộc hình Thủy — linh hoạt, dễ thích nghi, giàu thấu cảm nên đi đến đâu cũng dễ được lòng người.',
+  hoa: 'Trán gọn, hàm rộng thuộc hình Hỏa — nhiệt huyết, can đảm, làm gì cũng dốc hết mình.',
+  heart: 'Trán rộng, cằm thon — người xưa cho là tướng thiên về trí tuệ: nhạy cảm, tinh tế, có duyên được quý nhân để mắt.',
+  mix: 'Khuôn mặt trái xoan cân đối, vừa dài vừa tròn — hòa giữa Mộc và Thủy (có trường phái xếp vào hình Kim): hài hòa, mềm mỏng mà vẫn có nội lực.'
+};
+
+/* focus = bộ phận để luồng sáng chiếu tới; tags = chủ đề mà đặc điểm này phù hợp để luận */
+let TRAITS = [
+  { key: 'slant', focus: 'eyeTail', tags: ['tinh'], lines: {
+    up: 'Đuôi mắt vút lên (ngư vĩ — Phu thê cung): thường có duyên, được người đối diện chú ý ngay từ ánh nhìn.',
+    flat: 'Đuôi mắt ngang đều (ngư vĩ — Phu thê cung): tình cảm bền, chân thành, dễ tạo niềm tin.',
+    down: 'Đuôi mắt mềm rủ nhẹ (ngư vĩ — Phu thê cung): nét hiền, giàu tình cảm; người ở bên thấy được che chở.' } },
+  { key: 'open', focus: 'eyes', tags: ['tinh', 'binh'], lines: {
+    big: 'Mắt to, sáng (Giám sát quan): tâm hồn trong, nhiều cảm xúc; ngươi quan sát tinh và nhớ lâu những điều đẹp.',
+    narrow: 'Mắt dài, khép vừa (Giám sát quan): ánh nhìn sâu và điềm đạm, hợp người suy nghĩ kỹ rồi mới nói.',
+    mid: 'Mắt vừa vặn (Giám sát quan): nhìn được cả thực tế lẫn mơ mộng, biết cân bằng.' } },
+  { key: 'spacing', focus: 'spacing', tags: ['binh', 'nghiep'], lines: {
+    wide: 'Hai mắt cách nhau hơn một chiều dài mắt (ngũ nhãn thoáng): phóng khoáng, nhìn rộng, ít chấp nhặt.',
+    close: 'Hai mắt gần nhau hơn một chiều dài mắt (ngũ nhãn gọn): tập trung, kiên định, đã chọn thì theo đến cùng.',
+    mid: 'Khoảng cách hai mắt xấp xỉ một chiều dài mắt — đúng chuẩn ngũ nhãn: tâm tính ổn định, biết giữ mình.' } },
+  { key: 'browGap', focus: 'browGap', tags: ['tai', 'binh'], lines: {
+    high: 'Khoảng mày – mắt rộng thoáng (Điền trạch cung): đời sống thong dong, hợp tích lũy nền tảng dần dần.',
+    close: 'Khoảng mày – mắt gọn (Điền trạch cung): quyết đoán, nghĩ nhanh làm nhanh, biết gom góp từng chút.',
+    mid: 'Khoảng mày – mắt vừa phải (Điền trạch cung): biết cân bằng giữa tham vọng và an cư.' } },
+  { key: 'browShape', focus: 'brow', tags: ['nghiep', 'tinh'], lines: {
+    arch: 'Mày cong như trăng non (Bảo thọ quan): mềm mà có chí, dễ được quý nhân nâng đỡ.',
+    rise: 'Mày vút lên như kiếm (kiếm mi): chí lớn, quyết đoán, hợp vai trò dẫn dắt hay việc cần bản lĩnh.',
+    flat: 'Mày ngang như chữ nhất (Bảo thọ quan): nhân nghĩa, sớm định hình mục tiêu và đi đều bước.',
+    down: 'Mày xuôi nhẹ về đuôi (Bảo thọ quan): hiền hậu, nhẫn nại; người xung quanh thấy dễ gần và an tâm.' } },
+  { key: 'browLen', focus: 'brow', tags: ['nghiep', 'binh'], lines: {
+    long: 'Mày dài vượt đuôi mắt (Huynh đệ cung): nhiều bạn tốt, anh em và quý nhân giúp sức.',
+    short: 'Mày gọn, không vượt đuôi mắt (Huynh đệ cung): tự lực, quyết liệt; hãy chủ động vun đắp thêm tình bạn và anh em.',
+    mid: 'Mày dài vừa đuôi mắt (Huynh đệ cung): quan hệ anh em, bạn bè hài hòa, ít xích mích.' } },
+  { key: 'glabella', focus: 'glabella', tags: ['nghiep', 'binh'], lines: {
+    wide: 'Ấn đường rộng thoáng (Mệnh cung): lòng dạ rộng, tầm nhìn xa, dễ gặp thời cơ.',
+    narrow: 'Ấn đường gọn (Mệnh cung): tập trung, cẩn trọng, làm gì chắc nấy.',
+    mid: 'Ấn đường cân đối (Mệnh cung): tâm thế ổn, đứng giữa ngã ba vẫn chọn được hướng.' } },
+  { key: 'thirds', focus: 'thirds', tags: ['nghiep', 'tai', 'binh'], lines: {
+    U: 'Thượng đình vượng (vùng trán, tiền vận): đầu óc linh hoạt, thuận đường học hành, sáng tạo từ sớm.',
+    M: 'Trung đình vượng (mày đến chóp mũi, trung vận): quãng giữa đời là lúc ngươi bứt phá, sức bền tốt.',
+    L: 'Hạ đình vững (mũi đến cằm, hậu vận): càng về sau càng có nền tảng, càng nhiều người nương tựa.',
+    B: 'Tam đình cân đối (trán – mũi – cằm gần bằng nhau): tiền, trung, hậu vận đều đặn, ít sóng gió lớn.' } },
+  { key: 'noseW', focus: 'noseW', tags: ['tai'], lines: {
+    wide: 'Cánh mũi đầy đặn (Tài bạch cung): tướng giữ của, biết tích lũy; tiền đến có thể chậm nhưng vững.',
+    slim: 'Cánh mũi thanh (Tài bạch cung): tinh tế trong chi tiêu, biết dồn công sức đúng chỗ.',
+    mid: 'Cánh mũi cân đối (Tài bạch cung): tài vận hanh thông khi ngươi kiên trì với kế hoạch.' } },
+  { key: 'noseL', focus: 'noseL', tags: ['nghiep', 'tai'], lines: {
+    long: 'Sống mũi dài, thẳng (Thẩm biện quan): chí hướng rõ ràng, biết tự lập sớm.',
+    short: 'Sống mũi gọn (Thẩm biện quan): nhanh nhẹn, hợp việc linh hoạt, nắm bắt thời cơ đúng lúc.',
+    mid: 'Sống mũi vừa vặn (Thẩm biện quan): có chính kiến mà vẫn biết lắng nghe, hợp làm việc nhóm.' } },
+  { key: 'mouthW', focus: 'mouth', tags: ['tai', 'nghiep'], lines: {
+    wide: 'Miệng rộng (Xuất nạp quan): ăn nói có duyên, dễ kết nối, có sức thuyết phục và lộc từ lời nói.',
+    small: 'Miệng gọn (Xuất nạp quan): kín đáo, biết giữ lời; người ta yên tâm giao việc.',
+    mid: 'Miệng cân đối (Xuất nạp quan): lời nói vừa đủ, đúng lúc nên thường được tin.' } },
+  { key: 'lip', focus: 'mouth', tags: ['tinh'], lines: {
+    full: 'Môi đầy: tình cảm nồng ấm, sống chân thành và biết yêu thương hết lòng.',
+    thin: 'Môi thanh: lý trí, rõ ràng, biết điều gì đáng giữ trong tình cảm.',
+    mid: 'Môi hài hòa: tình cảm vừa sâu vừa tỉnh táo, ít khi bốc đồng.' } },
+  { key: 'smile', focus: 'mouth', tags: ['tinh', 'binh'], lines: {
+    lift: 'Khóe môi cong nhẹ: ngươi mang năng lượng dễ chịu, nụ cười là nam châm hút quý nhân.',
+    flat: 'Khóe môi thẳng, nghiêm nghị: ngươi sống có nguyên tắc, và khi cười thì ai cũng thấy ấm.' } },
+  { key: 'jaw', focus: 'jaw', tags: ['binh', 'nghiep'], lines: {
+    square: 'Địa các vuông vức (cằm – hàm, cũng là Nô bộc cung): bền bỉ, hậu vận vững, được người dưới tin cậy.',
+    taper: 'Địa các thon (cằm – hàm): tâm hồn nhạy cảm, hợp việc đòi hỏi sự tinh tế; nhớ nghỉ ngơi và thương lấy mình.',
+    soft: 'Địa các mềm tròn (cằm – hàm): dễ hòa hợp, người xung quanh thấy thoải mái khi ở bên.' } }
+];
+
+/* Cặp đặc điểm đi cùng nhau — luận gộp, sát khuôn mặt hơn từng nét riêng lẻ */
+let COMBOS = [
+  { when: L => L.slant === 'up' && L.open === 'narrow', focus: 'eyes', tags: ['tinh', 'nghiep'],
+    text: 'Mắt dài, đuôi vút (dáng mắt phượng): thần thái cuốn hút, nhiều duyên và dễ được quý nhân nâng đỡ.' },
+  { when: L => L.open === 'big' && L.slant === 'down', focus: 'eyes', tags: ['tinh', 'binh'],
+    text: 'Mắt to, đuôi mềm: nhân hậu, giàu cảm xúc, dễ được người khác thương mến.' },
+  { when: L => L.browLen === 'long' && L.browShape === 'arch', focus: 'brow', tags: ['nghiep', 'binh', 'tinh'],
+    text: 'Mày dài và cong như trăng non: mềm mỏng mà có chí, dễ được quý nhân đề bạt.' },
+  { when: L => L.noseW === 'wide' && L.mouthW === 'wide', focus: 'noseW', tags: ['tai'],
+    text: 'Tài bạch cung đầy, Xuất nạp quan rộng: vừa biết giữ vừa biết nói — có lộc từ lời nói lẫn sự tích lũy.' },
+  { when: L => L.thirds === 'L' && L.jaw === 'square', focus: 'jaw', tags: ['binh', 'tai', 'nghiep'],
+    text: 'Hạ đình vượng cùng địa các vững: hậu vận có nền, càng đi càng chắc.' },
+  { when: L => L.browGap === 'close' && L.glabella === 'narrow', focus: 'glabella', tags: ['nghiep'],
+    text: 'Mày mắt gần, ấn đường gọn: tập trung cao độ, đã làm thì làm đến nơi đến chốn.' },
+  { when: L => L.spacing === 'mid' && L.thirds === 'B', focus: 'face', tags: ['binh', 'nghiep'],
+    text: 'Ngũ nhãn chuẩn, tam đình đều: tướng hài hòa, tâm tính vững nên ít bị cuốn theo sóng gió.' }
+];
+
+let CLOSE = {
+  tinh: [
+    'Duyên đến khi ngươi sống thật với mình — cứ là ngươi, đúng người sẽ tự nhìn thấy.',
+    'Đừng vội tìm, hãy mở lòng; duyên lành thường đến lúc ngươi đang làm điều mình yêu.',
+    'Một lời hỏi han chân thành hôm nay có thể là hạt giống của duyên lành.',
+    'Duyên của ngươi nở muộn mà thơm — kiên nhẫn là bí quyết.',
+    'Trước khi mong người hiểu mình, hãy kể cho họ nghe một điều thật về ngươi.'
+  ],
+  nghiep: [
+    'Việc lớn bắt đầu từ một bước nhỏ ngươi dám đi trong tuần này.',
+    'Quý nhân thường xuất hiện sau khi ngươi chủ động chia sẻ điều mình đang làm.',
+    'Hãy tin vào sự bền bỉ của mình; con đường ngươi đi sẽ sáng dần theo năm tháng.',
+    'Học thêm một kỹ năng nhỏ mỗi tháng — ba năm sau ngươi sẽ tự ngạc nhiên.',
+    'Đừng so mình với người khác; so với ngươi của năm ngoái là đủ.'
+  ],
+  tai: [
+    'Tài lộc đến từ giá trị ngươi tạo ra — và từ thói quen giữ gìn đều đặn.',
+    'Ngươi hợp lối đi chậm mà chắc; tiền bạc quý người đối xử với nó có kế hoạch.',
+    'Lộc hay đến với người biết cảm ơn và biết chia sẻ — ngươi nhớ làm điều ấy.',
+    'Mở thêm một nguồn nhỏ, giữ chặt một nguyên tắc — đó là cách tài vận lớn lên.',
+    'Người ta nói của cải do công, phúc do tâm — ngươi có đủ cả hai.'
+  ],
+  binh: [
+    'Bình an không phải là hết việc phải lo, mà là biết mình đủ vững để đón việc ấy. Ngươi có điều đó.',
+    'Hãy dành mười phút hôm nay chỉ cho riêng mình; ngươi xứng đáng được vậy.',
+    'Người có tướng như ngươi càng sống chậm lại, càng thấy phúc đến gần.',
+    'Hít một hơi dài, nhìn lại những gì đã vượt qua — ngươi mạnh hơn ngươi nghĩ.',    'Một cuộc gọi cho người thương hôm nay sẽ làm lòng ngươi nhẹ hơn trăm lời gương nói.'
+  ],
+  nay: [
+    'Hôm nay hợp để bắt đầu điều ngươi hay trì hoãn.',
+    'Hôm nay một lời khen chân thành sẽ trở lại với ngươi gấp đôi.',
+    'Hôm nay hãy ưu tiên một việc quan trọng nhất; xong nó, ngươi sẽ thấy nhẹ cả ngày.',
+    'Có tin nhỏ vui đến vào buổi chiều — hãy để ý những điều giản dị.',
+    'Gặp ai hôm nay cũng mỉm cười trước; vận may thích những người tử tế.',
+    'Hôm nay là ngày tốt để nói lời cảm ơn mà ngươi vẫn còn giữ.',
+    'Đừng vội quyết khi đang mệt; để mai, đầu óc ngươi sẽ sáng hơn.',
+    'Hôm nay ngươi hợp học điều mới — dù chỉ năm phút.'
+  ],
+  chung: [
+    'Điều ngươi hỏi, câu trả lời nằm ở lần ngươi dám hành động đầu tiên.',
+    'Phúc tướng của ngươi nằm ở sự tử tế và bền bỉ — cứ giữ lấy.',
+    'Cứ đi, đường sẽ hiện; gương thấy nhiều ánh sáng phía trước.',
+    'Hỏi hay lắm, và ngươi đã có sẵn nửa câu trả lời trong lòng.',
+    'Ngươi có nhiều điều tốt hơn ngươi tưởng; hãy cho người khác thấy chúng.'
+  ]
+};
+
+let NOTE_TAI = 'Chuyện tiền bạc thật, ngươi hãy tự cân nhắc kỹ — gương chỉ gửi lời vui.';
+let NOTE_ALL = 'Lời gương theo nhân tướng học truyền thống, chỉ mang tính giải trí ✨';
+function focusOf(key, label) {
+  if (key === 'thirds') return label === 'U' ? 'thirdsU' : label === 'M' ? 'thirdsM' : label === 'L' ? 'thirdsL' : 'face';
+  const t = TRAITS.find(x => x.key === key);
+  return t ? t.focus : 'face';
+}
+
+function hash(str) {
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (let i = 0; i < str.length; i++) {
+    const ch = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (h1 ^ h2) >>> 0;
+}
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function shuffle(arr, rnd) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/* Lời đọc mới được tạo trực tiếp từ các nhãn hình thái camera đo được; không chọn ngẫu nhiên đặc điểm. */
+let LESSONS = [
+  'Bài học nhỏ: người giàu lòng biết ơn thường thấy mình đủ đầy hơn. Tối nay hãy kể ra ba điều tốt của ngày hôm nay.',
+  'Bài học nhỏ: một lời xin lỗi đúng lúc nhẹ hơn nghìn lời giải thích. Đừng để đến mai.',
+  'Bài học nhỏ: đừng so mình với người khác, hãy so với chính ngươi của hôm qua.',
+  'Bài học nhỏ: việc lớn nào cũng bắt đầu từ mười phút đầu tiên. Hãy bắt đầu ngay hôm nay.',
+  'Bài học nhỏ: lắng nghe trọn vẹn là món quà hiếm nhất ngươi có thể tặng ai đó.',
+  'Bài học nhỏ: nghỉ ngơi không phải lười biếng, đó là cách ngươi giữ sức đi đường dài.',
+  'Bài học nhỏ: lời nói lúc nóng giận khó thu lại, hãy hít sâu ba nhịp rồi hãy đáp.',
+  'Bài học nhỏ: giúp người một việc nhỏ mà không cần ai biết, lòng sẽ nhẹ đi nhiều.',
+  'Bài học nhỏ: sai lầm là thầy giỏi nếu ngươi chịu ngồi lại học nó.',
+  'Bài học nhỏ: tiền kiếm được nhờ chăm chỉ, giữ được nhờ biết đủ và biết tính.',
+  'Bài học nhỏ: dành cho người thân một bữa cơm không điện thoại, đó là khoản đầu tư lãi nhất.',
+  'Bài học nhỏ: nói lời tử tế với chính mình, ngươi sẽ có sức tử tế với người khác.',
+  'Bài học nhỏ: điều ngươi lặp lại mỗi ngày mới là điều làm nên con người ngươi.',
+  'Bài học nhỏ: đừng đợi sẵn sàng hoàn hảo, hãy sẵn sàng bắt đầu rồi sửa dần.'
+];
+const BASE_READING_DATA = { TOPIC_NAME, INTROS, OPEN, TRAITS, COMBOS, CLOSE, LESSONS, NOTE_TAI, NOTE_ALL };
+let activeReadingContent = null;
+function applyReadingLocale(locale, bank) {
+  if (!bank) {
+    TOPIC_NAME=BASE_READING_DATA.TOPIC_NAME; INTROS=BASE_READING_DATA.INTROS; OPEN=BASE_READING_DATA.OPEN;
+    TRAITS=BASE_READING_DATA.TRAITS; COMBOS=BASE_READING_DATA.COMBOS; CLOSE=BASE_READING_DATA.CLOSE;
+    LESSONS=BASE_READING_DATA.LESSONS; NOTE_TAI=BASE_READING_DATA.NOTE_TAI; NOTE_ALL=BASE_READING_DATA.NOTE_ALL;
+    activeReadingContent=null; return;
+  }
+  TOPIC_NAME=bank.topics; INTROS=bank.intros; OPEN=bank.open; CLOSE=bank.close; LESSONS=bank.lessons;
+  NOTE_TAI=bank.notes.tai; NOTE_ALL=bank.notes.all;
+  TRAITS=BASE_READING_DATA.TRAITS.map(t=>({...t,lines:bank.traits[t.key]||t.lines}));
+  COMBOS=BASE_READING_DATA.COMBOS.map((c,i)=>({...c,text:bank.combos[i]||c.text}));
+  activeReadingContent=bank;
+}
+
+const SHAPE_OBS = {
+  moc: 'Tỷ lệ chiều cao/rộng được xếp gần nhóm mặt dài trong bộ phân loại hình học của ứng dụng.',
+  kim: 'Đường hàm và tỷ lệ mặt được xếp gần nhóm mặt vuông trong bộ phân loại hình học của ứng dụng.',
+  tho: 'Tỷ lệ mặt và độ rộng hàm được xếp gần nhóm mặt rộng, tương đối ngắn trong bộ phân loại hình học.',
+  thuy: 'Tỷ lệ chiều cao/rộng được xếp gần nhóm mặt tròn trong bộ phân loại hình học.',
+  hoa: 'Tỷ lệ trán so với hàm và độ rộng hàm tạo nhóm hình học mà ứng dụng gọi là Hỏa.',
+  heart: 'Tỷ lệ vùng trán so với hàm gợi dạng mặt trán rộng, cằm/hàm thon.',
+  mix: 'Các tỷ lệ hiện đo chưa nghiêng rõ về một nhóm hình học đơn lẻ.'
+};
+const FEATURE_OBS = {
+  thirds: { U:'Tỷ lệ vùng trán (thượng đình) lớn hơn hai vùng còn lại.', M:'Tỷ lệ vùng giữa mặt (trung đình) lớn hơn hai vùng còn lại.', L:'Tỷ lệ vùng mũi–cằm (hạ đình) lớn hơn hai vùng còn lại.', B:'Ba vùng trán, giữa mặt và mũi–cằm có tỷ lệ tương đối cân bằng.' },
+  spacing: { wide:'Khoảng cách hai mắt lớn hơn chiều rộng trung bình một mắt.', close:'Khoảng cách hai mắt nhỏ hơn chiều rộng trung bình một mắt.', mid:'Khoảng cách hai mắt xấp xỉ chiều rộng trung bình một mắt.' },
+  open: { big:'Độ mở mí mắt đo được tương đối lớn so với chiều rộng mắt.', narrow:'Độ mở mí mắt đo được tương đối nhỏ so với chiều rộng mắt.', mid:'Độ mở mí mắt nằm trong khoảng trung gian theo ngưỡng thử nghiệm.' },
+  slant: { up:'Đường nối khóe mắt có độ chếch lên nhẹ ở phía đuôi.', down:'Đường nối khóe mắt có độ chếch xuống nhẹ ở phía đuôi.', flat:'Đường nối khóe mắt tương đối ngang.' },
+  browGap: { high:'Khoảng cách mày–mắt đo được tương đối thoáng.', close:'Khoảng cách mày–mắt đo được tương đối gần.', mid:'Khoảng cách mày–mắt ở khoảng trung gian.' },
+  browShape: { arch:'Đường lông mày có độ cong rõ hơn ngưỡng phân loại.', rise:'Đường lông mày có xu hướng chếch lên.', down:'Đường lông mày có xu hướng xuôi xuống.', flat:'Đường lông mày tương đối ngang hoặc cong nhẹ.' },
+  browLen: { long:'Đuôi lông mày vượt qua mốc đuôi mắt theo phép đo hiện tại.', short:'Đuôi lông mày không vượt mốc đuôi mắt theo phép đo hiện tại.', mid:'Chiều dài lông mày nằm gần mốc đuôi mắt.' },
+  glabella: { wide:'Khoảng cách vùng giữa hai đầu mày tương đối rộng.', narrow:'Khoảng cách vùng giữa hai đầu mày tương đối hẹp.', mid:'Khoảng cách vùng giữa hai đầu mày ở khoảng trung gian.' },
+  noseW: { wide:'Chiều rộng cánh mũi tương đối lớn so với bề ngang khuôn mặt.', slim:'Chiều rộng cánh mũi tương đối nhỏ so với bề ngang khuôn mặt.', mid:'Chiều rộng cánh mũi ở khoảng trung gian.' },
+  noseL: { long:'Chiều dài sống mũi đo được tương đối lớn so với chiều cao mặt.', short:'Chiều dài sống mũi đo được tương đối nhỏ so với chiều cao mặt.', mid:'Chiều dài sống mũi ở khoảng trung gian.' },
+  mouthW: { wide:'Chiều rộng miệng tương đối lớn so với bề ngang khuôn mặt.', small:'Chiều rộng miệng tương đối nhỏ so với bề ngang khuôn mặt.', mid:'Chiều rộng miệng ở khoảng trung gian.' },
+  lip: { full:'Độ dày môi đo được tương đối đầy theo tỷ lệ landmark.', thin:'Độ dày môi đo được tương đối mảnh theo tỷ lệ landmark.', mid:'Độ dày môi ở khoảng trung gian.' },
+  smile: { lift:'Khóe môi đang hơi nâng tại thời điểm camera ghi nhận.', flat:'Khóe môi đang tương đối ngang tại thời điểm camera ghi nhận.' },
+  jaw: { square:'Đường hàm có tỷ lệ tương đối rộng và vuông.', taper:'Đường hàm thuôn về phía cằm.', soft:'Đường hàm có đường nét trung gian, không quá vuông hoặc quá thuôn.' }
+};
+const CULTURAL_NOTE = {
+  shape:'Trong một số cách diễn giải Ngũ hình dân gian, nhóm hình này được dùng như biểu tượng để suy ngẫm về sự cân bằng và cách sống; đây không phải phép đo tính cách.',
+  thirds:'Trong nhân tướng học cổ truyền, Tam đình là cách chia bố cục khuôn mặt để luận biểu tượng tiền–trung–hậu vận. Ứng dụng chỉ đo tỷ lệ hình học, không thể xác định vận mệnh.',
+  spacing:'Một số sách tướng cổ gắn tỷ lệ Ngũ nhãn với ý niệm hài hòa khuôn mặt. Đây là quy ước văn hóa, không phải chuẩn khoa học về con người.',
+  general:'Các tên gọi cung vị và ngũ quan là hệ thống biểu tượng trong văn hóa nhân tướng học; chúng không chứng minh tính cách, tình cảm hay tài vận.'
+};
+const FEATURE_FOCUS = {
+  thirds:'thirds', spacing:'spacing', open:'eyes', slant:'eyeTail', browGap:'browGap',
+  browShape:'brow', browLen:'brow', glabella:'glabella', noseW:'noseW',
+  noseL:'noseL', mouthW:'mouth', lip:'mouth', smile:'mouth', jaw:'jaw'
+};
+function estimateConfidence(samples, key) {
+  if (!Array.isArray(samples) || samples.length < 8) return 0;
+  const values = samples.map(x => x[key]).filter(Number.isFinite);
+  if (values.length < 8) return 0;
+  const sorted = [...values].sort((a,b)=>a-b);
+  const med = sorted[Math.floor(sorted.length/2)];
+  const dev = sorted.map(v=>Math.abs(v-med)).sort((a,b)=>a-b);
+  const mad = dev[Math.floor(dev.length/2)];
+  const scale = Math.max(Math.abs(med), 0.08);
+  const relative = mad / scale;
+  return Math.max(0, Math.min(1, 1 - relative / 0.16));
+}
+function confidenceFor(L, samples) {
+  const map = {
+    thirds:['tU','tM','tL'], spacing:['eyeSpacing'], open:['eyeOpen'],
+    slant:['eyeSlant'], browGap:['browGap'], browShape:['browArch','browSlope'],
+    browLen:['browOver'], glabella:['glabella'], noseW:['noseW'], noseL:['noseL'],
+    mouthW:['mouthW'], lip:['lip'], smile:['lift'], jaw:['jawRatio'],
+    shape:['faceRatio','jawRatio','foreheadVsJaw']
+  };
+  const out = {};
+  for (const [label, keys] of Object.entries(map)) {
+    const scores = keys.map(k=>estimateConfidence(samples,k));
+    out[label] = scores.reduce((a,b)=>a+b,0) / scores.length;
+  }
+  return out;
+}
+
+/* ---------- hiểu câu hỏi ---------- */
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/\s+/g, ' ').trim();
+const has = (t, w) => new RegExp('(^|[^a-z0-9])' + w + '([^a-z0-9]|$)').test(t);
+const KW = {
+  tinh: ['tinh yeu', 'nguoi yeu', 'yeu', 'crush', 'hon nhan', 'ket hon', 'chong', 'vo', 'ban trai', 'ban gai', 'tinh duyen', 'duyen', 'hen ho', 'that tinh', 'nguoi thuong', 'tha thu', 'love', 'relationship', 'romance', 'marriage', 'partner'],
+  nghiep: ['su nghiep', 'cong viec', 'viec lam', 'thang chuc', 'sep', 'kinh doanh', 'khoi nghiep', 'hoc', 'thi', 'du an', 'xin viec', 'nghe nghiep', 'phong van', 'dong nghiep', 'career', 'job', 'work', 'business', 'promotion'],
+  tai: ['tien', 'tai loc', 'giau', 'luong', 'dau tu', 'chung khoan', 'trade', 'forex', 'lam an', 'loi nhuan', 'tai chinh', 'may man', 'money', 'wealth', 'prosperity', 'finance', 'income', 'savings'],
+  binh: ['binh an', 'binh yen', 'hanh phuc', 'lo lang', 'tuong lai', 'ap luc', 'met moi', 'buon', 'tam trang', 'peace', 'calm', 'happiness', 'stress', 'wellbeing'],
+  nay: ['hom nay', 'ngay mai', 'tuan nay', 'thang nay', 'nam nay', 'sap toi', 'today', 'tomorrow', 'this week']
+};
+const CRISIS = ['tu tu', 'tu sat', 'muon chet', 'chet di', 'khong muon song', 'ket thuc cuoc doi', 'tu lam hai', 'het muon song', 'suicide', 'kill myself', 'want to die', 'end my life', 'self harm'];
+const HEALTH = ['benh', 'suc khoe', 'ung thu', 'mang thai', 'co thai', 'bac si', 'chan doan', 'thuoc men', 'health', 'illness', 'disease', 'cancer', 'pregnant', 'doctor', 'diagnosis', 'medication'];
+
+function detectTopic(q) {
+  const t = norm(q);
+  if (CRISIS.some(w => has(t, w))) return { topic: 'chung', flag: 'crisis', focusKeys: [], prediction: false };
+  if (HEALTH.some(w => has(t, w))) return { topic: 'chung', flag: 'health', focusKeys: [], prediction: false };
+
+  let topic = 'chung', bestN = 0;
+  for (const k of Object.keys(KW)) {
+    const n = KW[k].filter(w => has(t, w)).length;
+    if (n > bestN) { topic = k; bestN = n; }
+  }
+
+  // Nhận diện bộ phận theo cụm từ cụ thể trước, tránh từ chung như "mắt" bắt nhầm "đuôi mắt".
+  const focusRules = [
+    { keys:['glabella'], words:['ấn đường','an duong','giữa hai đầu lông mày','giữa hai chân mày','giữa hai lông mày','giữa hai mày','glabella','space between the brows'] },
+    { keys:['spacing'], words:['khoảng cách hai mắt','khoảng cách giữa hai mắt','cự ly hai mắt','hai mắt xa nhau','hai mắt gần nhau','ngũ nhãn','eye spacing','distance between the eyes'] },
+    { keys:['open'], words:['độ mở mí mắt','độ mở mắt','mí mắt','mắt to','mắt nhỏ','eye openness','eye size'] },
+    { keys:['slant'], words:['đuôi mắt','khóe mắt','khóe ngoài mắt','đường đuôi mắt','outer eye corner','eye tail'] },
+    { keys:['browGap'], words:['khoảng mày mắt','khoảng cách mày mắt','khoảng cách giữa mày và mắt','mày mắt'] },
+    { keys:['browShape','browLen'], words:['hình lông mày','dáng lông mày','đuôi lông mày','lông mày','chân mày','khoảng mày','eyebrows','brows'] },
+    { keys:['noseW'], words:['cánh mũi','độ rộng mũi','bề ngang mũi','lỗ mũi','nostril wings','nostril width'] },
+    { keys:['noseL'], words:['sống mũi','sơn căn','chuẩn đầu','chiều dài mũi','nose bridge'] },
+    { keys:['mouthW'], words:['độ rộng miệng','chiều rộng miệng','khuôn miệng'] },
+    { keys:['lip'], words:['đôi môi','bờ môi','độ dày môi','môi trên','môi dưới','lips','upper lip','lower lip'] },
+    { keys:['smile'], words:['khóe miệng','khóe môi','nụ cười'] },
+    { keys:['jaw'], words:['đường hàm','xương hàm','hàm dưới','cằm','địa các','jawline','chin','jaw'] },
+    { keys:['thirds'], words:['thượng đình','trung đình','hạ đình','tam đình','vùng trán','trán','forehead','facial thirds'] },
+    { keys:['shape'], words:['ngũ hình','hình mặt','dáng mặt','khuôn mặt','toàn bộ khuôn mặt','face shape','shape of my face'] },
+    { keys:['spacing','open','slant'], words:['mắt','đôi mắt'] },
+    { keys:['noseW','noseL'], words:['mũi'] },
+    { keys:['mouthW','lip','smile'], words:['miệng'] }
+  ];
+  const matchedFocus = focusRules
+    .flatMap(rule => rule.words
+      .filter(w => w.length <= 3 ? has(t, norm(w)) : t.includes(norm(w)))
+      .map(word => ({ keys:rule.keys, word, length:word.length })))
+    .sort((a,b) => b.length - a.length)[0];
+  const focusRule = matchedFocus || null;
+  const predictionWords = [
+    'bao gio', 'khi nao', 'co giau khong', 'co phat tai khong',
+    'co lay duoc', 'co ket hon', 'co thanh cong khong',
+    'van menh', 'so menh', 'hau van', 'tien van', 'trung van',
+    'co may man khong', 'tuong lai'
+  ];
+  return {
+    topic,
+    flag: null,
+    focusKeys: focusRule ? focusRule.keys : [],
+    focusPhrase: matchedFocus ? matchedFocus.word : '',
+    prediction: predictionWords.some(w => t.includes(w))
+  };
+}
+
+
+/* ---------- luận đúng bộ phận được hỏi: tích hợp logic câu hỏi từ 0.5.3 ---------- */
+const FEATURE_QUESTIONS = [
+  { id:'eyeTail', words:['duoi mat','duoi cua mat','ngu vi','khoe mat','outer eye corner','outer eye corners','eye tail','fish tail'], keys:['slant'], title:'đuôi mắt' },
+  { id:'eyeSpacing', words:['khoang cach hai mat','hai mat cach nhau','ngu nhan','eye spacing','distance between my eyes','spacing between the eyes'], keys:['spacing'], title:'khoảng cách hai mắt' },
+  { id:'eyeOpen', words:['do mo mat','do mo mi mat','mat to','mat nho','eye openness','eye size','how open are my eyes'], keys:['open'], title:'độ mở mắt' },
+  { id:'eye', words:['doi mat','cap mat','mat','my eyes','eyes','eye shape'], keys:['open','slant','spacing'], title:'đôi mắt' },
+  { id:'brow', words:['long may','chan may','doi may','eyebrows','brows','my eyebrows'], keys:['browShape','browLen','browGap'], title:'lông mày' },
+  { id:'glabella', words:['an duong','giua hai chan may','giua hai dau may','glabella','space between my brows','between my eyebrows'], keys:['glabella'], title:'ấn đường' },
+  { id:'noseWing', words:['canh mui','dau mui','nostril wings','nostril width','sides of my nose'], keys:['noseW'], title:'cánh mũi' },
+  { id:'noseBridge', words:['song mui','mui cao','mui thap','son can','nose bridge','bridge of my nose'], keys:['noseL'], title:'sống mũi' },
+  { id:'nose', words:['mui','my nose','nose'], keys:['noseL','noseW'], title:'chiếc mũi' },
+  { id:'lips', words:['doi moi','moi tren','moi duoi','my lips','lips','upper lip','lower lip'], keys:['lip'], title:'đôi môi' },
+  { id:'mouth', words:['mieng','my mouth','mouth','mouth and lips'], keys:['mouthW','lip','smile'], title:'miệng và môi' },
+  { id:'chinJaw', words:['cam','ham','duong ham','dia cac','chin','jawline','jaw','my jaw'], keys:['jaw'], title:'cằm và đường hàm' },
+  { id:'forehead', words:['tran','thuong dinh','tam dinh','forehead','upper face','facial thirds'], keys:['thirds'], title:'vùng trán và tam đình' },
+  { id:'faceShape', words:['dang mat','khuon mat','guong mat','mat cua ta','ngu hinh','face shape','shape of my face','my face shape','facial shape'], keys:['shape','jaw'], title:'dáng khuôn mặt' }
+];
+
+function detectFeatureQuestion(question) {
+  const text = norm(question || '');
+  const matches = FEATURE_QUESTIONS.flatMap(item =>
+    item.words.filter(word => has(text, word)).map(word => ({ item, length: word.length }))
+  ).sort((a, b) => b.length - a.length);
+  return matches.length ? matches[0].item : null;
+}
+
+function buildFeatureReading(L, feature, f, confidence) {
+  const keys = feature.keys.filter(key => key === 'shape' || (confidence[key] ?? 0) >= 0.68);
+  if (!keys.length) {
+    const msg = activeReadingContent ? activeReadingContent.phrases.featureLow.replace('{feature}',feature.title) : 'Ánh gương hôm nay còn mờ ở vùng ' + feature.title + '. Ta chưa muốn phán vội khi nét tướng chưa hiện rõ. Hãy chỉnh ánh sáng, nhìn thẳng rồi hỏi ta thêm lần nữa.';
+    return { paras:[{text:msg,focus:'face'}], topic:'chung', name:feature.title, closing:msg, cardText:msg, speech:msg, lowQuality:true };
+  }
+  const readings = [];
+  for (const key of keys) {
+    if (key === 'shape') {
+      const meaning = OPEN[L.shape] || OPEN.mix;
+      readings.push({key,focus:'face',observation:activeReadingContent ? 'Face shape' : meaning,meaning});
+      continue;
+    }
+    const trait = TRAITS.find(item => item.key === key);
+    const value = L[key];
+    if (!trait || !trait.lines || !trait.lines[value]) continue;
+    const line = trait.lines[value], splitAt = line.indexOf(': ');
+    readings.push({
+      key, focus:trait.focus || 'face',
+      observation:splitAt >= 0 ? line.slice(0,splitAt).replace(/\\s*\\([^)]*\\)\\s*/g,' ').trim() : line,
+      meaning:splitAt >= 0 ? line.slice(splitAt+2).trim() : line
+    });
+  }
+  if (!readings.length) {
+    const msg = activeReadingContent ? activeReadingContent.phrases.featureMissing.replace('{feature}',feature.title) : 'Nét ' + feature.title + ' chưa cho ta đủ dấu hiệu để luận sâu. Ta không phán bừa một lời chỉ để làm vui tai ngươi.';
+    return {paras:[{text:msg,focus:'face'}],topic:'chung',name:feature.title,closing:msg,cardText:msg,lowQuality:true};
+  }
+  const lead = activeReadingContent ? activeReadingContent.phrases.featureLead.replace('{feature}',feature.title).replace('{observations}',readings.map(r=>r.observation.toLowerCase()).join('; ')) : 'Ngươi hỏi về ' + feature.title + '. Ta đã nhìn kỹ: ' + readings.map(r=>r.observation.toLowerCase()).join('; ') + '.';
+  const character = activeReadingContent ? activeReadingContent.phrases.featureMeaning.replace('{meanings}',readings.map(r=>r.meaning.replace(/\.$/,'')).join('; ')) : 'Trong lối luận tướng dân gian, nét này gợi ' + readings.map(r=>r.meaning.replace(/\.$/,'')).join('; ') + '.';
+  const challenge = activeReadingContent ? activeReadingContent.phrases.featureChallenge : 'Mặt sáng của nét tướng này là một lợi thế; mặt trái là ngươi có thể đi quá đà ở chính điểm mạnh ấy. Hãy biết lúc tiến, lúc lùi, và đừng để cảm xúc nhất thời quyết định chuyện lâu dài.';
+  const future = activeReadingContent ? activeReadingContent.phrases.featureFuture : 'Về đường phía trước, ta không thấy một số phận đã đóng kín. Vận tốt thường mở khi ngươi phát huy sở trường, sửa điểm yếu và chọn người đồng hành xứng đáng.';
+  const action = activeReadingContent ? activeReadingContent.phrases.featureAction : 'Muốn chuyển vận theo nghĩa tốt đẹp nhất, hãy biến thế mạnh thành năng lực thật, giữ một mục tiêu rõ ràng và bắt đầu bằng một việc cụ thể ngay hôm nay.';
+  ;
+  const focus = readings[0].focus || 'face';
+  const paras = [
+    {text:lead,cls:'trait',focus},
+    {text:character + ' ' + challenge,cls:'trait',focus},
+    {text:future + ' ' + action,cls:'close',focus:'face'}
+  ];
+  return {paras,topic:'chung',name:feature.title,closing:action,cardText:paras.map(p=>p.text).join(' ').slice(0,330),speech:paras.map(p=>p.text).join(' '),focused:true};
+}
+
+function buildReading(L, topic, dateStr, f, salt, profile = {}, question = '') {
+  const name = TOPIC_NAME[topic] || TOPIC_NAME.chung;
+  const confidence = confidenceFor(L, window.__gtSamples || []);
+  const detectedFeature = question ? detectFeatureQuestion(question) : null;
+  const feature = detectedFeature ? { ...detectedFeature, title: activeReadingContent?.featureNames?.[detectedFeature.id] || detectedFeature.title } : null;
+  if (feature) return buildFeatureReading(L, feature, f, confidence);
+  const labels = {
+    thirds:'tam đình',spacing:'khoảng cách đôi mắt',open:'ánh mắt',slant:'đuôi mắt',
+    browGap:'khoảng mày mắt',browShape:'dáng lông mày',browLen:'chiều dài lông mày',
+    glabella:'ấn đường',noseW:'cánh mũi',noseL:'sống mũi',mouthW:'khuôn miệng',
+    lip:'đôi môi',smile:'khóe miệng',jaw:'cằm và đường hàm',shape:'dáng khuôn mặt'
+  };
+  let selected = TRAITS.filter(t =>
+    (profile.focusKeys.length ? profile.focusKeys.includes(t.key) :
+      (topic==='chung' || topic==='nay' || t.tags.includes(topic))) &&
+    FEATURE_OBS[t.key] && FEATURE_OBS[t.key][L[t.key]] &&
+    (confidence[t.key] ?? 0) >= 0.68
+  );
+  if (profile.focusKeys.length) selected=selected.filter(t=>profile.focusKeys.includes(t.key));
+  selected=selected.slice(0,3);
+  const shapeText=OPEN[L.shape]||OPEN.mix;
+  const readings=selected.map(t=>{
+    const line=t.lines[L[t.key]]||'', p=line.indexOf(': ');
+    return {key:t.key,focus:t.focus||'face',
+      observation:p>=0?line.slice(0,p).replace(/\\s*\\([^)]*\\)\\s*/g,' ').trim():line,
+      meaning:p>=0?line.slice(p+2).trim():line};
+  }).filter(t=>t.meaning);
+  const paras=[];
+  paras.push({text:activeReadingContent ? activeReadingContent.phrases.generalIntro : 'Để ta nhìn sâu hơn… ánh gương đã hiện ra vài nét đáng chú ý trên khuôn mặt ngươi.',focus:'face'});
+  if(readings.length){
+    paras.push({text:activeReadingContent ? activeReadingContent.phrases.generalCharacter.replace('{shape}',shapeText).replace('{observations}',readings.map(t=>t.observation.toLowerCase()).join('; ')).replace('{meanings}',readings.map(t=>t.meaning.replace(/\.$/,'')).join('; ')) : 'Về căn tính, '+shapeText+' Những nét '+readings.map(t=>t.observation.toLowerCase()).join('; ')+' càng gợi hình ảnh một người '+readings.map(t=>t.meaning.replace(/\.$/,'')).join('; ')+'. Ngươi có sở trường riêng, nhưng cũng dễ vướng vào mặt trái của chính nó.',cls:'trait',focus:readings[0].focus});
+  ;
+  } else {
+    paras.push({text:activeReadingContent ? activeReadingContent.phrases.generalCharacterNoTraits.replace('{shape}',shapeText) : 'Dáng mặt '+shapeText+' Ta chưa có đủ nét ổn định để luận sâu từng cung; hãy xem lời này như tấm gương soi lại bản tính và lựa chọn của ngươi.',cls:'trait',focus:'face'});
+  ;
+  }
+  const fortune = activeReadingContent ? (activeReadingContent.phrases.fortune[L.shape] || activeReadingContent.phrases.fortune.mix) : ({moc:'Wood favors learning and long-range vision; steady effort matters more than changing direction too quickly.',kim:'Metal favors discipline and trust; flexibility keeps cooperation possible.',tho:'Earth favors patience and accumulation; build solid foundations and avoid rushing.',thuy:'Water favors adaptability and connection; keep a clear goal amid changing opportunities.',hoa:'Fire favors initiative and bold action; restraint protects what you build.',heart:'This face shape is traditionally linked with sensitivity and insight; turn ideas into action.',mix:'A balanced face shape is associated with adaptability and steady progress.'}[L.shape] || 'A balanced path favors strong foundations, good timing, and persistence.');
+  let period = activeReadingContent ? (activeReadingContent.phrases.period[L.thirds] || activeReadingContent.phrases.period.B) : (L.thirds==='U'?'The upper third is traditionally linked with early learning and exploration.':L.thirds==='M'?'The middle third is traditionally linked with building skills and achievement.':L.thirds==='L'?'The lower third is traditionally linked with lasting foundations and responsibility.':'Balanced facial thirds suggest a steady, step-by-step path.');
+  paras.push({text:'On your path: '+fortune+' '+period,cls:'trait',focus:'face'});
+  const topicText = activeReadingContent ? (activeReadingContent.phrases.topic[topic] || activeReadingContent.phrases.topic.chung) : 'The way you live is what writes the next chapter.';
+  paras.push({text:topicText,cls:'close',focus:'face'});
+  const challenge = activeReadingContent ? (activeReadingContent.phrases.challenge[L.shape] || activeReadingContent.phrases.challenge.mix) : 'Stay grounded, choose a clear direction, and keep going.';
+  paras.push({text:activeReadingContent ? activeReadingContent.phrases.closing.replace('{challenge}',challenge) : challenge,cls:'close',focus:'face'});
+  return {paras,topic,name,closing:paras[paras.length-1].text,cardText:paras.map(p=>p.text).join(' ').slice(0,330)};
+}
+
+/*PURE:END*/
+
+/* ===================================================================
+   PHẦN GIAO DIỆN
+   =================================================================== */
+const $ = s => document.querySelector(s);
+const i18n = window.MIRRORA_I18N;
+async function applyAppLocale(locale, persist = true) {
+  if (!i18n) return;
+  try {
+    await i18n.setLocale(locale, { persist, apply: false });
+    let readingBank = null;
+    const contentResponse = await fetch('./content/' + i18n.getLocale() + '.json');
+    if (contentResponse.ok) readingBank = await contentResponse.json();
+    else if (i18n.getLocale() === 'en') throw new Error('English content bank unavailable');
+    applyReadingLocale(i18n.getLocale(), readingBank);
+    i18n.apply(document);
+    document.querySelectorAll('[data-locale]').forEach(button => {
+      const active = button.dataset.locale === i18n.getLocale();
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    document.title = i18n.t('app.name', 'Thần Gương');
+  } catch (error) {
+    console.warn('Could not apply selected language:', error);
+    // Never leave an English interface paired with Vietnamese reading content if its bank fails to load.
+    if (i18n.getLocale() === 'en') {
+      await i18n.setLocale('vi', { persist: false, apply: false });
+      const fallbackResponse = await fetch('./content/vi.json');
+      const fallbackBank = fallbackResponse.ok ? await fallbackResponse.json() : null;
+      applyReadingLocale('vi', fallbackBank);
+      i18n.apply(document);
+      document.querySelectorAll('[data-locale]').forEach(button => {
+        const active = button.dataset.locale === 'vi';
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      document.title = i18n.t('app.name', 'Thần Gương');
+    } else {
+      applyReadingLocale('vi', null);
+      i18n.apply(document);
+    }
+  }
+}
+if (i18n) {
+  document.querySelectorAll('[data-locale]').forEach(button => {
+    button.addEventListener('click', () => applyAppLocale(button.dataset.locale));
+  });
+  await applyAppLocale(i18n.getSavedLocale(), false);
+}
+// Gắn nút khởi động sớm: không để lỗi khởi tạo ở các phần giao diện phía sau làm nút mất tác dụng.
+const startBtn = $('#start');
+if (startBtn) startBtn.addEventListener('click', start);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const DEBUG = new URLSearchParams(location.search).has('debug');
+
+const video = $('#video'), mirrorEl = $('#mirror'), hintEl = $('#hint'), bubble = $('#bubble'), speechEl = $('#speech');
+const qIn = $('#q'), actions = $('#actions'), retryBtn = $('#retry'), dbg = $('#dbg');
+if (DEBUG) dbg.style.display = 'block';
+
+let faceMesh = null, busy = false, errCount = 0, stream = null, running = false, lastTs = 0, loopActive = false;
+let starting = false; // Khóa chống nhấn khởi động nhiều lần khi camera/model còn đang tải.
+let buf = [], goodFrames = 0, missingFrames = 0, state = 'boot', soundOn = false;
+let typingToken = 0, skipTyping = false, lastReading = null, snapshot = null, lastHint = '', lastSpokenText = '', activeRecognition = null;
+let activeReadingParas = null, readingProgress = 0, readingCharProgress = 0, stateBeforeLost = null;
+let manualSpotOn = false; // Khai báo sớm để luồng khởi động và lời thoại luôn đọc được trạng thái nút soi.
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
+  if (id === 'main') sizeSparkles();
+}
+const tr = (key, fallback) => i18n ? i18n.t(key, fallback) : fallback;
+function setHint(t) { if (t !== lastHint) { hintEl.textContent = t; lastHint = t; } }
+
+/* ---------- gõ chữ từng nét ---------- */
+async function typeParas(paras, startIndex = 0, startChar = 0) {
+  const tok = ++typingToken; skipTyping = false;
+  speechEl.innerHTML = '';
+  const useFocus = paras.some(p => p.focus);
+  if (!useFocus) setSpot(manualSpotOn ? 'scan' : 'off');
+  for (let prior = 0; prior < startIndex; prior++) {
+    const old = document.createElement('p');
+    if (paras[prior].cls) old.className = paras[prior].cls;
+    old.textContent = paras[prior].text;
+    speechEl.appendChild(old);
+  }
+  for (let pi = startIndex; pi < paras.length; pi++) {
+    const p = paras[pi];
+    const el = document.createElement('p');
+    if (p.cls) el.className = p.cls;
+    speechEl.appendChild(el);
+    if (p.focus) {
+      const changed = !(spot.mode === 'focus' && spot.key === p.focus);
+      setSpot('focus', p.focus);
+      if (changed && !skipTyping) { await sleep(1300); if (tok !== typingToken) return; }
+    }
+    const t = p.text;
+    if (p.dots) { el.textContent = t; el.classList.add('dots'); continue; }
+    const from = (paras === activeReadingParas && pi === startIndex) ? Math.min(startChar, t.length) : 0;
+    if (from) el.textContent = t.slice(0, from);
+    if (paras === activeReadingParas) { readingProgress = pi; readingCharProgress = from; }
+    // Thiết bị cảm ứng thường có chi phí cập nhật giao diện cao hơn:
+    // gom nhiều ký tự mỗi lần để giảm số lần cập nhật DOM.
+    const mobileTyping = navigator.maxTouchPoints > 0;
+    const typingChunk = mobileTyping ? 6 : 2;
+    const typingDelay = mobileTyping ? 5 : 12;
+    for (let i = from; i < t.length; i += typingChunk) {
+      if (tok !== typingToken) return;
+      if (skipTyping) { el.textContent = t; if (paras === activeReadingParas) readingCharProgress = t.length; break; }
+      const end = Math.min(i + typingChunk, t.length);
+      el.textContent = t.slice(0, end);
+      if (paras === activeReadingParas) readingCharProgress = end;
+      bubble.scrollTop = bubble.scrollHeight;
+      await sleep(typingDelay);
+    }
+    el.textContent = t;
+    bubble.scrollTop = bubble.scrollHeight;
+    if (paras === activeReadingParas) { readingProgress = pi + 1; readingCharProgress = 0; }
+  }
+  if (useFocus) { await sleep(1400); if (tok === typingToken) setSpot(manualSpotOn ? 'scan' : 'off'); }
+}
+const say = text => typeParas([{ text }]);
+bubble.addEventListener('click', () => { skipTyping = true; });
+
+function nextSalt() {
+  try { const n = (+localStorage.getItem('gt_n') || 0) + 1; localStorage.setItem('gt_n', n); return n + '.' + Date.now() % 1000; }
+  catch (e) { return String(Date.now()); }
+}
+/* ---------- giọng nói của gương: mở khóa bằng thao tác người dùng ---------- */
+function currentSpeechLocale() {
+  return i18n && i18n.getLocale() === 'en' ? 'en-US' : 'vi-VN';
+}
+function pickVoice() {
+  if (!('speechSynthesis' in window)) return null;
+  const wanted = currentSpeechLocale().toLowerCase();
+  const language = wanted.split('-')[0];
+  const voices = speechSynthesis.getVoices();
+  const matching = voices.filter(v => String(v.lang || '').replace('_', '-').toLowerCase().split('-')[0] === language);
+  if (!matching.length) return null;
+  const exact = matching.filter(v => String(v.lang || '').replace('_', '-').toLowerCase() === wanted);
+  const candidates = exact.length ? exact : matching;
+  // Ưu tiên giọng nam nếu hệ điều hành công bố giới tính trong tên voice; nếu không dùng voice đúng ngôn ngữ đầu tiên.
+  const male = candidates.find(v => /\bmale\b|\bnam\b/i.test(v.name + ' ' + v.voiceURI) && !/female/i.test(v.name + ' ' + v.voiceURI));
+  return male || candidates[0] || null;
+}
+function speak(text) {
+  if (!soundOn || !text) return false;
+  if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+    setHint(tr('camera.speechUnavailable', currentSpeechLocale() === 'en-US'
+      ? '🔈 Speech playback is not supported on this device. The reading will remain visible as text.'
+      : '🔈 Thiết bị chưa hỗ trợ phát giọng đọc. Gương vẫn hiển thị lời phán bằng chữ.'));
+    return false;
+  }
+  lastSpokenText = text;
+  try {
+    speechSynthesis.cancel();
+    speechSynthesis.resume();
+    const locale = currentSpeechLocale();
+    const voice = pickVoice();
+    if (!voice) {
+      setHint(tr('camera.speechUnavailable', locale === 'en-US'
+        ? '🔈 No English-compatible speech voice is available on this device. The reading will remain visible as text.'
+        : '🔈 Thiết bị chưa hỗ trợ giọng đọc tiếng Việt. Gương vẫn hiển thị lời phán bằng chữ.'));
+      return false;
+    }
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.voice = voice;
+    utterance.lang = voice.lang || locale;
+    utterance.rate = 0.88;
+    utterance.pitch = 0.80;
+    utterance.volume = 1;
+    utterance.onerror = event => {
+      console.warn('Speech playback error:', event.error);
+      setHint(tr('camera.speechError', locale === 'en-US'
+        ? '🔈 The English voice encountered a playback error. Please try reloading the page.'
+        : '🔈 Giọng tiếng Việt gặp lỗi khi phát. Hãy thử tải lại trang.'));
+    };
+    utterance.onend = () => {
+      if (state !== 'error' && currentSpeechLocale() === locale) setHint(tr('camera.speechFinished', locale === 'en-US'
+        ? '✨ MIRRORA has finished speaking.'
+        : '✨ Gương đã đọc xong'));
+    };
+    speechSynthesis.speak(utterance);
+    return true;
+  } catch (error) {
+    console.warn('Unable to start speech playback:', error);
+    setHint(tr('camera.speechError', currentSpeechLocale() === 'en-US'
+      ? '🔈 The English voice encountered a playback error. Please try reloading the page.'
+      : '🔈 Giọng tiếng Việt gặp lỗi khi phát. Hãy thử tải lại trang.'));
+    return false;
+  }
+}
+// Một số trình duyệt chỉ công bố danh sách voice sau khi phát sự kiện voiceschanged.
+if ('speechSynthesis' in window) {
+  speechSynthesis.getVoices();
+  speechSynthesis.addEventListener?.('voiceschanged', () => {
+    // Retry only after the browser publishes voices for the currently selected language.
+    if (soundOn && lastSpokenText && !speechSynthesis.speaking && pickVoice()) speak(lastSpokenText);
+  });
+}
+// Khi đổi ngôn ngữ, dừng câu đọc thuộc ngôn ngữ cũ nhưng không đụng tới camera,
+// kết quả đang hiển thị hoặc tiến trình nhận diện khuôn mặt.
+window.addEventListener('mirrora:localechange', () => {
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  if (activeRecognition) {
+    try { activeRecognition.abort(); } catch (_) {}
+    activeRecognition = null;
+    $('#mic').classList.remove('on');
+  }
+  lastSpokenText = '';
+});
+$('#sound').onclick = () => {
+  soundOn = !soundOn;
+  $('#sound').textContent = soundOn ? '🔊' : '🔇';
+  if (!soundOn && 'speechSynthesis' in window) speechSynthesis.cancel();
+  else if (soundOn && lastSpokenText) speak(lastSpokenText);
+};
+$('#replayBtn').onclick = () => { if (lastSpokenText) speak(lastSpokenText); };
+
+/* ---------- camera + model ---------- */
+function stopCamera() {
+  running = false;
+  if (stream) {
+    stream.getTracks().forEach(track => {
+      try { track.onended = null; track.onmute = null; track.onunmute = null; track.stop(); } catch (_) {}
+    });
+  }
+  stream = null;
+  try { video.pause(); } catch (_) {}
+  video.srcObject = null;
+}
+
+async function openCamera() {
+  // Dọn stream cũ trước mỗi lần thử lại để tránh camera bị giữ hoặc mở chồng.
+  stopCamera();
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    const e = new Error('Trình duyệt không hỗ trợ camera hoặc trang không ở chế độ HTTPS.');
+    e.name = 'CameraAPIUnavailable'; throw e;
+  }
+
+  setHint(tr('camera.permission','📷 Đang xin quyền truy cập camera…'));
+  // Ưu tiên camera trước; nếu thiết bị không nhận constraints thì thử cấu hình tối giản.
+  let cameraStream;
+  try {
+    cameraStream = await navigator.mediaDevices.getUserMedia({
+      audio: false,
+      video: {
+        facingMode: { ideal: 'user' },
+        width: { ideal: 640 }, height: { ideal: 480 },
+        frameRate: { ideal: 24, max: 30 }
+      }
+    });
+  } catch (firstError) {
+    console.warn('Camera cấu hình ưu tiên không mở được, thử cấu hình đơn giản:', firstError);
+    cameraStream = await navigator.mediaDevices.getUserMedia({ audio: false, video: true });
+  }
+
+  stream = cameraStream;
+  const videoTrack = cameraStream.getVideoTracks()[0];
+  if (videoTrack) {
+    videoTrack.onended = () => {
+      if (state !== 'error') fail(tr('camera.cameraLost','Kết nối camera đã ngắt. Hãy kiểm tra camera rồi nhấn Thử lại.'));
+    };
+    videoTrack.onmute = () => {
+      if (state !== 'error') setHint(tr('camera.cameraPaused','⏸️ Camera tạm ngừng hình. Hãy giữ trang đang mở và kiểm tra quyền camera.'));
+    };
+    videoTrack.onunmute = () => {
+      if (state !== 'error' && running) setHint(tr('camera.cameraResumed','✨ Camera đã tiếp tục truyền hình ảnh.'));
+    };
+  }
+  video.muted = true;
+  video.autoplay = true;
+  video.playsInline = true;
+  video.setAttribute('muted', '');
+  video.setAttribute('autoplay', '');
+  video.setAttribute('playsinline', '');
+  video.style.display = 'block';
+
+  // Đăng ký sự kiện TRƯỚC khi gắn stream để không bỏ lỡ loadedmetadata trên Android Chrome.
+  const waitForVideo = (events, timeoutMs, ready) => new Promise((resolve, reject) => {
+    let timer;
+    const cleanup = () => {
+      events.forEach(name => video.removeEventListener(name, check));
+      clearTimeout(timer);
+    };
+    const check = () => {
+      if (ready()) { cleanup(); resolve(); }
+    };
+    events.forEach(name => video.addEventListener(name, check));
+    timer = setTimeout(() => {
+      cleanup();
+      reject(new Error('Hết thời gian chờ khung hình camera (readyState=' + video.readyState +
+        ', kích thước=' + video.videoWidth + 'x' + video.videoHeight + ').'));
+    }, timeoutMs);
+    check();
+  });
+
+  const metadataReady = waitForVideo(['loadedmetadata', 'loadeddata', 'canplay'], 10000,
+    () => video.videoWidth > 0 && video.videoHeight > 0);
+  video.srcObject = cameraStream;
+  try {
+    await video.play();
+    await metadataReady;
+    // Đợi khung hình thực đầu tiên, không chỉ metadata.
+    if (video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) {
+      await waitForVideo(['loadeddata', 'canplay'], 8000,
+        () => video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && video.videoWidth > 0);
+    }
+    setHint(tr('camera.connected','✨ Camera đã kết nối. Đang khởi động nhận diện…'));
+  } catch (e) {
+    cameraStream.getTracks().forEach(track => track.stop());
+    stream = null;
+    video.srcObject = null;
+    throw e;
+  }
+}
+function loadScript(src) {
+  return new Promise((res, rej) => {
+    const el = document.createElement('script');
+    el.src = src; el.onload = res;
+    el.onerror = () => rej(new Error('không tải được ' + src));
+    document.head.appendChild(el);
+  });
+}
+/* Tải MediaPipe FaceMesh từ jsDelivr; locateFile trỏ cùng phiên bản để tải WASM và dữ liệu phụ trợ. */
+async function loadModel() {
+  const base = 'https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh@0.4.1633559619/';
+  await loadScript(base + 'face_mesh.js');
+  if (!window.FaceMesh) throw new Error('không khởi tạo được FaceMesh từ CDN');
+  faceMesh = new window.FaceMesh({ locateFile: f => base + f });
+  faceMesh.setOptions({ maxNumFaces: 1, refineLandmarks: true, minDetectionConfidence: 0.5, minTrackingConfidence: 0.5 });
+  faceMesh.onResults(r => handleLandmarks((r.multiFaceLandmarks && r.multiFaceLandmarks[0]) || null));
+  await faceMesh.initialize();
+}
+
+async function start() {
+  // Chặn nhấn liên tiếp hoặc gọi khởi động chồng khi camera/model còn đang tải.
+  if (starting || running) return;
+  starting = true;
+  if (startBtn) startBtn.disabled = true;
+  retryBtn.disabled = true;
+  try {
+    showScreen('main');
+    setHint(tr('camera.starting','⏳ Đã nhận thao tác. Đang khởi động camera…'));
+    // Âm thanh chỉ được bật khi người dùng chủ động nhấn nút loa.
+    retryBtn.classList.remove('show');
+    state = 'boot';
+    errCount = 0; goodFrames = 0; missingFrames = 0; buf = [];
+    say(tr('camera.greeting','Gương đang thức tỉnh…'));
+    try {
+      setHint(tr('camera.requesting','📷 Đang yêu cầu trình duyệt mở camera…'));
+      await openCamera();
+    } catch (e) { camError(e); return; }
+    try {
+      setHint(tr('camera.modelLoading','✨ Camera đã có hình. Đang tải bộ nhận diện…'));
+      await loadModel();
+    } catch (e) {
+      console.error(e);
+      fail(tr('camera.modelError','Camera đã mở nhưng bộ nhận diện chưa tải được: ') + ((e && e.message) || e));
+      return;
+    }
+    state = 'scan'; running = true; buf = []; goodFrames = 0;
+    setHint(tr('camera.ready','👀 Hãy nhìn thẳng vào gương để bắt đầu soi.'));
+    say(tr('camera.lookAtMirror','Hãy nhìn thẳng vào gương, đừng cử động nhiều…'));
+    if (!loopActive && !document.hidden) { loopActive = true; requestAnimationFrame(loop); }
+  } finally {
+    starting = false;
+    if (startBtn) startBtn.disabled = false;
+    retryBtn.disabled = false;
+  }
+}
+function fail(msg) {
+  stopCamera();
+  state = 'error';
+  say(msg);
+  retryBtn.classList.add('show');
+}
+function camError(e) {
+  console.error('Camera error:', e);
+  if (e && (e.name === 'Insecure' || e.name === 'CameraAPIUnavailable')) return fail(tr('camera.notSupported','Trình duyệt không hỗ trợ camera hoặc trang không ở chế độ HTTPS.'));
+  if (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError')) return fail(tr('camera.permissionDenied','Chrome đang chặn quyền camera. Hãy vào Cài đặt trang web → Camera → Cho phép, rồi tải lại trang.'));
+  if (e && e.name === 'NotFoundError') return fail(tr('camera.notFound','Thiết bị không tìm thấy camera.'));
+  if (e && e.name === 'NotReadableError') return fail(tr('camera.inUse','Camera đang được ứng dụng khác sử dụng hoặc thiết bị không thể mở camera. Hãy đóng ứng dụng camera khác rồi thử lại.'));
+  return fail(tr('camera.openFailed','Không mở được camera: ') + ((e && e.name) || 'lỗi không xác định') + (e && e.message ? ' — ' + e.message : ''));
+}
+retryBtn.onclick = start;
+
+async function loop() {
+  if (!running || document.hidden) { loopActive = false; return; }
+  requestAnimationFrame(loop);
+  const now = performance.now();
+  if (busy || now - lastTs < 66) return;   // ~15 khung/giây là đủ, đỡ nóng máy
+  lastTs = now;
+  if (video.readyState < 2 || !video.videoWidth) return;
+  busy = true;
+  try { await faceMesh.send({ image: video }); }
+  catch (e) {
+    console.warn('detect lỗi', e);
+    if (++errCount > 5) fail('Gương gặp trục trặc khi nhận diện [' + ((e && e.message) || e) + ']. Hãy tải lại trang.');
+  }
+  finally { busy = false; }
+}
+
+function softHint(t) {
+  // Chỉ cập nhật hướng dẫn khi đang quét/đợi; không ghi đè lời luận giải.
+  if (state !== 'scan' && state !== 'ready') return;
+  const rules = [
+    ['Lại gần gương', 'camera.moveCloser'],
+    ['Lùi ra xa', 'camera.moveBack'],
+    ['Giữ đầu thẳng', 'camera.lookStraight'],
+    ['Nhìn thẳng vào gương', 'camera.lookStraight'],
+    ['Nhìn thẳng', 'camera.lookStraight']
+  ];
+  const clean = String(t).replace(/^[^A-Za-zÀ-ỹ]+/, '');
+  const match = rules.find(([prefix]) => clean.startsWith(prefix));
+  setHint(match ? tr(match[1], t) : t);
+}
+function handleLandmarks(lm) {
+  landmarkVersion++;
+  if (!lm || lm.length < 468) {
+    curLm = null;
+    smoothLm = null;
+  } else {
+    if (!smoothLm || smoothLm.length !== lm.length) {
+      smoothLm = lm.map(p => ({ x: p.x, y: p.y, z: p.z || 0 }));
+    } else {
+      const alpha = 0.68;
+      for (let i = 0; i < lm.length; i++) {
+        const p = lm[i], q = smoothLm[i];
+        if (!Number.isFinite(p.x) || !Number.isFinite(p.y)) continue;
+        q.x += (p.x - q.x) * alpha;
+        q.y += (p.y - q.y) * alpha;
+        q.z += ((p.z || 0) - q.z) * alpha;
+      }
+    }
+    curLm = smoothLm;
+  }
+  const resetStaleSamples = () => {
+    // Mất mặt hoặc sai tư thế đủ lâu: bỏ mẫu cũ và quay về trạng thái quét.
+    if (missingFrames === 10) {
+      buf = [];
+      window.__gtSamples = [];
+      if (state === 'ready' || state === 'answered') {
+        stateBeforeLost = state;
+        state = 'scan';
+        actions.classList.remove('show');
+        setSpot('off');
+        if ('speechSynthesis' in window) speechSynthesis.cancel();
+        say(tr('camera.faceLost','Ta tạm mất dấu khuôn mặt. Hãy nhìn lại vào gương.'));
+        setHint(tr('camera.waiting','👀 Đưa mặt vào giữa gương nhé — đang chờ nhận diện lại.'));
+      }
+    } else if (missingFrames > 10) {
+      buf = [];
+      window.__gtSamples = [];
+    }
+  };
+  if (!lm) {
+    goodFrames = 0;
+    missingFrames++;
+    resetStaleSamples();
+    if (state === 'scan' || state === 'ready') softHint(tr('camera.center','👀 Đưa mặt vào giữa gương nhé'));
+    return;
+  }
+
+  const r = computeFeatures(lm, video.videoWidth, video.videoHeight);
+  if (r.ok && r.f && !r.mouthOpen) {
+    missingFrames = 0;
+    goodFrames++;
+    buf.push(r.f);
+    if (buf.length > 45) buf.shift();
+    softHint(tr('camera.faceFound','✨ Gương đã thấy ngươi'));
+  } else {
+    goodFrames = 0;
+    missingFrames++;
+    resetStaleSamples();
+    if (r.mouthOpen && r.ok) softHint(tr('camera.natural','🙂 Giữ nét mặt tự nhiên, khép miệng nhẹ nhé'));
+    else softHint('👀 ' + (r.hint || 'Giữ mặt thẳng và nằm trọn trong khung hình nhé'));
+  }
+
+  if (DEBUG && r.f) {
+    const L = classify(r.f);
+    dbg.textContent = Object.entries(r.f).map(([k, v]) => k + ' ' + v.toFixed(3) + (L[k] ? ' → ' + L[k] : '')).join('\\n') +
+      '\\n---\\n' + JSON.stringify(L) + '\\nbuf ' + buf.length + ' good ' + goodFrames +
+      ' missing ' + missingFrames;
+  }
+
+  if (state === 'scan' && goodFrames >= 15 && buf.length >= 8) {
+    if (stateBeforeLost) {
+      const previousState = stateBeforeLost;
+      stateBeforeLost = null;
+      state = previousState;
+      setHint(tr('camera.faceReturned','✨ Ta đã nhận lại khuôn mặt. Ta sẽ tiếp tục từ đoạn đang dở.'));
+      if (activeReadingParas && readingProgress < activeReadingParas.length) {
+        const resumeParts = activeReadingParas.slice(readingProgress).map((p, i) => {
+          if (p.cls === 'note') return '';
+          const raw = p.text.replace(/^[•🪞]\s*/, '');
+          return i === 0 ? raw.slice(Math.max(0, readingCharProgress - (p.text.length - raw.length))) : raw;
+        }).filter(Boolean);
+        if (resumeParts.length) speak(resumeParts.join(' '));
+        typeParas(activeReadingParas, readingProgress, readingCharProgress).then(() => {
+          if (state === 'answered') actions.classList.add('show');
+        });
+      } else {
+        const resumeText = previousState === 'ready'
+          ? tr('camera.readyQuestion','Ta đã nhận lại ngươi. Hãy tiếp tục câu hỏi.')
+          : tr('camera.faceReturned','Ta đã nhận lại khuôn mặt. Ngươi có thể hỏi tiếp.');
+        say(resumeText); speak(resumeText);
+        if (previousState === 'answered') actions.classList.add('show');
+      }
+    } else {
+      state = 'ready';
+      const g = tr('camera.readyQuestion','Ta đã nhận diện khuôn mặt. Ngươi muốn hỏi điều gì?');
+      say(g); speak(g);
+      setHint(tr('camera.faceDetected','✨ Đã nhận diện. Ngươi có thể hỏi Thần Gương.'));
+    }
+  }
+}
+
+/* ---------- hỏi gương ---------- */
+function todayStr() { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+
+function takeSnapshot() {
+  const vw = video.videoWidth, vh = video.videoHeight;
+  let tw = Math.round(vh * 3 / 4), th = vh;
+  if (tw > vw) { tw = vw; th = Math.round(vw * 4 / 3); }
+  const c = document.createElement('canvas'); c.width = tw; c.height = th;
+  const x = c.getContext('2d');
+  x.translate(tw, 0); x.scale(-1, 1);
+  x.drawImage(video, (vw - tw) / 2, (vh - th) / 2, tw, th, 0, 0, tw, th);
+  return c;
+}
+
+async function ask(raw) {
+  const q = (raw || '').trim();
+  if (state === 'boot' || state === 'thinking' || state === 'error') return;
+  if (buf.length < 12 || goodFrames < 8) {
+    const m = tr('camera.faceUnstable','Gương chưa có đủ khung hình ổn định… Hãy nhìn thẳng, giữ mặt trong khung và chờ một chút rồi hỏi lại nhé.');
+    say(m); return;
+  }
+  qIn.value = ''; qIn.blur();
+  actions.classList.remove('show');
+  const det = detectTopic(q);
+  if (det.flag === 'crisis') {
+    state = 'answered';
+    const m = 'Ta thấy trong lời ngươi có một nỗi nặng lòng. Chuyện này quan trọng hơn mọi lời xem tướng. Hãy nói ngay với một người ngươi tin — bạn bè hay người thân. Nếu ngươi thấy mình đang không an toàn, hãy gọi 115 hoặc đến cơ sở y tế gần nhất. Ngươi không phải một mình.';
+    typeParas([{ text: m }]); speak(m); return;
+  }
+  if (det.flag === 'health') {
+    state = 'answered';
+    const m = 'Gương không xem bệnh tật hay sức khỏe — chuyện ấy hãy hỏi bác sĩ. Ngươi muốn hỏi về tình duyên, sự nghiệp, tài lộc hay sự bình an?';
+    typeParas([{ text: m }]); speak(m); return;
+  }
+
+  snapshot = takeSnapshot();
+  state = 'thinking';
+  mirrorEl.classList.add('thinking', 'ripple');
+  typeParas([{ text: tr('camera.thinking','Gương đang suy ngẫm'), dots: true }]);
+  setSpot('scan');
+  await sleep(3800 + Math.random() * 800);
+  mirrorEl.classList.remove('thinking', 'ripple');
+
+  const med = median(buf);
+  window.__gtSamples = buf.slice(-24);
+  const reading = buildReading(classify(med), det.topic, todayStr(), med, nextSalt(), det, q);
+  lastReading = reading;
+  activeReadingParas = reading.paras;
+  readingProgress = 0;
+  readingCharProgress = 0;
+  state = 'answered';
+  speak(reading.paras.filter(p => p.cls !== 'note').map(p => p.text.replace(/^[•🪞]\s*/, '')).join(' '));
+  await typeParas(reading.paras);
+  actions.classList.add('show');
+}
+
+$('#send').onclick = () => ask(qIn.value);
+qIn.addEventListener('keydown', e => { if (e.key === 'Enter') ask(qIn.value); });
+document.querySelectorAll('.chip').forEach(c => c.onclick = () => { const topicKey=(c.dataset.i18n||'').split('.')[1]; ask(activeReadingContent?.questionPrompts?.[topicKey] || c.dataset.q); });
+$('#againBtn').onclick = () => { actions.classList.remove('show'); qIn.focus(); };
+
+/* ---------- microphone: recognition language follows the selected UI/content locale ---------- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (!SR) $('#mic').style.display = 'none';
+else $('#mic').onclick = () => {
+  try {
+    const rec = new SR();
+    activeRecognition = rec;
+    rec.lang = currentSpeechLocale();
+    rec.interimResults = true;
+    rec.maxAlternatives = 1;
+    rec.onresult = event => {
+      qIn.value = Array.from(event.results).map(result => result[0].transcript).join('');
+      if (event.results[event.results.length - 1].isFinal) ask(qIn.value);
+    };
+    rec.onend = () => { $('#mic').classList.remove('on'); if (activeRecognition === rec) activeRecognition = null; };
+    rec.onerror = event => {
+      $('#mic').classList.remove('on');
+      if (activeRecognition === rec) activeRecognition = null;
+      console.warn('Speech recognition error:', event.error);
+      if (event.error !== 'no-speech' && event.error !== 'aborted') {
+        setHint(tr('voice.recognitionError', currentSpeechLocale() === 'en-US'
+          ? '🎤 Speech recognition is unavailable or could not understand the audio. You can type your question instead.'
+          : '🎤 Nhận diện giọng nói chưa sẵn sàng hoặc không nghe rõ. Ngươi có thể nhập câu hỏi bằng bàn phím.'));
+      }
+    };
+    rec.start();
+    $('#mic').classList.add('on');
+  } catch (error) {
+    $('#mic').classList.remove('on');
+    console.warn('Could not start speech recognition:', error);
+    setHint(tr('voice.recognitionError', currentSpeechLocale() === 'en-US'
+      ? '🎤 Speech recognition is unavailable. You can type your question instead.'
+      : '🎤 Chưa thể khởi động nhận diện giọng nói. Ngươi có thể nhập câu hỏi bằng bàn phím.'));
+  }
+};
+
+/* ---------- thẻ chia sẻ ---------- */
+function wrapText(x, text, maxW) {
+  const words = text.split(' '), lines = []; let cur = '';
+  for (const w of words) {
+    const t = cur ? cur + ' ' + w : w;
+    if (x.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t;
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+function drawCard(reading, snap) {
+  const W = 1080, H = 1620;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d');
+  const bg = x.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#1d0f45'); bg.addColorStop(1, '#0a0618');
+  x.fillStyle = bg; x.fillRect(0, 0, W, H);
+  const rn = mulberry32(7);
+  for (let i = 0; i < 140; i++) {
+    x.fillStyle = 'rgba(255,236,170,' + (0.15 + rn() * 0.5).toFixed(2) + ')';
+    x.beginPath(); x.arc(rn() * W, rn() * H, rn() * 2.4 + 0.5, 0, 6.283); x.fill();
+  }
+  x.textAlign = 'center';
+  x.fillStyle = '#f0cf7a'; x.font = '700 66px Georgia, "Times New Roman", serif';
+  x.fillText('THẦN GƯƠNG', W / 2, 120);
+
+  const cx = W / 2, cy = 610, rx = 335, ry = 440;
+  const glow = x.createRadialGradient(cx, cy, 200, cx, cy, 620);
+  glow.addColorStop(0, 'rgba(150,100,255,.35)'); glow.addColorStop(1, 'rgba(150,100,255,0)');
+  x.fillStyle = glow; x.fillRect(0, 0, W, H);
+
+  x.save(); x.beginPath(); x.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); x.clip();
+  const sc = Math.max(2 * rx / snap.width, 2 * ry / snap.height);
+  const dw = snap.width * sc, dh = snap.height * sc;
+  x.drawImage(snap, cx - dw / 2, cy - dh / 2, dw, dh);
+  const v = x.createRadialGradient(cx, cy, 200, cx, cy, 460);
+  v.addColorStop(0, 'rgba(10,6,30,0)'); v.addColorStop(1, 'rgba(10,6,30,.5)');
+  x.fillStyle = v; x.fillRect(cx - rx, cy - ry, 2 * rx, 2 * ry);
+  x.restore();
+
+  const rg = x.createLinearGradient(cx - rx, cy - ry, cx + rx, cy + ry);
+  rg.addColorStop(0, '#f7e3a1'); rg.addColorStop(.35, '#b8862b'); rg.addColorStop(.6, '#f3d98a'); rg.addColorStop(1, '#8a5f17');
+  x.lineWidth = 30; x.strokeStyle = rg;
+  x.beginPath(); x.ellipse(cx, cy, rx + 15, ry + 15, 0, 0, Math.PI * 2); x.stroke();
+
+  x.fillStyle = '#b9acd6'; x.font = 'italic 38px Georgia, "Times New Roman", serif';
+  x.fillText('Thần Gương luận về ' + reading.name, W / 2, 1125);
+
+  x.fillStyle = '#f6efe0'; x.font = 'italic 44px Georgia, "Times New Roman", serif';
+  let lines = wrapText(x, '“' + reading.cardText + '”', 900);
+  if (lines.length > 6) { lines = lines.slice(0, 6); lines[5] = lines[5].replace(/\s*\S*$/, '…”'); }
+  lines.forEach((l, i) => x.fillText(l, W / 2, 1195 + i * 60));
+
+  x.fillStyle = '#8f84ad'; x.font = '30px Georgia, "Times New Roman", serif';
+  x.fillText('🪞 Thần Gương • chỉ mang tính giải trí', W / 2, 1565);
+  return c;
+}
+
+let cardBlob = null, cardUrl = null;
+$('#cardBtn').onclick = () => {
+  if (!lastReading || !snapshot) return;
+  const c = drawCard(lastReading, snapshot);
+  c.toBlob(b => {
+    cardBlob = b;
+    if (cardUrl) URL.revokeObjectURL(cardUrl);
+    cardUrl = URL.createObjectURL(b);
+    $('#cardImg').src = cardUrl;
+    $('#modal').classList.add('show');
+  }, 'image/png');
+};
+$('#closeBtn').onclick = () => $('#modal').classList.remove('show');
+$('#dlBtn').onclick = () => {
+  if (!cardUrl) return;
+  const a = document.createElement('a'); a.href = cardUrl; a.download = 'than-guong.png';
+  document.body.appendChild(a); a.click(); a.remove();
+};
+$('#shareBtn').onclick = async () => {
+  if (!cardBlob) return;
+  const file = new File([cardBlob], 'than-guong.png', { type: 'image/png' });
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file], title: 'Thần Gương', text: 'Thần Gương xem tướng cho mình nè 🪞✨' });
+    } else { $('#dlBtn').click(); }
+  } catch (e) { /* người dùng huỷ */ }
+};
+
+/* ---------- lấp lánh quanh gương ---------- */
+const sc = $('#sparkles'), sctx = sc.getContext('2d');
+let parts = Array.from({ length: 28 }, () => ({
+  x: Math.random(), y: Math.random(), r: Math.random() * 1.8 + 0.6,
+  vy: -(Math.random() * 0.00035 + 0.0001), vx: (Math.random() - 0.5) * 0.0002, ph: Math.random() * 6.28
+}));
+function sizeSparkles() {
+  const r = sc.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  const width = Math.max(1, Math.round(r.width * dpr));
+  const height = Math.max(1, Math.round(r.height * dpr));
+  if (sc.width !== width || sc.height !== height) {
+    sc.width = width;
+    sc.height = height;
+  }
+}
+window.addEventListener('resize', sizeSparkles);
+/* ---------- luồng sáng soi chiếu khuôn mặt ---------- */
+const spot = { mode: 'off', key: 'face', cx: 0, cy: 0, rx: 0, ry: 0, angle: 0, contour: [], a: 0 };
+let curLm = null, smoothLm = null;
+let landmarkVersion = 0, spotGeometryCache = null;
+let geometryMapOn = false;
+const spotBtn = $('#spotToggle');
+spotBtn.onclick = () => {
+  manualSpotOn = !manualSpotOn;
+  spotBtn.classList.toggle('active', manualSpotOn);
+  spotBtn.setAttribute('aria-pressed', String(manualSpotOn));
+  spotBtn.title = manualSpotOn ? 'Tắt hiệu ứng soi khuôn mặt' : 'Bật hiệu ứng soi khuôn mặt';
+  setSpot(manualSpotOn ? 'scan' : 'off');
+};
+const geometryBtn = $('#geometryToggle');
+geometryBtn.onclick = () => {
+  geometryMapOn = !geometryMapOn;
+  geometryBtn.classList.toggle('active', geometryMapOn);
+  geometryBtn.setAttribute('aria-pressed', String(geometryMapOn));
+  geometryBtn.title = geometryMapOn ? 'Tắt bản đồ hình học' : 'Bật bản đồ hình học';
+};
+const REGION = { // Mỗi vùng có bộ landmark riêng.
+  eyes:    { pts: [33, 133, 159, 145, 153, 154, 155, 263, 362, 386, 374, 380, 381, 382], padX: .035, padY: .045, minX: .12, minY: .065, label: 'đôi mắt' },
+  eyeTail: { pts: [33, 133, 263, 362, 246, 466], padX: .025, padY: .035, minX: .09, minY: .055, label: 'đuôi mắt (ngư vĩ)' },
+  browGap: { pts: [70, 105, 107, 159, 145, 133, 300, 334, 336, 386, 374, 362], padX: .025, padY: .025, minX: .12, minY: .07, label: 'khoảng giữa mày và mắt (điền trạch)' },
+  glabella:{ pts: [107, 336, 9, 168, 6, 197], padX: .035, padY: .035, minX: .07, minY: .07, label: 'ấn đường (giữa hai chân mày)' },
+  spacing: { pts: [133, 362, 168, 6, 197], padX: .025, padY: .035, minX: .12, minY: .06, label: 'khoảng cách giữa hai mắt' },
+  brow:    { pts: [70, 63, 105, 66, 107, 336, 296, 334, 293, 300], padX: .025, padY: .025, minX: .13, minY: .055, label: 'đôi mày' },
+  noseW:   { pts: [129, 98, 97, 2, 326, 327, 358, 278], padX: .025, padY: .035, minX: .075, minY: .06, label: 'cánh mũi' },
+  noseL:   { pts: [168, 6, 197, 195, 5, 4, 1, 19, 94, 2], padX: .035, padY: .025, minX: .065, minY: .13, label: 'sống mũi' },
+  mouth:   { pts: [61, 185, 40, 39, 37, 0, 267, 269, 270, 409, 291, 375, 321, 314, 17, 84, 181, 91, 146], padX: .025, padY: .035, minX: .10, minY: .065, label: 'đôi môi' },
+  jaw:     { pts: [234, 172, 136, 150, 149, 176, 148, 152, 377, 400, 378, 379, 397, 454], padX: .035, padY: .025, minX: .22, minY: .14, label: 'đường hàm và cằm' },
+  thirdsU: { pts: [10, 338, 297, 332, 284, 251, 389, 356, 127, 162, 21, 54, 103, 67, 109], padX: .035, padY: .025, minX: .30, minY: .15, label: 'vùng trán (thượng đình)' },
+  thirdsM: { pts: [168, 6, 197, 195, 5, 4, 1, 19, 94, 2, 98, 327, 358, 129, 203, 423, 50, 280], padX: .035, padY: .035, minX: .20, minY: .17, label: 'vùng mũi và gò má (trung đình)' },
+  thirdsL: { pts: [2, 164, 0, 17, 152, 148, 377, 378, 379, 400, 176, 150], padX: .035, padY: .035, minX: .20, minY: .15, label: 'vùng miệng và cằm (hạ đình)' },
+  face:    { pts: [10, 152, 234, 454], padX: .0, padY: .0, minX: .62, minY: .62, label: 'toàn bộ khuôn mặt' }
+};
+function setSpot(mode, key) {
+  spot.mode = mode;
+  if (key) spot.key = key;
+  if (mode === 'focus') setHint(tr('camera.regionScan','🔦 Gương đang xem: ') + (REGION[spot.key] || REGION.face).label);
+  else if (mode === 'scan') setHint(tr('camera.faceScan','🔦 Gương đang soi toàn bộ khuôn mặt ngươi…'));
+  else lastHint = '';
+}
+function lmToCanvas(p, w, h) {
+  const vw = video.videoWidth, vh = video.videoHeight, ar = w / h;
+  let cropW = vw, cropH = vh;
+  if (vw / vh > ar) cropW = vh * ar;
+  else cropH = vw / ar;
+  const left = (vw - cropW) / 2, top = (vh - cropH) / 2;
+  const x = (p.x * vw - left) / cropW, y = (p.y * vh - top) / cropH;
+  return { x: (1 - x) * w, y: y * h };
+}
+function convexHull(points) {
+  const a = points.slice().sort((p, q) => p.x - q.x || p.y - q.y);
+  if (a.length < 3) return a;
+  const cross = (o, p, q) => (p.x-o.x)*(q.y-o.y) - (p.y-o.y)*(q.x-o.x);
+  const lo = [], hi = [];
+  for (const p of a) {
+    while (lo.length > 1 && cross(lo[lo.length-2], lo[lo.length-1], p) <= 0) lo.pop();
+    lo.push(p);
+  }
+  for (let i = a.length - 1; i >= 0; i--) {
+    const p = a[i];
+    while (hi.length > 1 && cross(hi[hi.length-2], hi[hi.length-1], p) <= 0) hi.pop();
+    hi.push(p);
+  }
+  lo.pop(); hi.pop();
+  return lo.concat(hi);
+}
+function resampleClosedPolygon(points, count = 32) {
+  if (!points || points.length < 3) return [];
+  const edges = points.map((p, i) => {
+    const q = points[(i + 1) % points.length];
+    return { a: p, b: q, len: Math.hypot(q.x - p.x, q.y - p.y) };
+  });
+  const total = edges.reduce((n, e) => n + e.len, 0);
+  if (!(total > 0)) return [];
+  const out = [];
+  let edgeIndex = 0, traversed = 0;
+  for (let i = 0; i < count; i++) {
+    const target = total * i / count;
+    while (edgeIndex < edges.length - 1 && traversed + edges[edgeIndex].len < target) {
+      traversed += edges[edgeIndex].len;
+      edgeIndex++;
+    }
+    const e = edges[edgeIndex], t = e.len ? (target - traversed) / e.len : 0;
+    out.push({ x: e.a.x + (e.b.x - e.a.x) * t, y: e.a.y + (e.b.y - e.a.y) * t });
+  }
+  return out;
+}
+function spotTarget(w, h) {
+  const lm = curLm;
+  if (!lm || !video.videoWidth || lm.length < 468) return null;
+  const pt = i => lmToCanvas(lm[i], w, h);
+  const leftEye = pt(33), rightEye = pt(263);
+  const angle = Math.atan2(rightEye.y - leftEye.y, rightEye.x - leftEye.x);
+  const ca = Math.cos(angle), sa = Math.sin(angle);
+  const toLocal = p => ({ x: ca * p.x + sa * p.y, y: -sa * p.x + ca * p.y });
+  const eyeMid = { x: (leftEye.x + rightEye.x) / 2, y: (leftEye.y + rightEye.y) / 2 };
+  const fw = Math.hypot(rightEye.x - leftEye.x, rightEye.y - leftEye.y) * 2.15;
+  const top = pt(10).y, bot = pt(152).y;
+  const reg = key => {
+    const g = REGION[key] || REGION.face;
+    const points = g.pts.map(i => toLocal(pt(i)));
+    const xs = points.map(p => p.x), ys = points.map(p => p.y);
+    const minX = Math.min(...xs), maxX = Math.max(...xs);
+    const minY = Math.min(...ys), maxY = Math.max(...ys);
+    const localCenter = { x: (minX + maxX) / 2, y: (minY + maxY) / 2 };
+    const hull = resampleClosedPolygon(
+      convexHull(points).map(p => ({ x: p.x - localCenter.x, y: p.y - localCenter.y })), 32
+    );
+    const offsetX = localCenter.x * ca - localCenter.y * sa;
+    const offsetY = localCenter.x * sa + localCenter.y * ca;
+    return {
+      cx: eyeMid.x + offsetX, cy: eyeMid.y + offsetY,
+      rx: Math.max((maxX - minX) / 2 + fw * g.padX, fw * g.minX),
+      ry: Math.max((maxY - minY) / 2 + fw * g.padY, fw * g.minY),
+      angle, contour: hull
+    };
+  };
+  const f = reg('face');
+  return { ...f, top, bot, reg };
+}
+let renderActive = false, lastRenderTs = 0;
+function drawSparkles(t) {
+  if (!renderActive || document.hidden) { renderActive = false; return; }
+  requestAnimationFrame(drawSparkles);
+  if (t - lastRenderTs < 1000 / 30) return; // Giới hạn lớp hiệu ứng ở 30 FPS.
+  lastRenderTs = t;
+  const w = sc.width, h = sc.height, dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  sctx.clearRect(0, 0, w, h);
+
+  /* luồng sáng: chỉ tính hình học một lần cho mỗi khung FaceMesh mới. */
+  let ta = 0, tg = null, g = null;
+  if (spot.mode !== 'off') {
+    const cacheKey = landmarkVersion + '|' + w + '|' + h + '|' + spot.mode + '|' + spot.key;
+    if (!spotGeometryCache || spotGeometryCache.key !== cacheKey) {
+      const target = spotTarget(w, h);
+      let geometry = null;
+      if (target) {
+        geometry = spot.mode === 'scan'
+          ? { cx: target.cx, cy: target.cy, rx: target.rx, ry: target.ry, angle: target.angle }
+          : target.reg(spot.key);
+        if (geometry && [geometry.cx, geometry.cy, geometry.rx, geometry.ry, geometry.angle].every(Number.isFinite)) {
+          const focusScale = spot.mode === 'focus' ? 0.82 : 0.92;
+          geometry = { ...geometry, rx: geometry.rx * focusScale, ry: geometry.ry * focusScale,
+            contour: geometry.contour ? geometry.contour.map(p => ({ x: p.x * focusScale, y: p.y * focusScale })) : [] };
+        } else geometry = null;
+      }
+      spotGeometryCache = { key: cacheKey, target, geometry };
+    }
+    tg = spotGeometryCache.target;
+    g = spotGeometryCache.geometry;
+    if (g) {
+        ta = 1;
+        if (spot.a < 0.02) {
+          spot.cx = g.cx; spot.cy = g.cy; spot.rx = g.rx; spot.ry = g.ry; spot.angle = g.angle;
+          spot.contour = g.contour || [];
+        } else if (g.contour && g.contour.length === spot.contour.length) {
+          spot.contour = g.contour.map((p, i) => ({
+            x: spot.contour[i].x + (p.x - spot.contour[i].x) * 0.48,
+            y: spot.contour[i].y + (p.y - spot.contour[i].y) * 0.48
+          }));
+        } else spot.contour = g.contour || [];
+        const k = 0.52;
+        spot.cx += (g.cx - spot.cx) * k;
+        spot.cy += (g.cy - spot.cy) * k;
+        spot.rx += (g.rx - spot.rx) * k;
+        spot.ry += (g.ry - spot.ry) * k;
+        const da = Math.atan2(Math.sin(g.angle - spot.angle), Math.cos(g.angle - spot.angle));
+        spot.angle += da * k;
+    }
+  }
+  spot.a += (ta - spot.a) * 0.12;
+  if (spot.a > 0.01) {
+    const a = spot.a;
+    const sx = spot.cx, sy = spot.cy;
+    sctx.save();
+    sctx.fillStyle = 'rgba(6,3,22,' + (0.58 * a).toFixed(3) + ')';
+    sctx.fillRect(0, 0, w, h);
+    sctx.globalCompositeOperation = 'destination-out';
+    sctx.save();
+    sctx.translate(sx, sy);
+    sctx.rotate(spot.angle);
+    if (!(spot.mode === 'focus' && spot.contour.length >= 3)) sctx.scale(1, spot.ry / Math.max(1, spot.rx));
+    if (spot.mode === 'focus' && spot.contour.length >= 3) {
+      sctx.beginPath();
+      spot.contour.forEach((p, i) => i ? sctx.lineTo(p.x, p.y) : sctx.moveTo(p.x, p.y));
+      sctx.closePath();
+      sctx.shadowColor = 'rgba(0,0,0,' + (0.75 * a).toFixed(3) + ')';
+      sctx.shadowBlur = Math.max(3, spot.rx * 0.07);
+      sctx.fillStyle = 'rgba(0,0,0,' + a.toFixed(3) + ')';
+      sctx.fill();
+      sctx.shadowBlur = 0;
+    } else {
+      const hole = sctx.createRadialGradient(0, 0, spot.rx * 0.38, 0, 0, spot.rx);
+      hole.addColorStop(0, 'rgba(0,0,0,' + a.toFixed(3) + ')');
+      hole.addColorStop(1, 'rgba(0,0,0,0)');
+      sctx.fillStyle = hole;
+      sctx.fillRect(-spot.rx, -spot.rx, spot.rx * 2, spot.rx * 2);
+    }
+    sctx.restore();
+    sctx.globalCompositeOperation = 'lighter';
+    sctx.save();
+    sctx.translate(sx, sy);
+    sctx.rotate(spot.angle);
+    if (!(spot.mode === 'focus' && spot.contour.length >= 3)) sctx.scale(1, spot.ry / Math.max(1, spot.rx));
+    if (spot.mode === 'focus' && spot.contour.length >= 3) {
+      sctx.beginPath();
+      spot.contour.forEach((p, i) => i ? sctx.lineTo(p.x, p.y) : sctx.moveTo(p.x, p.y));
+      sctx.closePath();
+      sctx.shadowColor = 'rgba(255,232,160,' + (0.42 * a).toFixed(3) + ')';
+      sctx.shadowBlur = Math.max(4, spot.rx * 0.12);
+      sctx.fillStyle = 'rgba(255,232,160,' + (0.30 * a).toFixed(3) + ')';
+      sctx.fill();
+      sctx.shadowBlur = 0;
+    } else {
+      const glow = sctx.createRadialGradient(0, 0, 0, 0, 0, spot.rx);
+      glow.addColorStop(0, 'rgba(255,232,160,' + (0.26 * a).toFixed(3) + ')');
+      glow.addColorStop(1, 'rgba(255,232,160,0)');
+      sctx.fillStyle = glow;
+      sctx.fillRect(-spot.rx, -spot.rx, spot.rx * 2, spot.rx * 2);
+    }
+    sctx.restore();
+    if (spot.mode === 'scan' && tg) {                       // vạch sáng quét từ trán xuống cằm rồi quay lại
+      const p = (t / 3400) % 2, k = p < 1 ? p : 2 - p;
+      const y = tg.top + (tg.bot - tg.top) * k, bh = h * 0.09;
+      const band = sctx.createLinearGradient(0, y - bh, 0, y + bh);
+      band.addColorStop(0, 'rgba(255,236,170,0)'); band.addColorStop(0.5, 'rgba(255,240,190,' + (0.9 * a).toFixed(3) + ')'); band.addColorStop(1, 'rgba(255,236,170,0)');
+      sctx.fillStyle = band; sctx.fillRect(0, y - bh, w, bh * 2);
+    }
+    sctx.restore();
+  }
+
+  /* Bản đồ hình học: lớp tham chiếu tùy chọn, không can thiệp luồng sáng. */
+  if (geometryMapOn && curLm && curLm.length >= 468) {
+    const P = i => lmToCanvas(curLm[i], w, h);
+    const path = ids => {
+      sctx.beginPath();
+      ids.forEach((id, i) => {
+        const p = P(id);
+        if (i) sctx.lineTo(p.x, p.y); else sctx.moveTo(p.x, p.y);
+      });
+    };
+    sctx.save();
+    sctx.lineWidth = Math.max(1.2, dpr * 1.15);
+    sctx.strokeStyle = 'rgba(111,225,255,0.78)';
+    sctx.fillStyle = 'rgba(255,232,160,0.92)';
+    sctx.shadowColor = 'rgba(70,210,255,0.45)';
+    sctx.shadowBlur = 5 * dpr;
+    // Trục giữa: trán -> sống mũi -> cằm.
+    path([10, 168, 6, 197, 5, 4, 1, 19, 94, 2, 152]);
+    sctx.stroke();
+    // Trục mắt và các mốc ngang chính.
+    sctx.strokeStyle = 'rgba(111,225,255,0.62)';
+    path([33, 263]); sctx.stroke();
+    sctx.setLineDash([5 * dpr, 5 * dpr]);
+    path([234, 454]); sctx.stroke();
+    path([127, 356]); sctx.stroke();
+    sctx.setLineDash([]);
+    // Các điểm mốc trọng yếu.
+    [10, 168, 1, 2, 152, 33, 263, 61, 291].forEach(id => {
+      const p = P(id);
+      sctx.beginPath(); sctx.arc(p.x, p.y, 2.6 * dpr, 0, Math.PI * 2); sctx.fill();
+    });
+    sctx.restore();
+  }
+
+  /* hạt lấp lánh */
+  const boost = state === 'thinking' ? 3 : 1;
+  for (const p of parts) {
+    p.x += p.vx * boost * 16; p.y += p.vy * boost * 16;
+    if (p.y < -0.05) { p.y = 1.05; p.x = Math.random(); }
+    const a = 0.3 + 0.7 * Math.abs(Math.sin(t / 700 + p.ph));
+    sctx.fillStyle = 'rgba(255,236,170,' + (a * 0.8).toFixed(2) + ')';
+    sctx.beginPath(); sctx.arc(p.x * w, p.y * h, p.r * dpr * (boost > 1 ? 1.4 : 1), 0, 6.283); sctx.fill();
+  }
+}
+function startRenderLoop() {
+  if (renderActive || document.hidden) return;
+  renderActive = true;
+  lastRenderTs = 0;
+  requestAnimationFrame(drawSparkles);
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) return;
+  startRenderLoop();
+  if (running && !loopActive) {
+    loopActive = true;
+    requestAnimationFrame(loop);
+  }
+});
+startRenderLoop();
+
+</script>
+</body>
+</html>
