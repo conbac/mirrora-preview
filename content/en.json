@@ -7,7 +7,8 @@
     "tai": "prosperity",
     "binh": "peace of mind",
     "nay": "today",
-    "chung": "your question"
+    "chung": "your question",
+    "hauvan": "later life"
   },
   "intros": [
     "Hmm… let me look more closely.",
@@ -240,5 +241,59 @@
     "chinJaw": "chin and jawline",
     "forehead": "forehead and facial thirds",
     "faceShape": "face shape"
-  }
+  },
+  "topicReadings": {
+    "tai": {
+      "noseW": "In the traditional Twelve Palaces, the nostril wings belong to the Wealth Palace (Lan Tai and Ting Wei). Classical readings consider fullness, containment, and symmetry when discussing the symbolism of managing and retaining resources. The favorable association is steady accumulation; the limitation is that width alone cannot establish wealth, income, or real financial habits.",
+      "noseL": "The bridge is considered alongside the Mountain Root and the upper and middle bridge regions in readings of the nose and Wealth Palace. A proportionate bridge is traditionally associated with orderly resource-building, but length alone cannot determine prosperity; the wings, tip, and overall balance also matter.",
+      "mouthW": "The mouth is the Receiving-and-Expressing Official, symbolically linked with speech, exchange, and communicating value. Balanced proportions are associated with measured expression; mouth width by itself does not prove that someone will earn money through speaking or business.",
+      "glabella": "The space between the brows is the Life Palace, traditionally considered for openness and balance before broader life readings. It can symbolize clarity when choosing a direction, but it does not replace the Wealth Palace or the assessment of the nose as a whole.",
+      "browGap": "The brow-to-eye region is traditionally associated with the Property Palace and the symbolism of foundations and accumulated assets. An open space may be read as room to build; it cannot establish actual property ownership or wealth.",
+      "thirds": "The Three Courts divide the face into upper, middle, and lower regions; the middle court and nose are especially relevant in traditional wealth readings. Balanced proportions suggest gradual building, but the Three Courts alone cannot settle a judgment about finances.",
+      "jaw": "The Lower Court, including the chin and jaw, is more often linked with foundations and later life than with immediate income. A firm outline symbolizes endurance in some traditions; the nose and the whole face must be considered before discussing the preservation of resources."
+    },
+    "tinh": {
+      "slant": "The outer eye corners are traditionally called the Fish-Tail area and associated with the Spouse Palace in some systems. Their shape is read symbolically in relation to emotional expression and close bonds; eye angle cannot establish fidelity, marriage outcomes, or how many relationships someone will have.",
+      "lip": "The lips belong to the Receiving-and-Expressing Official and symbolically concern how affection and words are exchanged. Balanced lips are associated with measured expression; traditional readings consider proportion and the mouth corners too, rather than judging by fullness alone.",
+      "browShape": "The brows are called the Longevity Official in classical terminology and are assessed by shape, direction, and balance. A gentle arch may symbolize tact in communication; it cannot prove romantic luck, popularity, or the arrival of a destined partner.",
+      "open": "The eyes are the Supervising Official and are considered in terms of form and spirit in traditional readings. Eye openness is only one visible proportion; it cannot reveal a person's true feelings or predict a relationship.",
+      "mouthW": "The mouth is the Receiving-and-Expressing Official, associated with communication and exchange. Balanced proportions symbolize measured speech; in relationships, listening and honest expression matter more than mouth width alone.",
+      "jaw": "The Lower Court includes the chin and jaw and is traditionally associated with foundations and stability over time. Its shape may serve as a symbolic reflection on commitment, but it cannot predict whether a marriage will last."
+    },
+    "nghiep": {
+      "browShape": "Traditional career readings pay particular attention to the forehead and the Official Career Palace, with brow form as a secondary feature of expression. Clear, balanced brows may symbolize conviction; decisiveness is not proof of leadership ability or professional success.",
+      "browLen": "The brows are the Longevity Official; their length and direction are sometimes discussed in relation to kinship and support. This is a secondary consideration in career readings, not evidence of promotion, status, or guaranteed help from others.",
+      "glabella": "The space between the brows is the Life Palace, traditionally considered for openness and balance as symbols of direction. An open appearance may suggest room to consider options; sound decisions still depend on evidence, experience, and practical skill.",
+      "noseL": "The bridge is considered as part of the nose and Wealth Palace, alongside overall balance and appearance. A proportionate bridge may symbolize self-direction and principles; it cannot predict rank or career advancement on its own.",
+      "mouthW": "The mouth is the Receiving-and-Expressing Official, associated with speech, exchange, and persuasion. Balanced proportions symbolize measured communication; professional advantage comes when communication is supported by expertise and results.",
+      "spacing": "The Five-Eye proportion uses eye spacing as a rule of facial composition. Wider spacing is sometimes read as a broad outlook; it is a cultural symbol, not evidence of strategic ability or teamwork."
+    },
+    "binh": {
+      "open": "The eyes are the Supervising Official and are traditionally considered by both form and expression. Eyelid openness is only a measured proportion; it cannot diagnose health or emotional state. It may be used as a symbolic prompt to notice what currently holds your attention.",
+      "slant": "The outer eye corners belong to the traditional Fish-Tail area, sometimes linked with close relationships and expression. Their angle is a physical feature, not proof that someone is happy, sad, or unsettled. Treat it as a cultural symbol, not a psychological assessment.",
+      "glabella": "The space between the brows is the Life Palace, traditionally considered for openness and balance. It can symbolize clarity before making choices; it is not a measure of anxiety, intelligence, or mental health.",
+      "spacing": "The Five-Eye method is a rule of facial proportion, not a personality test. Wider spacing may symbolize a broad outlook; the balancing reminder is not to scatter attention across too many concerns.",
+      "jaw": "The Lower Court is the chin and jaw region, symbolizing foundations and steadiness in traditional readings. A firm outline may evoke endurance; actual peace of mind depends on rest, relationships, and circumstances, not jaw shape.",
+      "browGap": "The Property Palace lies in the brow-to-eye region in traditional face mapping. An open space may symbolize room and ease; it is a cultural association, not a measure of wellbeing."
+    },
+    "nay": {
+      "spacing": "The Five-Eye method considers the spacing and composition of the eyes. A more open proportion can serve as a symbol for keeping a broad view today; the caution is to avoid scattering attention. This is a reflective prompt, not a forecast.",
+      "browGap": "The Property Palace is the brow-to-eye region, traditionally associated with space and foundations. Use an open proportion as a reminder to leave time in reserve today; it does not signal certain luck or events.",
+      "glabella": "The space between the brows is the Life Palace, an important area in traditional facial mapping. A balanced proportion can symbolize settling your thoughts before choosing a task; today, favor one clear priority over many competing signals.",
+      "browShape": "Brows are assessed by curve, direction, and symmetry. In symbolic readings, a defined shape can represent holding a considered position; today, state your intentions clearly while hearing the available information before deciding.",
+      "open": "The eyes are the Supervising Official; eyelid openness is only one small part of facial form, not a luck indicator. Use it as a reminder to notice details today, without treating it as a prediction.",
+      "mouthW": "The mouth is the Receiving-and-Expressing Official, symbolically linked with speech and exchange. Today, use this as a prompt for clear communication; avoid agreeing to something before understanding the terms.",
+      "noseW": "The nostril wings belong to the Wealth Palace and symbolize the management and retention of resources in traditional readings. For a daily question, treat this as a reminder to consider spending carefully; it cannot predict money gained or lost today.",
+      "noseL": "The bridge is considered within the overall Wealth Palace reading. Its proportion may symbolize keeping to a considered principle today; it does not predict a work or financial outcome.",
+      "jaw": "The Lower Court symbolizes foundations and endurance in traditional readings. Use it as a prompt to finish an existing task before starting another; it does not guarantee that the day will go smoothly."
+    },
+    "hauvan": {
+      "thirds": "The Three Courts divide the face into upper, middle, and lower regions. The lower court, from the nose toward the chin, is traditionally associated with later life. Balanced or full proportions symbolize long-term foundations; they cannot predict lifespan or wealth.",
+      "jaw": "The Lower Court includes the chin and jaw and is traditionally associated with foundations, responsibility, and later life. A firm outline symbolizes endurance in some schools; jaw shape cannot determine whether old age will be wealthy or lonely.",
+      "noseW": "The Wealth Palace around the nose is considered alongside the Lower Court when discussing accumulation and later-life foundations. Fuller nostril wings are only one feature in the whole reading and cannot establish future prosperity.",
+      "browLen": "The brows are called the Longevity Official in classical terminology; some traditions treat them as a secondary symbol when discussing vitality and relationships. Brow length cannot predict lifespan or health.",
+      "glabella": "The space between the brows is the Life Palace and is considered within the whole facial composition. This is symbolic language about one's path, not evidence for a specific event in old age."
+    }
+  },
+  "dailyReadingIntro": "A face cannot reliably forecast the events of a day. In traditional symbolic reading, the feature noticed today offers a theme for reflection:"
 }
