@@ -7,7 +7,8 @@
     "tai": "tài lộc",
     "binh": "sự bình an trong lòng",
     "nay": "ngày hôm nay",
-    "chung": "điều ngươi hỏi"
+    "chung": "điều ngươi hỏi",
+    "hauvan": "hậu vận"
   },
   "intros": [
     "Hừm… để ta nhìn kỹ nào.",
@@ -240,5 +241,59 @@
       "mix": "Đừng cố làm vừa lòng tất cả; chọn điều thật sự quan trọng và dành sức cho nó."
     },
     "closing": "Muốn vượt qua điều cản vận, hãy nhớ: {challenge} Ta không phán ngươi bị số phận trói buộc; vận tốt được bồi đắp bằng lựa chọn, bản lĩnh và người đồng hành."
-  }
+  },
+  "topicReadings": {
+    "tai": {
+      "noseW": "Trong Thập nhị cung, cánh mũi thuộc Tài bạch cung (Lan đài – Đình úy), thường được xét về độ đầy, kín và cân xứng để luận biểu tượng giữ và phân phối tiền của. Mặt thuận của nét này nằm ở ý niệm biết gom góp; giới hạn là chỉ riêng bề ngang cánh mũi không đủ kết luận giàu nghèo, tốc độ phát tài hay khả năng giữ tiền thực tế.",
+      "noseL": "Sống mũi được xem cùng Sơn căn, Niên thượng và Thọ thượng trong phép luận về Tài bạch cung. Đường mũi cân xứng thường được diễn giải như biểu tượng của cách gây dựng nguồn lực có trật tự; tuy vậy, không thể chỉ nhìn độ dài sống mũi mà kết luận tài vận, càng không thể bỏ qua cánh mũi và chuẩn đầu.",
+      "mouthW": "Miệng thuộc Xuất nạp quan, thường được luận về lời nói, giao tiếp và khả năng trao đổi giá trị. Miệng cân đối được xem là biểu tượng của lời nói có chừng mực; mặt cần xét thêm là khả năng diễn đạt có tạo được niềm tin hay không, chứ độ rộng miệng tự nó không chứng minh lộc tiền.",
+      "glabella": "Ấn đường thuộc Mệnh cung, trong lối luận cổ thường được xét về độ sáng, thông thoáng và cân đối trước khi bàn đến đường tài lộc. Nét này gợi chủ đề về tầm nhìn và sự thông suốt khi chọn hướng; nó không thay thế việc xem Tài bạch cung và các phần của mũi.",
+      "browGap": "Khoảng mày–mắt thuộc vùng Điền trạch cung, thường được dùng để luận biểu tượng về điền sản và nền tảng tích lũy. Khoảng thoáng được diễn giải theo hướng rộng rãi, có dư địa; nhưng không thể suy ra tài sản thực có chỉ từ khoảng cách này.",
+      "thirds": "Tam đình là bố cục thượng, trung, hạ đình; trung đình có mũi làm trọng tâm khi luận tài bạch. Tỷ lệ cân đối gợi cách gây dựng từng bước; muốn bàn sâu tiền của vẫn phải xem riêng Tài bạch cung, không lấy một tỷ lệ tam đình làm kết luận.",
+      "jaw": "Địa các (cằm và hàm dưới) thường được đặt trong phép luận về nền tảng và hậu vận hơn là chỉ báo trực tiếp về tiền bạc. Nét hàm vững được xem như biểu tượng của sức bền; cần phối hợp với mũi và toàn cục mới có thể bàn về cách giữ thành quả."
+    },
+    "tinh": {
+      "slant": "Đuôi mắt được gọi là Ngư vĩ và gắn với Phu thê cung trong một số hệ thống tướng pháp. Đường đuôi mắt mềm, cân đối thường được diễn giải như biểu tượng của cách ứng xử tình cảm; mặt cần cân nhắc là không thể từ độ chếch mắt kết luận lòng chung thủy hay số lần hôn nhân.",
+      "lip": "Môi thuộc vùng Xuất nạp quan, liên hệ biểu tượng với cách trao và nhận lời nói, tình ý. Môi hài hòa thường được luận theo hướng biểu đạt tình cảm có chừng mực; điểm cần xét không phải dày hay mỏng đơn lẻ, mà là sự cân xứng và cách phối hợp với miệng, khóe môi.",
+      "browShape": "Lông mày thuộc Bảo thọ quan trong cách gọi cổ, thường được xét về hình, thế và sự cân xứng. Nét cong mềm có thể được diễn giải như sự uyển chuyển trong giao tiếp; nhưng hình mày không đủ để kết luận có đào hoa, được quý nhân hay gặp đúng người.",
+      "open": "Mắt thuộc Giám sát quan, được dùng như biểu tượng về thần khí và cách quan sát trong nhân tướng học. Độ mở mắt chỉ là một phần hình thái; khi luận tình duyên cần xét thêm ánh nhìn, đuôi mắt, khoảng cách hai mắt và đặc biệt không suy đoán cảm xúc thật của một người từ ảnh.",
+      "mouthW": "Miệng thuộc Xuất nạp quan, thường được luận về khả năng biểu đạt và trao đổi. Miệng cân đối gợi hình ảnh lời nói có chừng mực; trong tình cảm, mặt thuận là dễ diễn đạt rõ, mặt cần rèn là biết lắng nghe chứ không chỉ nói điều mình nghĩ.",
+      "jaw": "Địa các là vùng cằm và hàm dưới, thường được xem như biểu tượng của nền tảng và sự ổn định về sau. Nét mềm hoặc vững có thể gợi cách nhìn truyền thống về sự gắn bó; không thể dùng riêng dáng cằm để phán định hôn nhân bền hay đứt."
+    },
+    "nghiep": {
+      "browShape": "Khi luận công danh, tướng pháp thường xem vùng trán và Quan lộc cung, đồng thời xét thế lông mày như nét phụ về thần thái. Dáng mày rõ và cân xứng được diễn giải như biểu tượng của chủ kiến; mặt cần cân bằng là quyết đoán không đồng nghĩa với năng lực lãnh đạo đã được chứng minh.",
+      "browLen": "Lông mày được gọi là Bảo thọ quan, còn chiều dài và thế mày thường được các sách tướng liên hệ với quan hệ cộng sự, anh em và sự trợ lực. Đây là nét phụ khi luận đường làm việc; không nên biến chiều dài lông mày thành kết luận về thăng chức hay thành công.",
+      "glabella": "Ấn đường thuộc Mệnh cung, thường được xem về độ rộng, sáng và cân đối như biểu tượng của khả năng định hướng. Nét thoáng được luận theo hướng dễ nhìn ra lựa chọn; mặt cần lưu ý là quyết định tốt vẫn cần dữ kiện, kinh nghiệm và năng lực thực tế.",
+      "noseL": "Sống mũi thuộc hệ thống luận Tài bạch cung, đồng thời hình thế mũi thường được xem trong tổng thể khí sắc và chính diện. Đường mũi cân xứng gợi biểu tượng về sự tự chủ và nguyên tắc; không thể lấy riêng sống mũi để phán chức vị hay con đường thăng tiến.",
+      "mouthW": "Miệng là Xuất nạp quan, liên hệ với lời nói, trao đổi và khả năng thuyết phục. Miệng cân đối được luận như biểu tượng giao tiếp có chừng mực; lợi thế nghề nghiệp chỉ hình thành khi lời nói đi cùng chuyên môn và kết quả.",
+      "spacing": "Ngũ nhãn dùng khoảng cách hai mắt như một quy ước về bố cục khuôn mặt. Khoảng cách thoáng thường được diễn giải thành tầm nhìn rộng; trong công việc, đó chỉ là hình tượng tham khảo, không phải bằng chứng về năng lực chiến lược hay khả năng hợp tác."
+    },
+    "binh": {
+      "open": "Mắt thuộc Giám sát quan, trong lối luận truyền thống thường được xét cả hình và thần. Độ mở mắt chỉ cho biết tỷ lệ mí mắt trên ảnh; không thể dùng nó để chẩn đoán sức khỏe hay trạng thái tâm lý. Có thể xem đây như lời nhắc quan sát điều đang khiến mình chú ý.",
+      "slant": "Đuôi mắt thuộc vùng Ngư vĩ; cách luận dân gian gắn nó với sắc thái biểu cảm và quan hệ gần gũi. Đường chếch chỉ là hình thái, không chứng minh người đó đang vui, buồn hay bất an. Hãy xem nét này như biểu tượng để tự hỏi mình đang phản ứng với hoàn cảnh ra sao.",
+      "glabella": "Ấn đường thuộc Mệnh cung, thường được luận về độ thông thoáng và cân đối. Trong cách đọc biểu tượng, nét cân đối gợi chủ đề giữ đầu óc sáng rõ trước lựa chọn; đây không phải phép đo lo âu, trí tuệ hay sức khỏe tinh thần.",
+      "spacing": "Ngũ nhãn là phép chia tỷ lệ khuôn mặt, không phải thước đo tính cách. Khoảng cách mắt thoáng có thể được đọc như hình tượng nhìn rộng; mặt cần giữ là đừng để nhiều hướng chú ý làm mình phân tán.",
+      "jaw": "Địa các là phần cằm và hàm dưới, thường tượng trưng cho nền tảng và sự ổn định. Nét hàm vững gợi hình ảnh bền bỉ; bình an thực tế còn phụ thuộc nghỉ ngơi, quan hệ và hoàn cảnh, không thể suy ra từ đường hàm.",
+      "browGap": "Điền trạch cung nằm ở vùng mày–mắt trong cách phân cung truyền thống. Khoảng thoáng được diễn giải như hình tượng có khoảng đệm và sự thong thả; đây là liên tưởng văn hóa, không phải thước đo mức độ an yên."
+    },
+    "nay": {
+      "spacing": "Ngũ nhãn là phép xét bố cục và khoảng cách hai mắt. Nét thoáng có thể dùng làm hình tượng cho việc nhìn rộng hôm nay; mặt cần tránh là phân tán vào quá nhiều việc. Đây là gợi ý tự soi, không phải dự báo sự kiện trong ngày.",
+      "browGap": "Điền trạch cung thuộc vùng mày–mắt, thường được luận bằng ý niệm về khoảng đệm và nền tảng. Có thể lấy nét thoáng làm lời nhắc chừa thời gian dự phòng hôm nay; không nên xem nó là dấu hiệu chắc chắn về may rủi.",
+      "glabella": "Ấn đường thuộc Mệnh cung, là vùng được xem trọng trong phép luận tổng thể. Nét cân đối gợi chủ đề định tâm trước khi chọn việc; hôm nay hãy ưu tiên một quyết định rõ ràng thay vì chạy theo nhiều tín hiệu.",
+      "browShape": "Thế lông mày được xét về độ cong, hướng và sự cân xứng. Trong cách đọc biểu tượng, nét mày rõ gợi chủ đề giữ chủ kiến; hôm nay điều hữu ích là nói rõ ý định nhưng vẫn nghe đủ thông tin trước khi chốt.",
+      "open": "Mắt thuộc Giám sát quan; độ mở là một phần nhỏ của hình thái chứ không phải thước đo vận may. Có thể dùng nét này làm lời nhắc quan sát kỹ chi tiết hôm nay, nhưng không suy ra sự kiện tốt xấu chắc chắn.",
+      "mouthW": "Miệng thuộc Xuất nạp quan, gắn với biểu tượng lời nói và giao tiếp. Hôm nay có thể lấy nét này làm chủ đề trao đổi rõ ràng; điểm cần tránh là hứa hoặc nhận lời trước khi hiểu đủ điều kiện.",
+      "noseW": "Cánh mũi thuộc Tài bạch cung, là biểu tượng về quản lý và tích lũy tiền của trong tướng pháp. Với câu hỏi vận ngày, chỉ nên xem đây như lời nhắc cân nhắc chi tiêu; không thể dự báo khoản thu hay mất trong ngày.",
+      "noseL": "Sống mũi được xét trong tổng thể Tài bạch cung. Nét cân xứng có thể gợi chủ đề giữ nguyên tắc khi xử lý việc hôm nay; không phải dấu hiệu dự báo kết quả công việc hay tiền bạc.",
+      "jaw": "Địa các tượng trưng cho nền tảng và sức bền trong cách luận cổ. Có thể lấy đó làm chủ đề hoàn tất việc đang dang dở trước khi mở thêm việc mới; không hàm ý chắc chắn hôm nay sẽ thuận lợi."
+    },
+    "hauvan": {
+      "thirds": "Tam đình chia khuôn mặt thành thượng, trung và hạ đình; hạ đình (từ vùng mũi đến cằm) thường được liên hệ với hậu vận trong nhân tướng học. Nét cân đối hoặc đầy đặn là biểu tượng về nền tảng lâu dài; không thể dùng tỷ lệ này để tiên đoán tuổi thọ hay sự giàu có.",
+      "jaw": "Địa các gồm cằm và hàm dưới, thường được xem là phần tượng trưng cho nền tảng, trách nhiệm và hậu vận. Đường hàm vững được diễn giải theo hướng bền bỉ; dáng hàm không thể xác định chắc chắn tuổi già sẽ sung túc hay cô quạnh.",
+      "noseW": "Tài bạch cung ở vùng mũi được xem cùng Địa các khi luận ý niệm tích lũy và nền tảng về sau. Cánh mũi đầy chỉ là một dấu hiệu trong tổng thể; không đủ để kết luận hậu vận giàu sang.",
+      "browLen": "Lông mày thuộc Bảo thọ quan trong cách gọi cổ; một số lối luận xem đây là dấu hiệu phụ khi bàn về sức sống và quan hệ. Không thể suy tuổi thọ hay sức khỏe từ chiều dài lông mày.",
+      "glabella": "Ấn đường thuộc Mệnh cung, thường được xét trong tổng thể bố cục khuôn mặt. Đây là phần luận biểu tượng về đường đời, không phải căn cứ để dự đoán một biến cố cụ thể ở tuổi già."
+    }
+  },
+  "dailyReadingIntro": "Vận ngày không thể suy ra chắc chắn từ hình dáng khuôn mặt. Theo lối đọc biểu tượng dân gian, nét được nhận diện hôm nay gợi một chủ đề để ngươi tự soi:"
 }
