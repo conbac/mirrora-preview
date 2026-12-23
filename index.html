@@ -742,7 +742,7 @@ function buildFeatureReading(L, feature, f, confidence, question = '') {
     const line = trait.lines[value], splitAt = line.indexOf(': ');
     readings.push({
       key, focus:trait.focus || 'face',
-      observation:splitAt >= 0 ? line.slice(0,splitAt).replace(/\\s*\\([^)]*\\)\\s*/g,' ').trim() : line,
+      observation:splitAt >= 0 ? line.slice(0,splitAt).replace(/\s*\([^)]*\)\s*/g,' ').trim() : line,
       meaning:splitAt >= 0 ? line.slice(splitAt+2).trim() : line
     });
   }
