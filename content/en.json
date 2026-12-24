@@ -8,7 +8,7 @@
     "binh": "peace of mind",
     "nay": "today",
     "chung": "your question",
-    "hauvan": "later life"
+    "hau": "later-life outlook"
   },
   "intros": [
     "Hmm… let me look more closely.",
@@ -32,9 +32,9 @@
       "down": "A softly lowered outer eye corner (the traditional fish-tail area): traditionally read as gentleness, warmth, and a protective nature."
     },
     "open": {
-      "big": "Large, bright-looking eyes (the traditional Supervising Official): associated with emotional openness, close observation, and a good memory for meaningful moments.",
-      "narrow": "Longer, gently narrowed eyes (the traditional Supervising Official): associated with a thoughtful, composed manner.",
-      "mid": "Balanced eye proportions (the traditional Supervising Official): traditionally associated with seeing both practical details and the bigger picture."
+      "big": "The eyelid opening is above the measured threshold relative to eye width: the eye aperture appears more open in this frame.",
+      "narrow": "The eyelid opening is below the measured threshold relative to eye width: the eye aperture appears more closed in this frame.",
+      "mid": "The eyelid opening falls within the middle range of the landmark-based measurement."
     },
     "spacing": {
       "wide": "Eyes spaced a little farther apart than one eye-width: traditionally associated with openness and a broad outlook.",
@@ -63,10 +63,10 @@
       "mid": "A balanced space between the brows (the traditional Life Palace): associated with composure when choosing a direction."
     },
     "thirds": {
-      "U": "The upper third (forehead) is prominent: traditionally linked with early learning, curiosity, and exploration.",
-      "M": "The middle third (brows to nose tip) is prominent: traditionally linked with the drive to build skills and establish a place in the world.",
-      "L": "The lower third (nose to chin) is prominent: traditionally linked with later-life stability, responsibility, and lasting bonds.",
-      "B": "The three facial thirds appear balanced: traditionally associated with an even pace across life's stages."
+      "U": "The upper facial section, measured from the upper-forehead landmark to the brow reference, is proportionally prominent (upper court): traditionally linked with early-life foundations and learning.",
+      "M": "The middle facial section, from the brow reference to the nose tip, is proportionally prominent (middle court): traditionally linked with building skills and standing.",
+      "L": "The lower facial section, from the nose tip to the chin, is proportionally prominent (lower court): traditionally linked with later-life foundations.",
+      "B": "The three measured facial sections are relatively balanced (three courts): traditionally treated as a symbol of an even life course."
     },
     "noseW": {
       "wide": "Fuller nostril wings (the traditional Wealth Palace): associated with resourcefulness and the ability to build savings steadily.",
@@ -74,9 +74,9 @@
       "mid": "Balanced nostril width (the traditional Wealth Palace): traditionally linked with steady progress through consistent planning."
     },
     "noseL": {
-      "long": "A longer, straight-looking bridge (the traditional Discernment Official): associated with clear aims and independence.",
-      "short": "A shorter-looking bridge (the traditional Discernment Official): associated with adaptability and quick responses to changing circumstances.",
-      "mid": "A moderate bridge length (the traditional Discernment Official): associated with having one's own view while listening to others."
+      "long": "The frontal-image distance from the upper nose-root landmark to the nose tip is relatively long (the traditional Discernment Official): folklore associates this with clarity and independence.",
+      "short": "The frontal-image distance from the upper nose-root landmark to the nose tip is relatively short (the traditional Discernment Official): folklore associates this with adaptability.",
+      "mid": "The measured nose length in the frontal image falls in the middle range (the traditional Discernment Official): folklore associates this with balance."
     },
     "mouthW": {
       "wide": "A wider mouth (the traditional Receiving-and-Expressing Official): associated with communication, connection, and persuasive expression.",
@@ -137,14 +137,14 @@
       "A call to someone you care about may bring more comfort than another hundred words from the mirror."
     ],
     "nay": [
-      "Finish one task already in progress before taking on another.",
-      "A clear conversation will help more than guessing what someone means.",
-      "Today is a useful time to review a plan and correct one missing detail.",
-      "If a choice needs care, separate what must be done from what is merely worrying you.",
-      "Give your attention to the most important task instead of letting small distractions take over.",
-      "A calm pause can help you see what emotion is obscuring.",
-      "Completing one small task today may make the rest of the day feel lighter.",
-      "Do not agree to a commitment before you understand the time and responsibility involved."
+      "Today is a good time to begin something you have been putting off.",
+      "A sincere compliment today may brighten someone's day — and yours.",
+      "Choose the one task that matters most. Finishing it can make the day feel lighter.",
+      "Notice the small good things that might otherwise pass you by.",
+      "Offer the first smile when you meet someone; kindness has a way of returning.",
+      "Today is a good day to say the thank-you you have been holding back.",
+      "Do not make a rushed decision when tired. A rested mind sees more clearly.",
+      "Be open to learning something new today, even if you have only five minutes."
     ],
     "chung": [
       "The answer you seek may begin with the first action you dare to take.",
@@ -206,7 +206,8 @@
       "tai": "Traditional face reading treats this area as a symbol of how resources are gained and managed. For lasting financial stability, build savings, avoid quick-profit promises, and do not stake your future on one poorly considered decision.",
       "binh": "For peace of mind, the important thing is staying grounded through change. Resting, asking for support, and releasing what you cannot control are strengths too.",
       "nay": "Today does not need a grand prophecy: choose the important task, avoid decisions made in haste, and let one small action open the way.",
-      "chung": "The face may suggest a story, but the way you live is what writes its next chapter."
+      "chung": "The face may suggest a story, but the way you live is what writes its next chapter.",
+      "hau": "In traditional face-reading, later-life outlook is considered through the lower face, chin, jawline, and overall balance. This is only one symbolic reference and cannot predict old age."
     },
     "challenge": {
       "moc": "Stay committed to your goal. Do not abandon your path simply because someone else's seems brighter.",
@@ -217,7 +218,23 @@
       "heart": "Do not let sensitivity turn into hesitation. Choose one important task and follow it through.",
       "mix": "You do not have to please everyone. Choose what truly matters and give it your energy."
     },
-    "closing": "To move beyond an obstacle, remember: {challenge} Your future is not bound by fate; it is shaped by choices, courage, and the people who walk beside you."
+    "closing": "To move beyond an obstacle, remember: {challenge} Your future is not bound by fate; it is shaped by choices, courage, and the people who walk beside you.",
+    "featureTopics": {
+      "tinh": "For relationships, traditional readings treat the {feature} as a symbolic cue about emotional expression and closeness: {meaning}. It cannot identify a future partner or predict whether a relationship will last.",
+      "nghiep": "For career, the {feature} is traditionally interpreted as a symbolic tendency in one's working style: {meaning}. Real outcomes depend on skills, choices, opportunities, and sustained effort.",
+      "tai": "For wealth, the {feature} is traditionally treated as a symbol related to building or managing resources: {meaning}. One facial feature cannot establish wealth or predict financial success.",
+      "binh": "For peace of mind, the {feature} may suggest an expressive quality in traditional folklore: {meaning}. It cannot measure mental well-being or determine happiness.",
+      "nay": "For today, the {feature} cannot forecast the day's luck. In traditional symbolic reading, the visible trait is {meaning}; take it as a prompt to choose one practical priority and stay clear-headed.",
+      "hau": "For later life, the {feature} is traditionally considered in relation to foundations and long-term stability: {meaning}. A meaningful reading considers the whole face; one feature cannot predict a prosperous or lonely old age.",
+      "chung": "In traditional face-reading folklore, the {feature} is interpreted through the trait {meaning}. This is a cultural symbol, not scientific evidence about personality or destiny."
+    },
+    "featureIntentTemplates": {
+      "positive": "For {topic}, the favorable side traditionally associated with {feature} is: {strengths}.",
+      "negative": "For {topic}, the caution traditionally associated with {feature} is: {watchouts}. This is a symbolic limitation, not a fixed flaw in you.",
+      "compare": "For {topic}, the favorable side of {feature} is: {strengths} The point to keep in balance is: {watchouts}.",
+      "meaning": "In traditional face-reading, {feature} is associated with {topic}: {meaning} Its potential strength is {strengths} and the point to watch is {watchouts}.",
+      "detail": "A closer reading of {feature} for {topic} has three layers: its traditional meaning is {meaning}; the strength to develop is {strengths}; the tendency to keep in balance is {watchouts}."
+    }
   },
   "questionPrompts": {
     "love": "What does traditional face reading suggest about my love life?",
@@ -234,7 +251,7 @@
     "brow": "eyebrows",
     "glabella": "space between the brows",
     "noseWing": "nostril wings",
-    "noseBridge": "nose bridge",
+    "noseBridge": "frontal-view nose length",
     "nose": "nose",
     "lips": "lips",
     "mouth": "mouth and lips",
@@ -242,58 +259,451 @@
     "forehead": "forehead and facial thirds",
     "faceShape": "face shape"
   },
-  "topicReadings": {
-    "tai": {
-      "noseW": "In the traditional Twelve Palaces, the nostril wings belong to the Wealth Palace (Lan Tai and Ting Wei). Classical readings consider fullness, containment, and symmetry when discussing the symbolism of managing and retaining resources. The favorable association is steady accumulation; the limitation is that width alone cannot establish wealth, income, or real financial habits.",
-      "noseL": "The bridge is considered alongside the Mountain Root and the upper and middle bridge regions in readings of the nose and Wealth Palace. A proportionate bridge is traditionally associated with orderly resource-building, but length alone cannot determine prosperity; the wings, tip, and overall balance also matter.",
-      "mouthW": "The mouth is the Receiving-and-Expressing Official, symbolically linked with speech, exchange, and communicating value. Balanced proportions are associated with measured expression; mouth width by itself does not prove that someone will earn money through speaking or business.",
-      "glabella": "The space between the brows is the Life Palace, traditionally considered for openness and balance before broader life readings. It can symbolize clarity when choosing a direction, but it does not replace the Wealth Palace or the assessment of the nose as a whole.",
-      "browGap": "The brow-to-eye region is traditionally associated with the Property Palace and the symbolism of foundations and accumulated assets. An open space may be read as room to build; it cannot establish actual property ownership or wealth.",
-      "thirds": "The Three Courts divide the face into upper, middle, and lower regions; the middle court and nose are especially relevant in traditional wealth readings. Balanced proportions suggest gradual building, but the Three Courts alone cannot settle a judgment about finances.",
-      "jaw": "The Lower Court, including the chin and jaw, is more often linked with foundations and later life than with immediate income. A firm outline symbolizes endurance in some traditions; the nose and the whole face must be considered before discussing the preservation of resources."
+  "traitDepth": {
+    "slant": {
+      "up": {
+        "strength": "A lifted outer corner is traditionally associated with initiative in expressing affection and a striking first impression.",
+        "watchout": "A forceful expression may be read as intense; slow down before reacting in a disagreement."
+      },
+      "flat": {
+        "strength": "A level outer corner is traditionally associated with steadiness and trust built through consistent actions.",
+        "watchout": "Feelings may be kept too private, making genuine needs harder for others to see."
+      },
+      "down": {
+        "strength": "A gently lowered outer corner is traditionally associated with softness and attentive listening.",
+        "watchout": "There may be a tendency to yield too much or hold feelings in; clear boundaries matter."
+      }
     },
-    "tinh": {
-      "slant": "The outer eye corners are traditionally called the Fish-Tail area and associated with the Spouse Palace in some systems. Their shape is read symbolically in relation to emotional expression and close bonds; eye angle cannot establish fidelity, marriage outcomes, or how many relationships someone will have.",
-      "lip": "The lips belong to the Receiving-and-Expressing Official and symbolically concern how affection and words are exchanged. Balanced lips are associated with measured expression; traditional readings consider proportion and the mouth corners too, rather than judging by fullness alone.",
-      "browShape": "The brows are called the Longevity Official in classical terminology and are assessed by shape, direction, and balance. A gentle arch may symbolize tact in communication; it cannot prove romantic luck, popularity, or the arrival of a destined partner.",
-      "open": "The eyes are the Supervising Official and are considered in terms of form and spirit in traditional readings. Eye openness is only one visible proportion; it cannot reveal a person's true feelings or predict a relationship.",
-      "mouthW": "The mouth is the Receiving-and-Expressing Official, associated with communication and exchange. Balanced proportions symbolize measured speech; in relationships, listening and honest expression matter more than mouth width alone.",
-      "jaw": "The Lower Court includes the chin and jaw and is traditionally associated with foundations and stability over time. Its shape may serve as a symbolic reflection on commitment, but it cannot predict whether a marriage will last."
+    "open": {
+      "big": {
+        "strength": "A more open eye shape can create an impression of openness and visible engagement.",
+        "watchout": "Expressions may change quickly or attention may scatter; verify impressions before trusting them."
+      },
+      "narrow": {
+        "strength": "A narrower opening can create an impression of focus, reserve, and careful observation.",
+        "watchout": "It may appear guarded; showing goodwill deliberately can help collaboration."
+      },
+      "mid": {
+        "strength": "A moderate opening can appear balanced between attentiveness and restraint.",
+        "watchout": "Eye openness alone cannot establish personality; expression and context matter."
+      }
     },
-    "nghiep": {
-      "browShape": "Traditional career readings pay particular attention to the forehead and the Official Career Palace, with brow form as a secondary feature of expression. Clear, balanced brows may symbolize conviction; decisiveness is not proof of leadership ability or professional success.",
-      "browLen": "The brows are the Longevity Official; their length and direction are sometimes discussed in relation to kinship and support. This is a secondary consideration in career readings, not evidence of promotion, status, or guaranteed help from others.",
-      "glabella": "The space between the brows is the Life Palace, traditionally considered for openness and balance as symbols of direction. An open appearance may suggest room to consider options; sound decisions still depend on evidence, experience, and practical skill.",
-      "noseL": "The bridge is considered as part of the nose and Wealth Palace, alongside overall balance and appearance. A proportionate bridge may symbolize self-direction and principles; it cannot predict rank or career advancement on its own.",
-      "mouthW": "The mouth is the Receiving-and-Expressing Official, associated with speech, exchange, and persuasion. Balanced proportions symbolize measured communication; professional advantage comes when communication is supported by expertise and results.",
-      "spacing": "The Five-Eye proportion uses eye spacing as a rule of facial composition. Wider spacing is sometimes read as a broad outlook; it is a cultural symbol, not evidence of strategic ability or teamwork."
+    "spacing": {
+      "wide": {
+        "strength": "Wider spacing is traditionally associated with a broad outlook and room for different perspectives.",
+        "watchout": "The big picture may take priority over details or boundaries that also need attention."
+      },
+      "close": {
+        "strength": "Closer spacing is traditionally associated with concentration and persistence toward a chosen goal.",
+        "watchout": "Focus can become rigidity if new evidence is not given room."
+      },
+      "mid": {
+        "strength": "Balanced spacing is traditionally associated with a mix of broad and detailed observation.",
+        "watchout": "Spacing alone cannot establish composure or character."
+      }
     },
-    "binh": {
-      "open": "The eyes are the Supervising Official and are traditionally considered by both form and expression. Eyelid openness is only a measured proportion; it cannot diagnose health or emotional state. It may be used as a symbolic prompt to notice what currently holds your attention.",
-      "slant": "The outer eye corners belong to the traditional Fish-Tail area, sometimes linked with close relationships and expression. Their angle is a physical feature, not proof that someone is happy, sad, or unsettled. Treat it as a cultural symbol, not a psychological assessment.",
-      "glabella": "The space between the brows is the Life Palace, traditionally considered for openness and balance. It can symbolize clarity before making choices; it is not a measure of anxiety, intelligence, or mental health.",
-      "spacing": "The Five-Eye method is a rule of facial proportion, not a personality test. Wider spacing may symbolize a broad outlook; the balancing reminder is not to scatter attention across too many concerns.",
-      "jaw": "The Lower Court is the chin and jaw region, symbolizing foundations and steadiness in traditional readings. A firm outline may evoke endurance; actual peace of mind depends on rest, relationships, and circumstances, not jaw shape.",
-      "browGap": "The Property Palace lies in the brow-to-eye region in traditional face mapping. An open space may symbolize room and ease; it is a cultural association, not a measure of wellbeing."
+    "browGap": {
+      "high": {
+        "strength": "A more open brow-to-eye space can give a relaxed, accessible expression.",
+        "watchout": "Openness should not replace caution; clear boundaries matter in commitments."
+      },
+      "close": {
+        "strength": "A compact brow-to-eye space can give a focused, serious expression.",
+        "watchout": "It may look tense or impatient; avoid decisions made under pressure."
+      },
+      "mid": {
+        "strength": "A moderate brow-to-eye space can appear balanced rather than especially tense or open.",
+        "watchout": "Its meaning depends on the surrounding brow and eye features."
+      }
     },
-    "nay": {
-      "spacing": "The Five-Eye method considers the spacing and composition of the eyes. A more open proportion can serve as a symbol for keeping a broad view today; the caution is to avoid scattering attention. This is a reflective prompt, not a forecast.",
-      "browGap": "The Property Palace is the brow-to-eye region, traditionally associated with space and foundations. Use an open proportion as a reminder to leave time in reserve today; it does not signal certain luck or events.",
-      "glabella": "The space between the brows is the Life Palace, an important area in traditional facial mapping. A balanced proportion can symbolize settling your thoughts before choosing a task; today, favor one clear priority over many competing signals.",
-      "browShape": "Brows are assessed by curve, direction, and symmetry. In symbolic readings, a defined shape can represent holding a considered position; today, state your intentions clearly while hearing the available information before deciding.",
-      "open": "The eyes are the Supervising Official; eyelid openness is only one small part of facial form, not a luck indicator. Use it as a reminder to notice details today, without treating it as a prediction.",
-      "mouthW": "The mouth is the Receiving-and-Expressing Official, symbolically linked with speech and exchange. Today, use this as a prompt for clear communication; avoid agreeing to something before understanding the terms.",
-      "noseW": "The nostril wings belong to the Wealth Palace and symbolize the management and retention of resources in traditional readings. For a daily question, treat this as a reminder to consider spending carefully; it cannot predict money gained or lost today.",
-      "noseL": "The bridge is considered within the overall Wealth Palace reading. Its proportion may symbolize keeping to a considered principle today; it does not predict a work or financial outcome.",
-      "jaw": "The Lower Court symbolizes foundations and endurance in traditional readings. Use it as a prompt to finish an existing task before starting another; it does not guarantee that the day will go smoothly."
+    "browShape": {
+      "arch": {
+        "strength": "An arched brow is traditionally associated with tact and smoothing social interactions.",
+        "watchout": "Avoiding conflict too often can make important messages unclear."
+      },
+      "rise": {
+        "strength": "A rising brow can create a forceful, determined impression.",
+        "watchout": "Intensity may be mistaken for impatience or rigidity; distinguish resolve from pressure."
+      },
+      "flat": {
+        "strength": "A flatter brow is traditionally associated with practicality and clarity.",
+        "watchout": "Strong principles can become inflexibility when circumstances change."
+      },
+      "down": {
+        "strength": "A gently descending brow can create a mild, unassuming impression.",
+        "watchout": "Others may mistake softness for indecision; state your position when it matters."
+      }
     },
-    "hauvan": {
-      "thirds": "The Three Courts divide the face into upper, middle, and lower regions. The lower court, from the nose toward the chin, is traditionally associated with later life. Balanced or full proportions symbolize long-term foundations; they cannot predict lifespan or wealth.",
-      "jaw": "The Lower Court includes the chin and jaw and is traditionally associated with foundations, responsibility, and later life. A firm outline symbolizes endurance in some schools; jaw shape cannot determine whether old age will be wealthy or lonely.",
-      "noseW": "The Wealth Palace around the nose is considered alongside the Lower Court when discussing accumulation and later-life foundations. Fuller nostril wings are only one feature in the whole reading and cannot establish future prosperity.",
-      "browLen": "The brows are called the Longevity Official in classical terminology; some traditions treat them as a secondary symbol when discussing vitality and relationships. Brow length cannot predict lifespan or health.",
-      "glabella": "The space between the brows is the Life Palace and is considered within the whole facial composition. This is symbolic language about one's path, not evidence for a specific event in old age."
+    "browLen": {
+      "long": {
+        "strength": "Longer brows are traditionally associated with valuing lasting bonds and continuity.",
+        "watchout": "Expecting too much from close relationships can strain them; maintain healthy boundaries."
+      },
+      "short": {
+        "strength": "Shorter brows are traditionally associated with self-reliance and handling matters independently.",
+        "watchout": "Avoid becoming isolated; proactive cooperation can create useful support."
+      },
+      "mid": {
+        "strength": "Moderate brow length is traditionally associated with measured connection rather than dependence or distance.",
+        "watchout": "Relationship quality cannot be inferred from brow length alone."
+      }
+    },
+    "glabella": {
+      "wide": {
+        "strength": "A more open space between the brows is traditionally associated with openness and considering several options.",
+        "watchout": "Too many options can scatter effort; prioritize what matters most."
+      },
+      "narrow": {
+        "strength": "A compact space between the brows is traditionally associated with focus and caution.",
+        "watchout": "Pressure may increase tension or make it harder to change course; deliberately review alternatives."
+      },
+      "mid": {
+        "strength": "A balanced space between the brows is traditionally associated with a mix of focus and flexibility.",
+        "watchout": "This proportion does not determine destiny and should be read with other features."
+      }
+    },
+    "thirds": {
+      "U": {
+        "strength": "A prominent upper third is traditionally linked with learning, early development, and planning.",
+        "watchout": "Ideas may outpace execution; turn knowledge into practical skills."
+      },
+      "M": {
+        "strength": "A prominent middle third is traditionally linked with building capability, work, and standing.",
+        "watchout": "Achievement can take too much space; protect balance beyond work."
+      },
+      "L": {
+        "strength": "A prominent lower third is traditionally linked with endurance, responsibility, and long-term foundations.",
+        "watchout": "Stability can become resistance to change; stay adaptable."
+      },
+      "B": {
+        "strength": "Balanced facial thirds are traditionally treated as a symbol of development across life stages.",
+        "watchout": "Balanced proportions do not guarantee an easy path; choices and circumstances still matter."
+      }
+    },
+    "noseW": {
+      "wide": {
+        "strength": "Fuller nostril wings are traditionally associated with preserving resources and valuing accumulation.",
+        "watchout": "Saving is not the same as investing well; excessive caution can also miss suitable opportunities."
+      },
+      "slim": {
+        "strength": "Slimmer nostril wings are traditionally associated with lean management and thoughtful spending.",
+        "watchout": "Avoid excessive frugality or inadequate preparation for unexpected costs."
+      },
+      "mid": {
+        "strength": "Balanced nostril wings are traditionally associated with moderation between earning and spending.",
+        "watchout": "Wealth cannot be inferred from nose shape; real financial habits matter."
+      }
+    },
+    "noseL": {
+      "long": {
+        "strength": "A relatively long frontal-view nose is traditionally associated with deliberation and principles.",
+        "watchout": "Overthinking or attachment to an old plan can delay adjustment when facts change."
+      },
+      "short": {
+        "strength": "A relatively short frontal-view nose is traditionally associated with flexibility and quick adaptation.",
+        "watchout": "Check long-term consequences rather than choosing only for immediate convenience."
+      },
+      "mid": {
+        "strength": "A moderate frontal-view nose length is traditionally associated with measured judgment.",
+        "watchout": "Camera angle affects this ratio; it cannot establish decision-making ability."
+      }
+    },
+    "mouthW": {
+      "wide": {
+        "strength": "A wider mouth is traditionally associated with communication, connection, and presenting ideas.",
+        "watchout": "Speaking too quickly or overpromising can weaken trust; let actions support words."
+      },
+      "small": {
+        "strength": "A smaller mouth is traditionally associated with reserve and measured speech.",
+        "watchout": "Excessive reserve can hide your needs or make opportunities harder to notice."
+      },
+      "mid": {
+        "strength": "Balanced mouth width is traditionally associated with measured communication.",
+        "watchout": "Communication skill cannot be judged by mouth width alone."
+      }
+    },
+    "lip": {
+      "full": {
+        "strength": "Fuller lips are traditionally associated with warmth, generosity, and open affection.",
+        "watchout": "Giving too much or expecting equal returns can strain relationships; keep healthy boundaries."
+      },
+      "thin": {
+        "strength": "Slimmer lips are traditionally associated with restraint, clarity, and personal boundaries.",
+        "watchout": "Affection may be less visible than it feels; communicate care clearly."
+      },
+      "mid": {
+        "strength": "Balanced lips are traditionally associated with emotional warmth guided by judgment.",
+        "watchout": "Lip shape cannot reveal emotional depth; behavior is a better guide."
+      }
+    },
+    "smile": {
+      "lift": {
+        "strength": "Slightly lifted mouth corners create a friendly, approachable impression.",
+        "watchout": "A smile does not mean everything is fine; do not hide your feelings just to please others."
+      },
+      "flat": {
+        "strength": "A level mouth line can create a composed, serious impression.",
+        "watchout": "Others may mistake composure for coldness; eyes and words can communicate goodwill."
+      }
+    },
+    "jaw": {
+      "square": {
+        "strength": "A squarer lower face is traditionally associated with persistence, responsibility, and valuing foundations.",
+        "watchout": "Persistence can become stubbornness if you refuse to adjust when needed."
+      },
+      "taper": {
+        "strength": "A tapered lower face is traditionally associated with sensitivity and attention to detail.",
+        "watchout": "Long pressure may feel destabilizing; build steady routines and support."
+      },
+      "soft": {
+        "strength": "A softly rounded lower face is traditionally associated with harmony and adaptability.",
+        "watchout": "Avoid agreeing just to keep peace; retain your view when opinions differ."
+      }
     }
   },
-  "dailyReadingIntro": "A face cannot reliably forecast the events of a day. In traditional symbolic reading, the feature noticed today offers a theme for reflection:"
+  "combinationProfiles": {
+    "tai": [
+      {
+        "keys": [
+          "noseW",
+          "glabella"
+        ],
+        "when": {
+          "noseW": [
+            "wide"
+          ],
+          "glabella": [
+            "wide"
+          ]
+        },
+        "text": "These features reinforce one another: fuller nostril wings are traditionally linked with resource retention, while an open glabella suggests a broad outlook. The pairing favors both building reserves and noticing options; the caution is to stay selective rather than spread resources too thin."
+      },
+      {
+        "keys": [
+          "noseW",
+          "glabella"
+        ],
+        "when": {
+          "noseW": [
+            "slim"
+          ],
+          "glabella": [
+            "narrow"
+          ]
+        },
+        "text": "Both features lean toward caution: slimmer nostril wings suggest careful spending, while a compact glabella is associated with focus and deliberation. This pairing favors protecting what you have over rapid expansion; excessive caution, however, can mean missing worthwhile opportunities."
+      },
+      {
+        "keys": [
+          "noseW",
+          "noseL"
+        ],
+        "when": {
+          "noseW": [
+            "wide"
+          ],
+          "noseL": [
+            "long"
+          ]
+        },
+        "text": "Fuller nostril wings paired with a relatively long nose create a traditional reading of resource awareness combined with deliberation. The folklore favors building a steady financial base; remember that saving and investing well are not the same thing."
+      },
+      {
+        "keys": [
+          "noseW",
+          "noseL",
+          "mouthW"
+        ],
+        "when": {
+          "noseW": [
+            "wide"
+          ],
+          "noseL": [
+            "long"
+          ],
+          "mouthW": [
+            "wide"
+          ]
+        },
+        "text": "The three features converge: fuller nostril wings suggest resource awareness, a longer nose suggests deliberation, and a wider mouth is traditionally linked with opportunity through communication. The pairing favors both saving and creating opportunities through personal skills; keep spending and commitments aligned with your means."
+      }
+    ],
+    "nghiep": [
+      {
+        "keys": [
+          "browShape",
+          "glabella"
+        ],
+        "when": {
+          "browShape": [
+            "rise"
+          ],
+          "glabella": [
+            "narrow"
+          ]
+        },
+        "text": "Upward-angled brows paired with a compact glabella create a traditional impression of decisiveness and concentration. This pairing favors persistence toward a goal; its shadow can be tension or rigidity when challenged."
+      },
+      {
+        "keys": [
+          "browShape",
+          "spacing"
+        ],
+        "when": {
+          "browShape": [
+            "arch",
+            "flat"
+          ],
+          "spacing": [
+            "wide"
+          ]
+        },
+        "text": "Arched or straight brows paired with wider eye spacing suggest a balance of social tact and broad perspective. In traditional reading, this can suit collaborative work; flexibility still needs to lead to clear decisions."
+      },
+      {
+        "keys": [
+          "browShape",
+          "glabella",
+          "spacing"
+        ],
+        "when": {
+          "browShape": [
+            "rise"
+          ],
+          "glabella": [
+            "wide"
+          ],
+          "spacing": [
+            "wide"
+          ]
+        },
+        "text": "Upward brows, an open glabella, and wider eye spacing combine traditional themes of ambition, perspective, and considering several options. This pairing suits leadership or opening new paths; its shadow is taking on too many goals, so choose a clear priority."
+      }
+    ],
+    "tinh": [
+      {
+        "keys": [
+          "slant",
+          "lip"
+        ],
+        "when": {
+          "slant": [
+            "down"
+          ],
+          "lip": [
+            "full"
+          ]
+        },
+        "text": "Softly lowered eye corners paired with fuller lips create a consistent impression of gentleness and warmth. In a relationship reading, this pairing can feel welcoming; the caution is to give generously without losing personal boundaries."
+      },
+      {
+        "keys": [
+          "slant",
+          "lip"
+        ],
+        "when": {
+          "slant": [
+            "up"
+          ],
+          "lip": [
+            "thin"
+          ]
+        },
+        "text": "More lifted eye corners paired with slimmer lips create a contrast between a striking presence and restrained emotional expression. This can read as independent or hard to read; lasting closeness benefits from expressing feelings instead of expecting others to guess."
+      },
+      {
+        "keys": [
+          "slant",
+          "open",
+          "lip"
+        ],
+        "when": {
+          "slant": [
+            "down"
+          ],
+          "open": [
+            "big"
+          ],
+          "lip": [
+            "full"
+          ]
+        },
+        "text": "Soft eye corners, open eyes, and fuller lips create a warm overall expression that readily conveys goodwill. In traditional relationship reading, this pairing can feel approachable and caring; keep generosity balanced so it does not become one-sided accommodation."
+      }
+    ],
+    "hau": [
+      {
+        "keys": [
+          "thirds",
+          "jaw"
+        ],
+        "when": {
+          "thirds": [
+            "L"
+          ],
+          "jaw": [
+            "square"
+          ]
+        },
+        "text": "A prominent lower third paired with a squarer jaw reinforces the traditional themes of foundations and endurance. This pairing is read as suited to long-term building and responsibility; avoid letting persistence turn into resistance to change."
+      }
+    ],
+    "binh": [
+      {
+        "keys": [
+          "open",
+          "smile"
+        ],
+        "when": {
+          "open": [
+            "big"
+          ],
+          "smile": [
+            "lift"
+          ]
+        },
+        "text": "More open eyes paired with slightly lifted mouth corners create an approachable, open expression. This can support social connection; a pleasant appearance does not mean you must always please others."
+      },
+      {
+        "keys": [
+          "open",
+          "browGap",
+          "smile"
+        ],
+        "when": {
+          "open": [
+            "big"
+          ],
+          "browGap": [
+            "high"
+          ],
+          "smile": [
+            "lift"
+          ]
+        },
+        "text": "Open eyes, a spacious brow-to-eye area, and gently lifted mouth corners create a relaxed, friendly expression. Traditionally, this pairing favors communication and harmony; make room for rest instead of feeling obliged to appear cheerful all the time."
+      }
+    ],
+    "nay": [
+      {
+        "keys": [
+          "smile",
+          "browGap",
+          "spacing"
+        ],
+        "when": {
+          "smile": [
+            "lift"
+          ],
+          "browGap": [
+            "high"
+          ],
+          "spacing": [
+            "wide"
+          ]
+        },
+        "text": "Gently lifted mouth corners, a spacious brow-to-eye area, and wider eye spacing create an open expression receptive to new ideas. For a daily reading, this pairing suits meetings and discussion; important decisions should still rely on concrete information, not excitement alone."
+      }
+    ]
+  }
 }
