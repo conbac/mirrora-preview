@@ -939,6 +939,8 @@ function buildReading(L, topic, dateStr, f, salt, profile = {}, question = '') {
     meaning: bank.topicReadings?.[readingTopic]?.[item.key] || item.meaning
   }));
 
+  const combinationText = selectCombinationReading(readings, L, confidence, readingTopic, bank);
+
   const hash = value => Array.from(String(value || '')).reduce(
     (sum, char) => (sum * 31 + char.charCodeAt(0)) >>> 0, 7
   );
@@ -1042,6 +1044,7 @@ function buildReading(L, topic, dateStr, f, salt, profile = {}, question = '') {
       });
     }
   }
+  if (combinationText) paras.push({ text: combinationText, cls: 'close', focus: 'face' });
 
   const speech = paras.map(p => p.text).join(' ');
   return {
