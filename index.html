@@ -640,20 +640,37 @@ const KW = {
   tai: ['tien', 'tai loc', 'giau', 'luong', 'dau tu', 'chung khoan', 'trade', 'forex', 'lam an', 'loi nhuan', 'tai chinh', 'may man', 'money', 'wealth', 'prosperity', 'finance', 'income', 'savings'],
   binh: ['binh an', 'binh yen', 'hanh phuc', 'lo lang', 'tuong lai', 'ap luc', 'met moi', 'buon', 'tam trang', 'peace', 'calm', 'happiness', 'stress', 'wellbeing'],
   nay: ['hom nay', 'ngay mai', 'tuan nay', 'thang nay', 'nam nay', 'sap toi', 'today', 'tomorrow', 'this week'],
-  hauvan: ['hau van', 'tuoi gia', 've gia', 'cuoi doi', 'later life', 'old age', 'later years']
+  hau: ['hau van', 've gia', 'tuoi gia', 'cuoc song ve sau', 'later life', 'old age', 'later years', 'life in later years']
 };
 const CRISIS = ['tu tu', 'tu sat', 'muon chet', 'chet di', 'khong muon song', 'ket thuc cuoc doi', 'tu lam hai', 'het muon song', 'suicide', 'kill myself', 'want to die', 'end my life', 'self harm'];
 const HEALTH = ['benh', 'suc khoe', 'ung thu', 'mang thai', 'co thai', 'bac si', 'chan doan', 'thuoc men', 'health', 'illness', 'disease', 'cancer', 'pregnant', 'doctor', 'diagnosis', 'medication'];
 
 function detectTopic(q) {
-  const t = norm(q);
+  const raw = String(q || '').toLowerCase();
+  const t = norm(raw);
   if (CRISIS.some(w => has(t, w))) return { topic: 'chung', flag: 'crisis', focusKeys: [], prediction: false };
   if (HEALTH.some(w => has(t, w))) return { topic: 'chung', flag: 'health', focusKeys: [], prediction: false };
 
-  let topic = 'chung', bestN = 0;
-  for (const k of Object.keys(KW)) {
-    const n = KW[k].filter(w => has(t, w)).length;
-    if (n > bestN) { topic = k; bestN = n; }
+  // Ưu tiên cụm chủ đề rõ nghĩa; không để từ khóa phụ như "may mắn"
+  // lấn át câu hỏi chính về tình duyên, sự nghiệp hoặc tài lộc.
+  const explicitTopicRules = [
+    { topic:'tinh', words:['tinh duyen','tinh yeu','chuyen tinh cam','hon nhan','nguoi yeu','love life','relationship','romance'] },
+    { topic:'nghiep', words:['su nghiep','cong viec','nghe nghiep','thang chuc','career','my job','work life'] },
+    { topic:'tai', words:['tai loc','tien bac','tai chinh','kha nang kiem tien','giu tien','phat tai','wealth','finances','financial'] },
+    { topic:'binh', words:['binh an','binh yen','tam an','suc khoe tinh than','peace of mind','wellbeing'] },
+    { topic:'nay', words:['hom nay','ngay hom nay','van khi hom nay','van may hom nay','today'] },
+    { topic:'hau', words:['hau van','ve gia','tuoi gia','cuoc song ve sau','later life','old age'] }
+  ];
+  const explicitMatches = explicitTopicRules
+    .flatMap(rule => rule.words.filter(w => t.includes(w)).map(w => ({topic:rule.topic,length:w.length})))
+    .sort((a,b) => b.length-a.length);
+  let topic = explicitMatches.length ? explicitMatches[0].topic : 'chung';
+  if (!explicitMatches.length) {
+    let bestN = 0;
+    for (const k of Object.keys(KW)) {
+      const n = KW[k].filter(w => has(t, w)).length;
+      if (n > bestN) { topic = k; bestN = n; }
+    }
   }
 
   // Nhận diện bộ phận theo cụm từ cụ thể trước, tránh từ chung như "mắt" bắt nhầm "đuôi mắt".
@@ -671,21 +688,27 @@ function detectTopic(q) {
     { keys:['smile'], words:['khóe miệng','khóe môi','nụ cười'] },
     { keys:['jaw'], words:['đường hàm','xương hàm','hàm dưới','cằm','địa các','jawline','chin','jaw'] },
     { keys:['thirds'], words:['thượng đình','trung đình','hạ đình','tam đình','vùng trán','trán','forehead','facial thirds'] },
-    { keys:['shape'], words:['ngũ hình','hình mặt','dáng mặt','khuôn mặt','toàn bộ khuôn mặt','face shape','shape of my face'] },
-    { keys:['spacing','open','slant'], words:['mắt','đôi mắt'] },
+    // Chỉ xem riêng dáng mặt khi người dùng gọi tên rõ hình dáng/ngũ hình.
+    // "khuôn mặt" trong câu hỏi tổng quát phải đi theo lộ trình luận đa đặc điểm.
+    { keys:['shape'], words:['ngũ hình','hình dáng khuôn mặt','dáng khuôn mặt','hình mặt','dáng mặt','face shape','shape of my face'] },
+    { keys:['spacing','open','slant'], words:['đôi mắt'] },
     { keys:['noseW','noseL'], words:['mũi'] },
     { keys:['mouthW','lip','smile'], words:['miệng'] }
   ];
-  const matchedFocus = focusRules
+  let matchedFocus = focusRules
     .flatMap(rule => rule.words
       .filter(w => w.length <= 3 ? has(t, norm(w)) : t.includes(norm(w)))
       .map(word => ({ keys:rule.keys, word, length:word.length })))
     .sort((a,b) => b.length - a.length)[0];
+  // Accent removal makes “mắt” and “mặt” identical; use the original Vietnamese text.
+  if (!matchedFocus && raw.includes('mắt')) {
+    matchedFocus = { keys:['spacing','open','slant'], word:'mắt', length:3 };
+  }
   const focusRule = matchedFocus || null;
   const predictionWords = [
     'bao gio', 'khi nao', 'co giau khong', 'co phat tai khong',
     'co lay duoc', 'co ket hon', 'co thanh cong khong',
-    'van menh', 'so menh', 'hau van', 'tien van', 'trung van',
+    'van menh', 'so menh', 'hau van', 'tien van', 'trung van', 've gia', 'tuoi gia',
     'co may man khong', 'tuong lai'
   ];
   return {
@@ -703,7 +726,7 @@ const FEATURE_QUESTIONS = [
   { id:'eyeTail', words:['duoi mat','duoi cua mat','ngu vi','khoe mat','outer eye corner','outer eye corners','eye tail','fish tail'], keys:['slant'], title:'đuôi mắt' },
   { id:'eyeSpacing', words:['khoang cach hai mat','hai mat cach nhau','ngu nhan','eye spacing','distance between my eyes','spacing between the eyes'], keys:['spacing'], title:'khoảng cách hai mắt' },
   { id:'eyeOpen', words:['do mo mat','do mo mi mat','mat to','mat nho','eye openness','eye size','how open are my eyes'], keys:['open'], title:'độ mở mắt' },
-  { id:'eye', words:['doi mat','cap mat','mat','my eyes','eyes','eye shape'], keys:['open','slant','spacing'], title:'đôi mắt' },
+  { id:'eye', words:['doi mat','cap mat','my eyes','eyes','eye shape'], keys:['open','slant','spacing'], title:'đôi mắt' },
   { id:'brow', words:['long may','chan may','doi may','eyebrows','brows','my eyebrows'], keys:['browShape','browLen','browGap'], title:'lông mày' },
   { id:'glabella', words:['an duong','giua hai chan may','giua hai dau may','glabella','space between my brows','between my eyebrows'], keys:['glabella'], title:'ấn đường' },
   { id:'noseWing', words:['canh mui','dau mui','nostril wings','nostril width','sides of my nose'], keys:['noseW'], title:'cánh mũi' },
@@ -713,28 +736,123 @@ const FEATURE_QUESTIONS = [
   { id:'mouth', words:['mieng','my mouth','mouth','mouth and lips'], keys:['mouthW','lip','smile'], title:'miệng và môi' },
   { id:'chinJaw', words:['cam','ham','duong ham','dia cac','chin','jawline','jaw','my jaw'], keys:['jaw'], title:'cằm và đường hàm' },
   { id:'forehead', words:['tran','thuong dinh','tam dinh','forehead','upper face','facial thirds'], keys:['thirds'], title:'vùng trán và tam đình' },
-  { id:'faceShape', words:['dang mat','khuon mat','guong mat','mat cua ta','ngu hinh','face shape','shape of my face','my face shape','facial shape'], keys:['shape','jaw'], title:'dáng khuôn mặt' }
+  { id:'faceShape', words:['dang khuon mat','hinh dang khuon mat','dang mat','hinh mat','ngu hinh','face shape','shape of my face','my face shape','facial shape'], keys:['shape','jaw'], title:'dáng khuôn mặt' }
 ];
 
 function detectFeatureQuestion(question) {
-  const text = norm(question || '');
+  const raw = String(question || '').toLowerCase();
+  const text = norm(raw);
+
+  // Specific regions (e.g. eyelid opening or eye spacing) outrank the generic eye label.
   const matches = FEATURE_QUESTIONS.flatMap(item =>
-    item.words.filter(word => has(text, word)).map(word => ({ item, length: word.length }))
+    item.words.filter(word => word !== 'mat' && (word.length <= 3 ? has(text, word) : text.includes(word)))
+      .map(word => ({ item, length: word.length }))
   ).sort((a, b) => b.length - a.length);
-  return matches.length ? matches[0].item : null;
+  if (matches.length) return matches[0].item;
+
+  // "mặt" (face) and "mắt" (eyes) collapse after accent removal. Only an explicitly
+  // accented Vietnamese eye reference or an unambiguous English phrase may select eyes.
+  const explicitEye = ['đôi mắt','cặp mắt','mắt','my eyes','eyes','eye shape'];
+  if (explicitEye.some(word => raw.includes(word))) {
+    return FEATURE_QUESTIONS.find(item => item.id === 'eye');
+  }
+  return null;
 }
 
-function buildFeatureReading(L, feature, f, confidence, question = '') {
-  const keys = feature.keys.filter(key => key === 'shape' || (confidence[key] ?? 0) >= 0.68);
+function detectQuestionIntent(question) {
+  const text = norm(String(question || ''));
+  const matches = words => words.some(word => text.includes(norm(word)));
+  if (matches(['nói rõ hơn','nói kỹ hơn','cụ thể hơn','phân tích sâu hơn','giải thích thêm','cho ví dụ','ví dụ cụ thể','elaborate','in more detail','explain further','give an example','be more specific'])) return 'detail';
+  if (matches([
+    'ưu nhược điểm','ưu điểm và nhược điểm','mặt tốt và mặt xấu','tốt hay xấu',
+    'hay hay dở','hay dở','được và mất','được mất','lợi và hại','lợi hại',
+    'pros and cons','strengths and weaknesses','advantages and disadvantages',
+    'good or bad','good and bad','benefits and drawbacks'
+  ])) return 'compare';
+  if (matches([
+    'có xấu không','xấu không','xấu về','có xấu về','bất lợi không','điểm yếu','mặt xấu','có hại không',
+    'bad','unfavorable','negative','weakness','harmful'
+  ])) return 'negative';
+  if (matches([
+    'có tốt không','tốt không','tốt về','có tốt về','có lợi không','thuận lợi không','điểm mạnh',
+    'mặt tốt','tướng tốt','good','favorable','positive','beneficial','strength'
+  ])) return 'positive';
+  if (matches([
+    'nói lên điều gì','có ý nghĩa gì','ý nghĩa','luận giải','thế nào','ra sao',
+    'what does','what do','what is the meaning','meaning of','tell me about'
+  ])) return 'meaning';
+  return 'general';
+}
+
+
+function resolveQuestionContext(question, previous = null) {
+  const raw = String(question || '').trim();
+  const normalized = norm(raw);
+  const followUp = /^(con|vay|the|the con|con ve|vay con|con nhu|noi ro hon|noi ky hon|cu the hon|phan tich sau hon|giai thich them|cho vi du|vi du cu the|elaborate|in more detail|explain further|give an example|be more specific|and|what about|how about|then|also)\b/.test(normalized)
+    || /\b(con nua|con dieu gi|con diem|con phan|what else|and what|how about)\b/.test(normalized);
+  const currentFeature = detectFeatureQuestion(raw);
+  const currentTopic = detectTopic(raw).topic;
+  if (!previous || !followUp) {
+    return {
+      question: raw,
+      topic: currentTopic,
+      featureId: currentFeature?.id || null,
+      featurePhrase: currentFeature?.title || '',
+      isFollowUp: false
+    };
+  }
+
+  const inheritedFeature = currentFeature || (previous.featureId
+    ? FEATURE_QUESTIONS.find(item => item.id === previous.featureId)
+    : null);
+  const topic = currentTopic !== 'chung' ? currentTopic : (previous.topic || 'chung');
+  const topicPhrases = {
+    tinh: 'tình duyên', nghiep: 'sự nghiệp', tai: 'tài lộc',
+    binh: 'bình an', nay: 'hôm nay', hau: 'hậu vận'
+  };
+  const featurePhrase = inheritedFeature?.title || '';
+  const contextPrefix = [featurePhrase, topicPhrases[topic] || ''].filter(Boolean).join(' về ');
+  return {
+    question: contextPrefix ? contextPrefix + ': ' + raw : raw,
+    topic,
+    featureId: inheritedFeature?.id || null,
+    featurePhrase,
+    isFollowUp: true
+  };
+}
+
+
+function selectCombinationReading(readings, L, confidence, topic, bank) {
+  // Chỉ phối hợp những nét thực sự có trong lần đọc và đều đạt ngưỡng tin cậy cao.
+  // Nếu nhiều hồ sơ cùng khớp, ưu tiên tổ hợp có nhiều nét hơn; không ghép máy móc.
+  const rules = bank?.combinationProfiles?.[topic] || [];
+  let best = null;
+  for (const rule of rules) {
+    const ready = rule.keys.every(key =>
+      readings.some(item => item.key === key) &&
+      (confidence[key] ?? 0) >= 0.72 &&
+      Array.isArray(rule.when?.[key]) &&
+      rule.when[key].includes(L[key])
+    );
+    if (ready && (!best || rule.keys.length > best.keys.length)) best = rule;
+  }
+  return best?.text || '';
+}
+
+function buildFeatureReading(L, feature, f, confidence, topic, question = '') {
+  // Chỉ dùng các chỉ dấu landmark đã qua kiểm tra độ ổn định; không bù bằng đặc điểm của vùng khác.
+  const keys = feature.keys.filter(key => key === 'shape'
+    ? (confidence.shape ?? 0) >= 0.68
+    : (confidence[key] ?? 0) >= 0.68);
   if (!keys.length) {
-    const msg = activeReadingContent ? activeReadingContent.phrases.featureLow.replace('{feature}',feature.title) : 'Ánh gương hôm nay còn mờ ở vùng ' + feature.title + '. Ta chưa muốn phán vội khi nét tướng chưa hiện rõ.';
-    return { paras:[{text:msg,focus:'face'}], topic:'chung', name:feature.title, closing:msg, cardText:msg, speech:msg, lowQuality:true };
+    const msg = activeReadingContent ? activeReadingContent.phrases.featureLow.replace('{feature}',feature.title) : 'Ánh gương chưa thấy đủ rõ vùng ' + feature.title + '. Ta không phán khi hình ảnh còn thiếu chắc chắn.';
+    return { paras:[{text:msg,focus:'face'}], topic, name:feature.title, closing:msg, cardText:msg, speech:msg, lowQuality:true };
   }
   const readings = [];
   for (const key of keys) {
     if (key === 'shape') {
       const meaning = OPEN[L.shape] || OPEN.mix;
-      readings.push({key,focus:'face',observation:activeReadingContent?.locale === 'en' ? 'Face shape' : 'Dáng khuôn mặt',meaning});
+      readings.push({key,focus:'face',observation:activeReadingContent?.observations?.shape || 'dáng khuôn mặt được nhận diện qua tỷ lệ tổng thể',meaning});
       continue;
     }
     const trait = TRAITS.find(item => item.key === key);
@@ -743,38 +861,41 @@ function buildFeatureReading(L, feature, f, confidence, question = '') {
     const line = trait.lines[value], splitAt = line.indexOf(': ');
     readings.push({
       key, focus:trait.focus || 'face',
-      observation:splitAt >= 0 ? line.slice(0,splitAt).replace(/\s*\([^)]*\)\s*/g,' ').trim() : line,
+      observation:splitAt >= 0 ? line.slice(0,splitAt).replace(/\\s*\\([^)]*\\)\\s*/g,' ').trim() : line,
       meaning:splitAt >= 0 ? line.slice(splitAt+2).trim() : line
     });
   }
   if (!readings.length) {
     const msg = activeReadingContent ? activeReadingContent.phrases.featureMissing.replace('{feature}',feature.title) : 'Nét ' + feature.title + ' chưa cho ta đủ dấu hiệu để luận sâu.';
-    return {paras:[{text:msg,focus:'face'}],topic:'chung',name:feature.title,closing:msg,cardText:msg,lowQuality:true};
+    return {paras:[{text:msg,focus:'face'}],topic,name:feature.title,closing:msg,cardText:msg,lowQuality:true};
   }
-  const isEnglish = activeReadingContent?.locale === 'en';
+  const observations = readings.map(r=>r.observation.toLowerCase()).join('; ');
+  const meanings = readings.map(r=>r.meaning.replace(/\\.$/,'')).join('; ');
   const lead = activeReadingContent
-    ? activeReadingContent.phrases.featureLead.replace('{feature}',feature.title).replace('{observations}',readings.map(r=>r.observation.toLowerCase()).join('; '))
-    : 'Ngươi hỏi về ' + feature.title + '. Nét gương đang nhận diện là ' + readings.map(r=>r.observation.toLowerCase()).join('; ') + '.';
-  const topic = question ? detectTopic(question).topic : 'chung';
-  const topicLead = isEnglish ? ({
-    tai:'For finances, ', tinh:'For relationships, ', nghiep:'For career, ', binh:'For peace of mind, ', nay:'For today, ', hauvan:'For later life, '
-  }[topic] || '') : ({
-    tai:'Xét về tài lộc, ', tinh:'Xét về tình duyên, ', nghiep:'Xét về công danh, ', binh:'Xét về bình an, ', nay:'Xét về hôm nay, ', hauvan:'Xét về hậu vận, '
-  }[topic] || '');
-  const meaningText = readings.map(r => {
-    const specialist = activeReadingContent?.topicReadings?.[topic]?.[r.key];
-    return (specialist || r.meaning).replace(/[.]$/,'');
-  }).join(' ');
-  const character = topicLead + (activeReadingContent
-    ? (topic === 'chung' ? activeReadingContent.phrases.featureMeaning.replace('{meanings}',meaningText) : meaningText)
-    : 'Theo lối luận tướng dân gian, nét này gợi ' + meaningText + '.');
-  // Keep focused readings concise: observed feature + its relevant traditional interpretation only.
-  const focus = readings[0].focus || 'face';
+    ? activeReadingContent.phrases.featureLead.replace('{feature}',feature.title).replace('{observations}',observations)
+    : 'Ngươi hỏi về ' + feature.title + '. Ta đã quan sát được: ' + observations + '.';
+  const intent = detectQuestionIntent(question);
+  const depth = activeReadingContent?.traitDepth || {};
+  const strengths = readings.map(r => depth[r.key]?.[L[r.key]]?.strength).filter(Boolean).join(' ');
+  const watchouts = readings.map(r => depth[r.key]?.[L[r.key]]?.watchout).filter(Boolean).join(' ');
+  const intentTemplate = activeReadingContent?.phrases?.featureIntentTemplates?.[intent];
+  const topicTemplate = activeReadingContent?.phrases?.featureTopics?.[topic]
+    || activeReadingContent?.phrases?.featureTopics?.chung
+    || 'Theo lối luận tướng truyền thống, {meaning}.';
+  const topicLabel = activeReadingContent?.topics?.[topic] || activeReadingContent?.topics?.chung || topic;
+  const combinationText = selectCombinationReading(readings, L, confidence, topic, activeReadingContent);
+  const topicText = (intentTemplate || topicTemplate)
+    .replaceAll('{feature}',feature.title)
+    .replaceAll('{meaning}',meanings)
+    .replaceAll('{strengths}',strengths || meanings)
+    .replaceAll('{watchouts}',watchouts || meanings)
+    .replaceAll('{topic}',topicLabel);
   const paras = [
-    {text:lead,cls:'trait',focus},
-    {text:character,cls:'close',focus}
+    {text:lead,cls:'trait',focus:readings[0].focus || 'face'},
+    {text:topicText,cls:'close',focus:readings[0].focus || 'face'}
   ];
-  return {paras,topic,name:feature.title,closing:character,cardText:paras.map(p=>p.text).join(' ').slice(0,330),speech:paras.map(p=>p.text).join(' '),focused:true};
+  if (combinationText) paras.push({text:combinationText,cls:'close',focus:'face'});
+  return {paras,topic,name:feature.title,closing:topicText,cardText:paras.map(p=>p.text).join(' ').slice(0,330),speech:paras.map(p=>p.text).join(' '),focused:true};
 }
 function buildReading(L, topic, dateStr, f, salt, profile = {}, question = '') {
   const confidence = confidenceFor(L, window.__gtSamples || []);
@@ -787,7 +908,7 @@ function buildReading(L, topic, dateStr, f, salt, profile = {}, question = '') {
 
   // A question about a named facial feature must be answered by that feature,
   // and the original question must reach the feature-reading function.
-  if (feature) return buildFeatureReading(L, feature, f, confidence, question);
+  if (feature) return buildFeatureReading(L, feature, f, confidence, readingTopic, question);
 
   const isEnglish = activeReadingContent?.locale === 'en';
   const bank = activeReadingContent || {};
