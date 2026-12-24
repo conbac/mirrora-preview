@@ -16,6 +16,8 @@ on:
       - 'index.html'
       - 'content/**'
       - 'locales/**'
+      - 'ai/**'
+      - 'scripts/**'
       - '.github/workflows/**'
   workflow_dispatch:
 
