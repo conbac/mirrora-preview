@@ -8,7 +8,7 @@
     "binh": "sự bình an trong lòng",
     "nay": "ngày hôm nay",
     "chung": "điều ngươi hỏi",
-    "hauvan": "hậu vận"
+    "hau": "hậu vận"
   },
   "intros": [
     "Hừm… để ta nhìn kỹ nào.",
@@ -32,9 +32,9 @@
       "down": "Đuôi mắt mềm rủ nhẹ (ngư vĩ — Phu thê cung): nét hiền, giàu tình cảm; người ở bên thấy được che chở."
     },
     "open": {
-      "big": "Mắt to, sáng (Giám sát quan): tâm hồn trong, nhiều cảm xúc; ngươi quan sát tinh và nhớ lâu những điều đẹp.",
-      "narrow": "Mắt dài, khép vừa (Giám sát quan): ánh nhìn sâu và điềm đạm, hợp người suy nghĩ kỹ rồi mới nói.",
-      "mid": "Mắt vừa vặn (Giám sát quan): nhìn được cả thực tế lẫn mơ mộng, biết cân bằng."
+      "big": "Độ mở mí mắt lớn hơn ngưỡng đo theo tỷ lệ chiều rộng mắt: khe mắt hiện rõ và mở rộng hơn.",
+      "narrow": "Độ mở mí mắt nhỏ hơn ngưỡng đo theo tỷ lệ chiều rộng mắt: khe mắt khép hơn trong khung hình.",
+      "mid": "Độ mở mí mắt nằm trong khoảng trung gian theo tỷ lệ landmark."
     },
     "spacing": {
       "wide": "Hai mắt cách nhau hơn một chiều dài mắt (ngũ nhãn thoáng): phóng khoáng, nhìn rộng, ít chấp nhặt.",
@@ -63,10 +63,10 @@
       "mid": "Ấn đường cân đối (Mệnh cung): tâm thế ổn, đứng giữa ngã ba vẫn chọn được hướng."
     },
     "thirds": {
-      "U": "Thượng đình vượng (vùng trán, tiền vận): đầu óc linh hoạt, thuận đường học hành, sáng tạo từ sớm.",
-      "M": "Trung đình vượng (mày đến chóp mũi, trung vận): quãng giữa đời là lúc ngươi bứt phá, sức bền tốt.",
-      "L": "Hạ đình vững (mũi đến cằm, hậu vận): càng về sau càng có nền tảng, càng nhiều người nương tựa.",
-      "B": "Tam đình cân đối (trán – mũi – cằm gần bằng nhau): tiền, trung, hậu vận đều đặn, ít sóng gió lớn."
+      "U": "Tỷ lệ phần trên khuôn mặt, từ mốc trán trên đến vùng chân mày, nổi bật hơn (thượng đình): trong cách luận cổ, phần này gắn với tiền vận và việc học hỏi.",
+      "M": "Tỷ lệ phần giữa khuôn mặt, từ vùng chân mày đến chóp mũi, nổi bật hơn (trung đình): trong cách luận cổ, phần này gắn với giai đoạn gây dựng năng lực.",
+      "L": "Tỷ lệ phần dưới khuôn mặt, từ chóp mũi đến cằm, nổi bật hơn (hạ đình): trong cách luận cổ, phần này gắn với nền tảng về sau.",
+      "B": "Ba tỷ lệ trên khuôn mặt tương đối cân bằng (tam đình): trong cách luận cổ, đây là biểu tượng của nhịp phát triển hài hòa."
     },
     "noseW": {
       "wide": "Cánh mũi đầy đặn (Tài bạch cung): tướng giữ của, biết tích lũy; tiền đến có thể chậm nhưng vững.",
@@ -74,9 +74,9 @@
       "mid": "Cánh mũi cân đối (Tài bạch cung): tài vận hanh thông khi ngươi kiên trì với kế hoạch."
     },
     "noseL": {
-      "long": "Sống mũi dài, thẳng (Thẩm biện quan): chí hướng rõ ràng, biết tự lập sớm.",
-      "short": "Sống mũi gọn (Thẩm biện quan): nhanh nhẹn, hợp việc linh hoạt, nắm bắt thời cơ đúng lúc.",
-      "mid": "Sống mũi vừa vặn (Thẩm biện quan): có chính kiến mà vẫn biết lắng nghe, hợp làm việc nhóm."
+      "long": "Khoảng cách từ vùng gốc mũi đến chóp mũi trên ảnh chính diện tương đối dài (Thẩm biện quan): trong lối luận cổ, nét này gợi sự rõ ràng và tính tự lập.",
+      "short": "Khoảng cách từ vùng gốc mũi đến chóp mũi trên ảnh chính diện tương đối ngắn (Thẩm biện quan): trong lối luận cổ, nét này gợi sự linh hoạt.",
+      "mid": "Chiều dài vùng mũi đo trên ảnh chính diện ở khoảng trung gian (Thẩm biện quan): trong lối luận cổ, nét này gợi sự cân bằng."
     },
     "mouthW": {
       "wide": "Miệng rộng (Xuất nạp quan): ăn nói có duyên, dễ kết nối, có sức thuyết phục và lộc từ lời nói.",
@@ -137,14 +137,14 @@
       "Một cuộc gọi cho người thương hôm nay sẽ làm lòng ngươi nhẹ hơn trăm lời gương nói."
     ],
     "nay": [
-      "Hôm nay, hãy xử lý việc đang bị bỏ dở trước khi nhận thêm việc mới.",
-      "Một cuộc trao đổi rõ ràng sẽ có ích hơn việc đoán ý người khác.",
-      "Hôm nay hợp để rà soát kế hoạch và sửa một chi tiết còn thiếu.",
-      "Nếu có lựa chọn phải cân nhắc, hãy tách điều cần làm khỏi điều chỉ đang khiến ngươi lo.",
-      "Dành thời gian cho việc quan trọng nhất; đừng để những chuyện vụn vặt chiếm hết ngày.",
-      "Hôm nay, sự bình tĩnh sẽ giúp ngươi nhìn rõ điều đang bị cảm xúc che khuất.",
-      "Một việc nhỏ hoàn tất hôm nay có thể giúp ngươi nhẹ đầu hơn.",
-      "Đừng vội nhận lời khi chưa rõ thời gian và trách nhiệm của mình."
+      "Hôm nay hợp để bắt đầu điều ngươi hay trì hoãn.",
+      "Hôm nay một lời khen chân thành sẽ trở lại với ngươi gấp đôi.",
+      "Hôm nay hãy ưu tiên một việc quan trọng nhất; xong nó, ngươi sẽ thấy nhẹ cả ngày.",
+      "Có tin nhỏ vui đến vào buổi chiều — hãy để ý những điều giản dị.",
+      "Gặp ai hôm nay cũng mỉm cười trước; vận may thích những người tử tế.",
+      "Hôm nay là ngày tốt để nói lời cảm ơn mà ngươi vẫn còn giữ.",
+      "Đừng vội quyết khi đang mệt; để mai, đầu óc ngươi sẽ sáng hơn.",
+      "Hôm nay ngươi hợp học điều mới — dù chỉ năm phút."
     ],
     "chung": [
       "Điều ngươi hỏi, câu trả lời nằm ở lần ngươi dám hành động đầu tiên.",
@@ -189,7 +189,7 @@
     "brow": "lông mày",
     "glabella": "ấn đường",
     "noseWing": "cánh mũi",
-    "noseBridge": "sống mũi",
+    "noseBridge": "độ dài vùng sống mũi trên ảnh chính diện",
     "nose": "chiếc mũi",
     "lips": "đôi môi",
     "mouth": "miệng và môi",
@@ -229,7 +229,8 @@
       "tai": "Trong đường tài lộc, lối luận xưa xem đây là biểu tượng của cách giữ và dùng của. Muốn tài vận bền, hãy tích lũy, tránh ham lợi nhanh và đừng đặt tương lai vào một quyết định thiếu cân nhắc.",
       "binh": "Trong đường bình an, điều cần giữ là tâm thế vững trước đổi thay. Biết nghỉ, biết nhờ cậy và biết buông điều ngoài tầm tay cũng là một dạng phúc khí.",
       "nay": "Vận hôm nay không cần một lời sấm lớn: chọn đúng việc quan trọng, tránh quyết định lúc nóng lòng và để một hành động nhỏ mở đường cho bước kế tiếp.",
-      "chung": "Điều gương muốn nhắn là tướng có thể gợi một câu chuyện, nhưng chính cách ngươi sống mới viết tiếp câu chuyện ấy."
+      "chung": "Điều gương muốn nhắn là tướng có thể gợi một câu chuyện, nhưng chính cách ngươi sống mới viết tiếp câu chuyện ấy.",
+      "hau": "Trong cách luận truyền thống, hậu vận được xét qua sự phối hợp của hạ đình, cằm, đường hàm và toàn thể khuôn mặt. Nét này chỉ là một phần tham khảo; không thể dự đoán chắc chắn tuổi già."
     },
     "challenge": {
       "moc": "Kiên định với mục tiêu; đừng thấy đường người khác sáng mà bỏ dở con đường mình đã chọn.",
@@ -240,60 +241,469 @@
       "heart": "Đừng để nhạy cảm biến thành do dự; chọn một việc quan trọng rồi kiên trì thực hiện.",
       "mix": "Đừng cố làm vừa lòng tất cả; chọn điều thật sự quan trọng và dành sức cho nó."
     },
-    "closing": "Muốn vượt qua điều cản vận, hãy nhớ: {challenge} Ta không phán ngươi bị số phận trói buộc; vận tốt được bồi đắp bằng lựa chọn, bản lĩnh và người đồng hành."
-  },
-  "topicReadings": {
-    "tai": {
-      "noseW": "Trong Thập nhị cung, cánh mũi thuộc Tài bạch cung (Lan đài – Đình úy), thường được xét về độ đầy, kín và cân xứng để luận biểu tượng giữ và phân phối tiền của. Mặt thuận của nét này nằm ở ý niệm biết gom góp; giới hạn là chỉ riêng bề ngang cánh mũi không đủ kết luận giàu nghèo, tốc độ phát tài hay khả năng giữ tiền thực tế.",
-      "noseL": "Sống mũi được xem cùng Sơn căn, Niên thượng và Thọ thượng trong phép luận về Tài bạch cung. Đường mũi cân xứng thường được diễn giải như biểu tượng của cách gây dựng nguồn lực có trật tự; tuy vậy, không thể chỉ nhìn độ dài sống mũi mà kết luận tài vận, càng không thể bỏ qua cánh mũi và chuẩn đầu.",
-      "mouthW": "Miệng thuộc Xuất nạp quan, thường được luận về lời nói, giao tiếp và khả năng trao đổi giá trị. Miệng cân đối được xem là biểu tượng của lời nói có chừng mực; mặt cần xét thêm là khả năng diễn đạt có tạo được niềm tin hay không, chứ độ rộng miệng tự nó không chứng minh lộc tiền.",
-      "glabella": "Ấn đường thuộc Mệnh cung, trong lối luận cổ thường được xét về độ sáng, thông thoáng và cân đối trước khi bàn đến đường tài lộc. Nét này gợi chủ đề về tầm nhìn và sự thông suốt khi chọn hướng; nó không thay thế việc xem Tài bạch cung và các phần của mũi.",
-      "browGap": "Khoảng mày–mắt thuộc vùng Điền trạch cung, thường được dùng để luận biểu tượng về điền sản và nền tảng tích lũy. Khoảng thoáng được diễn giải theo hướng rộng rãi, có dư địa; nhưng không thể suy ra tài sản thực có chỉ từ khoảng cách này.",
-      "thirds": "Tam đình là bố cục thượng, trung, hạ đình; trung đình có mũi làm trọng tâm khi luận tài bạch. Tỷ lệ cân đối gợi cách gây dựng từng bước; muốn bàn sâu tiền của vẫn phải xem riêng Tài bạch cung, không lấy một tỷ lệ tam đình làm kết luận.",
-      "jaw": "Địa các (cằm và hàm dưới) thường được đặt trong phép luận về nền tảng và hậu vận hơn là chỉ báo trực tiếp về tiền bạc. Nét hàm vững được xem như biểu tượng của sức bền; cần phối hợp với mũi và toàn cục mới có thể bàn về cách giữ thành quả."
+    "closing": "Muốn vượt qua điều cản vận, hãy nhớ: {challenge} Ta không phán ngươi bị số phận trói buộc; vận tốt được bồi đắp bằng lựa chọn, bản lĩnh và người đồng hành.",
+    "featureTopics": {
+      "tinh": "Về tình duyên, {feature} được luận như biểu tượng của cách bộc lộ cảm xúc và kết nối với người khác: {meaning}. Nét thuận là dễ tạo thiện cảm; điều cần cân bằng là không suy đoán chuyện tình cảm chỉ từ một đặc điểm.",
+      "nghiep": "Về sự nghiệp, {feature} thường được gắn với phong cách ứng xử và làm việc: {meaning}. Đây là nét có thể hỗ trợ khi phát huy đúng cách, không phải dấu hiệu bảo đảm thành công.",
+      "tai": "Về tài lộc, {feature} được luận như biểu tượng của cách tạo lập và quản lý nguồn lực: {meaning}. Nét thuận có thể gợi khả năng tích lũy; không thể dùng riêng đặc điểm này để kết luận giàu nghèo.",
+      "binh": "Xét về bình an, {feature} chỉ gợi một sắc thái biểu cảm theo quan niệm truyền thống: {meaning}. Không thể dùng nét mặt để đo sức khỏe tinh thần hay dự báo biến cố.",
+      "nay": "Về vận khí hôm nay, {feature} không thể dự báo may rủi trong ngày. Nét đang thấy được luận theo biểu tượng truyền thống là {meaning}; hãy xem đây là gợi ý giữ sự tỉnh táo trong việc quan trọng.",
+      "hau": "Xét về hậu vận, {feature} chỉ là một dấu hiệu tham khảo trong phép luận tổng thể: {meaning}. Không thể dựa vào một bộ phận để phán tuổi già sung túc hay cô quạnh.",
+      "chung": "Theo nhân tướng học truyền thống, {feature} được diễn giải qua nét {meaning}. Đây là biểu tượng văn hóa, không phải căn cứ khoa học để kết luận tính cách hay số phận."
     },
-    "tinh": {
-      "slant": "Đuôi mắt được gọi là Ngư vĩ và gắn với Phu thê cung trong một số hệ thống tướng pháp. Đường đuôi mắt mềm, cân đối thường được diễn giải như biểu tượng của cách ứng xử tình cảm; mặt cần cân nhắc là không thể từ độ chếch mắt kết luận lòng chung thủy hay số lần hôn nhân.",
-      "lip": "Môi thuộc vùng Xuất nạp quan, liên hệ biểu tượng với cách trao và nhận lời nói, tình ý. Môi hài hòa thường được luận theo hướng biểu đạt tình cảm có chừng mực; điểm cần xét không phải dày hay mỏng đơn lẻ, mà là sự cân xứng và cách phối hợp với miệng, khóe môi.",
-      "browShape": "Lông mày thuộc Bảo thọ quan trong cách gọi cổ, thường được xét về hình, thế và sự cân xứng. Nét cong mềm có thể được diễn giải như sự uyển chuyển trong giao tiếp; nhưng hình mày không đủ để kết luận có đào hoa, được quý nhân hay gặp đúng người.",
-      "open": "Mắt thuộc Giám sát quan, được dùng như biểu tượng về thần khí và cách quan sát trong nhân tướng học. Độ mở mắt chỉ là một phần hình thái; khi luận tình duyên cần xét thêm ánh nhìn, đuôi mắt, khoảng cách hai mắt và đặc biệt không suy đoán cảm xúc thật của một người từ ảnh.",
-      "mouthW": "Miệng thuộc Xuất nạp quan, thường được luận về khả năng biểu đạt và trao đổi. Miệng cân đối gợi hình ảnh lời nói có chừng mực; trong tình cảm, mặt thuận là dễ diễn đạt rõ, mặt cần rèn là biết lắng nghe chứ không chỉ nói điều mình nghĩ.",
-      "jaw": "Địa các là vùng cằm và hàm dưới, thường được xem như biểu tượng của nền tảng và sự ổn định về sau. Nét mềm hoặc vững có thể gợi cách nhìn truyền thống về sự gắn bó; không thể dùng riêng dáng cằm để phán định hôn nhân bền hay đứt."
-    },
-    "nghiep": {
-      "browShape": "Khi luận công danh, tướng pháp thường xem vùng trán và Quan lộc cung, đồng thời xét thế lông mày như nét phụ về thần thái. Dáng mày rõ và cân xứng được diễn giải như biểu tượng của chủ kiến; mặt cần cân bằng là quyết đoán không đồng nghĩa với năng lực lãnh đạo đã được chứng minh.",
-      "browLen": "Lông mày được gọi là Bảo thọ quan, còn chiều dài và thế mày thường được các sách tướng liên hệ với quan hệ cộng sự, anh em và sự trợ lực. Đây là nét phụ khi luận đường làm việc; không nên biến chiều dài lông mày thành kết luận về thăng chức hay thành công.",
-      "glabella": "Ấn đường thuộc Mệnh cung, thường được xem về độ rộng, sáng và cân đối như biểu tượng của khả năng định hướng. Nét thoáng được luận theo hướng dễ nhìn ra lựa chọn; mặt cần lưu ý là quyết định tốt vẫn cần dữ kiện, kinh nghiệm và năng lực thực tế.",
-      "noseL": "Sống mũi thuộc hệ thống luận Tài bạch cung, đồng thời hình thế mũi thường được xem trong tổng thể khí sắc và chính diện. Đường mũi cân xứng gợi biểu tượng về sự tự chủ và nguyên tắc; không thể lấy riêng sống mũi để phán chức vị hay con đường thăng tiến.",
-      "mouthW": "Miệng là Xuất nạp quan, liên hệ với lời nói, trao đổi và khả năng thuyết phục. Miệng cân đối được luận như biểu tượng giao tiếp có chừng mực; lợi thế nghề nghiệp chỉ hình thành khi lời nói đi cùng chuyên môn và kết quả.",
-      "spacing": "Ngũ nhãn dùng khoảng cách hai mắt như một quy ước về bố cục khuôn mặt. Khoảng cách thoáng thường được diễn giải thành tầm nhìn rộng; trong công việc, đó chỉ là hình tượng tham khảo, không phải bằng chứng về năng lực chiến lược hay khả năng hợp tác."
-    },
-    "binh": {
-      "open": "Mắt thuộc Giám sát quan, trong lối luận truyền thống thường được xét cả hình và thần. Độ mở mắt chỉ cho biết tỷ lệ mí mắt trên ảnh; không thể dùng nó để chẩn đoán sức khỏe hay trạng thái tâm lý. Có thể xem đây như lời nhắc quan sát điều đang khiến mình chú ý.",
-      "slant": "Đuôi mắt thuộc vùng Ngư vĩ; cách luận dân gian gắn nó với sắc thái biểu cảm và quan hệ gần gũi. Đường chếch chỉ là hình thái, không chứng minh người đó đang vui, buồn hay bất an. Hãy xem nét này như biểu tượng để tự hỏi mình đang phản ứng với hoàn cảnh ra sao.",
-      "glabella": "Ấn đường thuộc Mệnh cung, thường được luận về độ thông thoáng và cân đối. Trong cách đọc biểu tượng, nét cân đối gợi chủ đề giữ đầu óc sáng rõ trước lựa chọn; đây không phải phép đo lo âu, trí tuệ hay sức khỏe tinh thần.",
-      "spacing": "Ngũ nhãn là phép chia tỷ lệ khuôn mặt, không phải thước đo tính cách. Khoảng cách mắt thoáng có thể được đọc như hình tượng nhìn rộng; mặt cần giữ là đừng để nhiều hướng chú ý làm mình phân tán.",
-      "jaw": "Địa các là phần cằm và hàm dưới, thường tượng trưng cho nền tảng và sự ổn định. Nét hàm vững gợi hình ảnh bền bỉ; bình an thực tế còn phụ thuộc nghỉ ngơi, quan hệ và hoàn cảnh, không thể suy ra từ đường hàm.",
-      "browGap": "Điền trạch cung nằm ở vùng mày–mắt trong cách phân cung truyền thống. Khoảng thoáng được diễn giải như hình tượng có khoảng đệm và sự thong thả; đây là liên tưởng văn hóa, không phải thước đo mức độ an yên."
-    },
-    "nay": {
-      "spacing": "Ngũ nhãn là phép xét bố cục và khoảng cách hai mắt. Nét thoáng có thể dùng làm hình tượng cho việc nhìn rộng hôm nay; mặt cần tránh là phân tán vào quá nhiều việc. Đây là gợi ý tự soi, không phải dự báo sự kiện trong ngày.",
-      "browGap": "Điền trạch cung thuộc vùng mày–mắt, thường được luận bằng ý niệm về khoảng đệm và nền tảng. Có thể lấy nét thoáng làm lời nhắc chừa thời gian dự phòng hôm nay; không nên xem nó là dấu hiệu chắc chắn về may rủi.",
-      "glabella": "Ấn đường thuộc Mệnh cung, là vùng được xem trọng trong phép luận tổng thể. Nét cân đối gợi chủ đề định tâm trước khi chọn việc; hôm nay hãy ưu tiên một quyết định rõ ràng thay vì chạy theo nhiều tín hiệu.",
-      "browShape": "Thế lông mày được xét về độ cong, hướng và sự cân xứng. Trong cách đọc biểu tượng, nét mày rõ gợi chủ đề giữ chủ kiến; hôm nay điều hữu ích là nói rõ ý định nhưng vẫn nghe đủ thông tin trước khi chốt.",
-      "open": "Mắt thuộc Giám sát quan; độ mở là một phần nhỏ của hình thái chứ không phải thước đo vận may. Có thể dùng nét này làm lời nhắc quan sát kỹ chi tiết hôm nay, nhưng không suy ra sự kiện tốt xấu chắc chắn.",
-      "mouthW": "Miệng thuộc Xuất nạp quan, gắn với biểu tượng lời nói và giao tiếp. Hôm nay có thể lấy nét này làm chủ đề trao đổi rõ ràng; điểm cần tránh là hứa hoặc nhận lời trước khi hiểu đủ điều kiện.",
-      "noseW": "Cánh mũi thuộc Tài bạch cung, là biểu tượng về quản lý và tích lũy tiền của trong tướng pháp. Với câu hỏi vận ngày, chỉ nên xem đây như lời nhắc cân nhắc chi tiêu; không thể dự báo khoản thu hay mất trong ngày.",
-      "noseL": "Sống mũi được xét trong tổng thể Tài bạch cung. Nét cân xứng có thể gợi chủ đề giữ nguyên tắc khi xử lý việc hôm nay; không phải dấu hiệu dự báo kết quả công việc hay tiền bạc.",
-      "jaw": "Địa các tượng trưng cho nền tảng và sức bền trong cách luận cổ. Có thể lấy đó làm chủ đề hoàn tất việc đang dang dở trước khi mở thêm việc mới; không hàm ý chắc chắn hôm nay sẽ thuận lợi."
-    },
-    "hauvan": {
-      "thirds": "Tam đình chia khuôn mặt thành thượng, trung và hạ đình; hạ đình (từ vùng mũi đến cằm) thường được liên hệ với hậu vận trong nhân tướng học. Nét cân đối hoặc đầy đặn là biểu tượng về nền tảng lâu dài; không thể dùng tỷ lệ này để tiên đoán tuổi thọ hay sự giàu có.",
-      "jaw": "Địa các gồm cằm và hàm dưới, thường được xem là phần tượng trưng cho nền tảng, trách nhiệm và hậu vận. Đường hàm vững được diễn giải theo hướng bền bỉ; dáng hàm không thể xác định chắc chắn tuổi già sẽ sung túc hay cô quạnh.",
-      "noseW": "Tài bạch cung ở vùng mũi được xem cùng Địa các khi luận ý niệm tích lũy và nền tảng về sau. Cánh mũi đầy chỉ là một dấu hiệu trong tổng thể; không đủ để kết luận hậu vận giàu sang.",
-      "browLen": "Lông mày thuộc Bảo thọ quan trong cách gọi cổ; một số lối luận xem đây là dấu hiệu phụ khi bàn về sức sống và quan hệ. Không thể suy tuổi thọ hay sức khỏe từ chiều dài lông mày.",
-      "glabella": "Ấn đường thuộc Mệnh cung, thường được xét trong tổng thể bố cục khuôn mặt. Đây là phần luận biểu tượng về đường đời, không phải căn cứ để dự đoán một biến cố cụ thể ở tuổi già."
+    "featureIntentTemplates": {
+      "positive": "Xét về {topic}, nét {feature} có mặt thuận là: {strengths}.",
+      "negative": "Xét về {topic}, điểm cần dè chừng ở nét {feature} là: {watchouts}. Đây là mặt hạn chế theo lối luận truyền thống, không phải khuyết điểm cố định của ngươi.",
+      "compare": "Xét về {topic}, mặt thuận của {feature}: {strengths} Mặt cần tiết chế: {watchouts}.",
+      "meaning": "Theo nhân tướng học truyền thống, {feature} gắn với {topic}: {meaning} Điểm đáng phát huy là {strengths} Điều nên lưu ý là {watchouts}.",
+      "detail": "Nói sâu hơn về {topic}, nét {feature} được luận qua ba lớp: ý nghĩa chính là {meaning}; sở trường có thể phát huy là {strengths}; điểm dễ thành bất lợi là {watchouts}."
     }
   },
-  "dailyReadingIntro": "Vận ngày không thể suy ra chắc chắn từ hình dáng khuôn mặt. Theo lối đọc biểu tượng dân gian, nét được nhận diện hôm nay gợi một chủ đề để ngươi tự soi:"
+  "traitDepth": {
+    "slant": {
+      "up": {
+        "strength": "Chủ động thể hiện tình cảm, tạo ấn tượng mạnh và dễ dẫn nhịp giao tiếp.",
+        "watchout": "Dễ bị hiểu là sắc sảo hoặc áp đảo; trong bất đồng nên hạ nhịp trước khi phản ứng."
+      },
+      "flat": {
+        "strength": "Tạo cảm giác điềm đạm, nhất quán; hợp cách xây dựng niềm tin bằng hành động đều đặn.",
+        "watchout": "Có thể giữ cảm xúc quá kín, khiến người khác khó nhận ra mong muốn thật."
+      },
+      "down": {
+        "strength": "Gợi vẻ mềm mỏng, biết lắng nghe và để ý cảm xúc người bên cạnh.",
+        "watchout": "Dễ nhường phần mình hoặc ôm cảm xúc lâu; cần nói rõ giới hạn và nhu cầu."
+      }
+    },
+    "open": {
+      "big": {
+        "strength": "Ánh nhìn mở, dễ biểu lộ sự quan tâm và tạo cảm giác cởi mở khi giao tiếp.",
+        "watchout": "Dễ để cảm xúc lộ nhanh hoặc bị phân tán bởi nhiều tín hiệu; cần kiểm chứng trước khi tin."
+      },
+      "narrow": {
+        "strength": "Ánh nhìn tập trung, kín đáo; hợp quan sát kỹ và cân nhắc trước khi bộc lộ.",
+        "watchout": "Có thể tạo vẻ dè dặt hoặc khó gần; nên chủ động thể hiện thiện chí khi cần hợp tác."
+      },
+      "mid": {
+        "strength": "Độ mở vừa phải, tạo ấn tượng cân bằng giữa chú ý và tiết chế.",
+        "watchout": "Không nên suy diễn tính cách chỉ từ độ mở mắt; cần xét biểu cảm và hoàn cảnh."
+      }
+    },
+    "spacing": {
+      "wide": {
+        "strength": "Gợi cách nhìn bao quát, dễ chấp nhận nhiều góc nhìn và không gian riêng của người khác.",
+        "watchout": "Đôi khi chú ý bức tranh lớn mà bỏ sót chi tiết hoặc ranh giới cần giữ."
+      },
+      "close": {
+        "strength": "Gợi sự tập trung vào chi tiết và xu hướng theo sát mục tiêu đã chọn.",
+        "watchout": "Có thể quá chú tâm vào một hướng, khó đổi ý khi dữ kiện mới xuất hiện."
+      },
+      "mid": {
+        "strength": "Gợi sự cân bằng giữa quan sát tổng thể và chú ý chi tiết.",
+        "watchout": "Khoảng cách mắt đơn lẻ không đủ để kết luận sự ổn định hay bản lĩnh."
+      }
+    },
+    "browGap": {
+      "high": {
+        "strength": "Khoảng mày–mắt thoáng thường được xem là nét biểu cảm cởi mở, dễ tạo cảm giác thư thái.",
+        "watchout": "Có thể thiếu sự dè chừng trong một số tình huống; nên đặt giới hạn rõ khi giao việc hoặc hợp tác."
+      },
+      "close": {
+        "strength": "Nét mày–mắt gọn tạo cảm giác tập trung, nghiêm túc và phản ứng nhanh.",
+        "watchout": "Dễ tạo vẻ căng hoặc sốt ruột; cần tránh quyết định khi đang chịu áp lực."
+      },
+      "mid": {
+        "strength": "Tỷ lệ vừa phải tạo cảm giác cân đối, không quá căng cũng không quá thoáng.",
+        "watchout": "Không có ưu thế nổi trội chỉ từ tỷ lệ này; ý nghĩa phụ thuộc các nét quanh mắt và mày."
+      }
+    },
+    "browShape": {
+      "arch": {
+        "strength": "Đường mày cong mềm gợi sự khéo léo trong ứng xử và khả năng điều hòa quan hệ.",
+        "watchout": "Có thể ngại va chạm hoặc vòng vo khi cần nói thẳng điều quan trọng."
+      },
+      "rise": {
+        "strength": "Đuôi mày hướng lên tạo thần thái mạnh, quyết liệt và dễ gây ấn tượng về ý chí.",
+        "watchout": "Dễ bị nhìn nhận là cứng hoặc nóng; cần phân biệt quyết đoán với áp đặt."
+      },
+      "flat": {
+        "strength": "Dáng mày ngang tạo cảm giác điềm tĩnh, thực tế và coi trọng sự rõ ràng.",
+        "watchout": "Có thể quá thiên về nguyên tắc, chậm thích nghi khi tình thế đổi khác."
+      },
+      "down": {
+        "strength": "Đuôi mày xuôi tạo vẻ hiền hòa, mềm mỏng và ít phô trương.",
+        "watchout": "Dễ bị hiểu nhầm là thiếu quyết đoán; cần thể hiện lập trường khi quyền lợi bị ảnh hưởng."
+      }
+    },
+    "browLen": {
+      "long": {
+        "strength": "Mày dài thường được luận là coi trọng gắn kết, có xu hướng duy trì quan hệ lâu dài.",
+        "watchout": "Dễ đặt kỳ vọng nhiều vào người thân hoặc bạn bè; nên giữ ranh giới lành mạnh."
+      },
+      "short": {
+        "strength": "Mày gọn thường được luận là tự chủ, thiên về tự giải quyết việc của mình.",
+        "watchout": "Có thể ít nhờ cậy hoặc ít duy trì liên hệ; hợp tác chủ động sẽ mở thêm nguồn lực."
+      },
+      "mid": {
+        "strength": "Chiều dài vừa phải gợi cách kết nối có chừng mực, không quá lệ thuộc cũng không quá tách biệt.",
+        "watchout": "Không thể kết luận chất lượng quan hệ thực tế từ chiều dài lông mày."
+      }
+    },
+    "glabella": {
+      "wide": {
+        "strength": "Ấn đường thoáng được xem là biểu tượng của tâm thế rộng mở và khả năng nhìn nhiều phương án.",
+        "watchout": "Đôi khi phân tán hoặc nhận quá nhiều việc; cần ưu tiên điều thực sự quan trọng."
+      },
+      "narrow": {
+        "strength": "Ấn đường gọn gợi sự tập trung, thận trọng và chú ý mục tiêu trước mắt.",
+        "watchout": "Dễ căng thẳng khi bị thúc ép hoặc khó xoay chuyển; nên dành thời gian nhìn thêm lựa chọn."
+      },
+      "mid": {
+        "strength": "Ấn đường cân đối gợi sự điều hòa giữa tập trung và linh hoạt.",
+        "watchout": "Tỷ lệ này không tự nói lên vận mệnh; cần phối hợp với các nét khác."
+      }
+    },
+    "thirds": {
+      "U": {
+        "strength": "Thượng đình nổi bật được luận về thiên hướng học hỏi, tiếp thu và hoạch định ban đầu.",
+        "watchout": "Ý tưởng và dự tính có thể nhiều hơn phần triển khai; cần biến hiểu biết thành kỹ năng thực hành."
+      },
+      "M": {
+        "strength": "Trung đình nổi bật được luận về giai đoạn gây dựng năng lực, nghề nghiệp và vị thế.",
+        "watchout": "Dễ đặt nặng thành tựu hoặc trách nhiệm; cần tránh để công việc lấn át mọi mặt sống."
+      },
+      "L": {
+        "strength": "Hạ đình nổi bật được luận về sức bền, trách nhiệm và nền tảng lâu dài.",
+        "watchout": "Có thể quá chú trọng sự ổn định hoặc gánh vác; nên linh hoạt trước thay đổi."
+      },
+      "B": {
+        "strength": "Tam đình cân đối được xem là biểu tượng của nhịp phát triển hài hòa qua các giai đoạn.",
+        "watchout": "Cân đối hình thể không bảo đảm mọi việc thuận lợi; kết quả vẫn do hoàn cảnh và lựa chọn."
+      }
+    },
+    "noseW": {
+      "wide": {
+        "strength": "Cánh mũi đầy được luận là biểu tượng của khả năng giữ nguồn lực và chú trọng tích lũy.",
+        "watchout": "Cần tránh nhầm giữ tiền với đầu tư hiệu quả; quá thận trọng cũng có thể bỏ lỡ cơ hội phù hợp."
+      },
+      "slim": {
+        "strength": "Cánh mũi thanh gợi lối quản lý tinh gọn, cân nhắc trước khi chi tiêu.",
+        "watchout": "Cần tránh dè sẻn quá mức hoặc thiếu dự phòng khi có biến động."
+      },
+      "mid": {
+        "strength": "Cánh mũi cân đối được luận theo hướng biết điều hòa giữa thu vào và chi ra.",
+        "watchout": "Không thể suy ra giàu nghèo từ hình dáng cánh mũi; thói quen tài chính mới quyết định thực tế."
+      }
+    },
+    "noseL": {
+      "long": {
+        "strength": "Sống mũi dài theo tỷ lệ ảnh được luận là nét thiên về cân nhắc và giữ nguyên tắc.",
+        "watchout": "Có thể suy tính lâu hoặc cứng với kế hoạch cũ; cần cập nhật khi dữ kiện thay đổi."
+      },
+      "short": {
+        "strength": "Sống mũi ngắn theo tỷ lệ ảnh được luận là nét linh hoạt, ứng biến nhanh.",
+        "watchout": "Cần kiểm tra kỹ hệ quả dài hạn, tránh quyết định chỉ theo thuận tiện trước mắt."
+      },
+      "mid": {
+        "strength": "Chiều dài vùng mũi ở mức trung gian gợi cách cân nhắc vừa phải.",
+        "watchout": "Tỷ lệ trên ảnh chính diện chịu ảnh hưởng góc chụp; không nên xem là kết luận về năng lực phán đoán."
+      }
+    },
+    "mouthW": {
+      "wide": {
+        "strength": "Miệng rộng được luận là biểu tượng của khả năng giao tiếp, kết nối và trình bày ý tưởng.",
+        "watchout": "Nói nhiều hoặc hứa nhanh có thể làm giảm độ tin cậy; nên giữ lời và chọn đúng thời điểm."
+      },
+      "small": {
+        "strength": "Miệng gọn gợi sự kín đáo, tiết chế lời nói và cân nhắc trước khi phát biểu.",
+        "watchout": "Quá kín tiếng có thể khiến cơ hội hoặc nhu cầu của mình không được nhận ra."
+      },
+      "mid": {
+        "strength": "Miệng cân đối gợi cách giao tiếp chừng mực, biết lúc nói lúc nghe.",
+        "watchout": "Không thể đánh giá khả năng giao tiếp chỉ bằng độ rộng miệng."
+      }
+    },
+    "lip": {
+      "full": {
+        "strength": "Môi đầy thường được luận là biểu tượng của sự ấm áp, hào sảng và biểu lộ tình cảm.",
+        "watchout": "Dễ cho đi nhiều hoặc kỳ vọng sự đáp lại tương xứng; cần giữ cân bằng và ranh giới."
+      },
+      "thin": {
+        "strength": "Môi thanh thường được luận là nét tiết chế, rõ ràng và coi trọng giới hạn.",
+        "watchout": "Có thể biểu lộ tình cảm ít hơn điều mình thực sự cảm nhận; nên nói rõ sự quan tâm."
+      },
+      "mid": {
+        "strength": "Môi hài hòa gợi sự cân bằng giữa biểu lộ cảm xúc và lý trí.",
+        "watchout": "Hình dáng môi không cho biết độ sâu tình cảm; cách cư xử mới là căn cứ đáng tin."
+      }
+    },
+    "smile": {
+      "lift": {
+        "strength": "Khóe môi hơi nâng tạo ấn tượng thân thiện, dễ bắt chuyện và khích lệ người đối diện.",
+        "watchout": "Nụ cười không đồng nghĩa luôn vui vẻ; đừng vì muốn làm vừa lòng mà che giấu cảm xúc."
+      },
+      "flat": {
+        "strength": "Khóe môi ngang tạo vẻ điềm tĩnh, nghiêm túc và ít phô bày cảm xúc.",
+        "watchout": "Có thể bị hiểu là lạnh lùng dù không có ý đó; ánh mắt và lời nói giúp truyền đạt thiện chí."
+      }
+    },
+    "jaw": {
+      "square": {
+        "strength": "Địa các vuông gợi biểu tượng của sự bền bỉ, chịu trách nhiệm và coi trọng nền tảng.",
+        "watchout": "Quá cố chấp với điều đã chọn có thể khiến mình chậm đổi hướng khi cần."
+      },
+      "taper": {
+        "strength": "Địa các thon gợi nét tinh tế, nhạy với hoàn cảnh và chú ý chi tiết.",
+        "watchout": "Có thể thiếu cảm giác vững vàng khi áp lực kéo dài; cần xây hệ thống hỗ trợ và thói quen ổn định."
+      },
+      "soft": {
+        "strength": "Địa các mềm tròn gợi sự hòa nhã, dễ thích nghi và coi trọng hòa khí.",
+        "watchout": "Dễ chiều lòng người khác hoặc ngại đối đầu; cần giữ quan điểm khi có khác biệt."
+      }
+    }
+  },
+  "combinationProfiles": {
+    "tai": [
+      {
+        "keys": [
+          "noseW",
+          "glabella"
+        ],
+        "when": {
+          "noseW": [
+            "wide"
+          ],
+          "glabella": [
+            "wide"
+          ]
+        },
+        "text": "Hai nét này cùng nâng đỡ nhau: cánh mũi đầy gợi ý thức giữ nguồn lực, ấn đường thoáng gợi cách nhìn rộng và nhận ra nhiều hướng. Theo lối luận cổ, đây là thế vừa biết tích lũy vừa biết tìm cơ hội; điểm cần giữ là chọn lọc, đừng dàn trải."
+      },
+      {
+        "keys": [
+          "noseW",
+          "glabella"
+        ],
+        "when": {
+          "noseW": [
+            "slim"
+          ],
+          "glabella": [
+            "narrow"
+          ]
+        },
+        "text": "Hai nét cùng nghiêng về sự dè dặt: cánh mũi thanh gợi cách chi tiêu chặt chẽ, ấn đường gọn gợi sự tập trung và cân nhắc. Thế này thiên về giữ chắc hơn mở rộng; nếu quá thận trọng, ngươi có thể bỏ lỡ cơ hội đáng thử."
+      },
+      {
+        "keys": [
+          "noseW",
+          "noseL"
+        ],
+        "when": {
+          "noseW": [
+            "wide"
+          ],
+          "noseL": [
+            "long"
+          ]
+        },
+        "text": "Cánh mũi đầy và vùng mũi tương đối dài tạo thế phối hợp giữa ý thức tích lũy với cách cân nhắc trước sau. Theo nhân tướng học cổ, đây là nét thuận cho việc xây nền tài chính bền; vẫn cần phân biệt tích lũy với đầu tư hiệu quả."
+      },
+      {
+        "keys": [
+          "noseW",
+          "noseL",
+          "mouthW"
+        ],
+        "when": {
+          "noseW": [
+            "wide"
+          ],
+          "noseL": [
+            "long"
+          ],
+          "mouthW": [
+            "wide"
+          ]
+        },
+        "text": "Ba nét cùng hội tụ: cánh mũi đầy gợi ý thức giữ nguồn lực, vùng mũi dài gợi sự cân nhắc, còn miệng rộng gợi khả năng tạo cơ hội qua giao tiếp. Theo lối luận cổ, đây là thế vừa tích lũy vừa biết mở đường bằng năng lực cá nhân; điều cần giữ là quản trị chi tiêu và lời hứa cho tương xứng."
+      }
+    ],
+    "nghiep": [
+      {
+        "keys": [
+          "browShape",
+          "glabella"
+        ],
+        "when": {
+          "browShape": [
+            "rise"
+          ],
+          "glabella": [
+            "narrow"
+          ]
+        },
+        "text": "Dáng mày hướng lên kết hợp ấn đường gọn tạo thế quyết đoán và tập trung. Đây là tổ hợp thiên về theo đuổi mục tiêu đến cùng; mặt trái là dễ căng hoặc cứng hướng khi gặp ý kiến trái chiều."
+      },
+      {
+        "keys": [
+          "browShape",
+          "spacing"
+        ],
+        "when": {
+          "browShape": [
+            "arch",
+            "flat"
+          ],
+          "spacing": [
+            "wide"
+          ]
+        },
+        "text": "Dáng mày mềm hoặc ngang đi cùng khoảng cách mắt thoáng tạo thế cân bằng giữa cách ứng xử và tầm nhìn rộng. Theo lối luận cổ, đây là tổ hợp thuận cho công việc cần phối hợp; cần biến sự linh hoạt thành quyết định rõ ràng."
+      },
+      {
+        "keys": [
+          "browShape",
+          "glabella",
+          "spacing"
+        ],
+        "when": {
+          "browShape": [
+            "rise"
+          ],
+          "glabella": [
+            "wide"
+          ],
+          "spacing": [
+            "wide"
+          ]
+        },
+        "text": "Dáng mày hướng lên, ấn đường thoáng và khoảng cách mắt rộng tạo thế kết hợp giữa chí tiến thủ, tầm nhìn và khả năng nhìn nhiều phương án. Đây là tổ hợp thuận với vai trò định hướng hoặc mở lối; mặt trái là dễ ôm nhiều mục tiêu cùng lúc, cần biết chọn một ưu tiên để đi đến cùng."
+      }
+    ],
+    "tinh": [
+      {
+        "keys": [
+          "slant",
+          "lip"
+        ],
+        "when": {
+          "slant": [
+            "down"
+          ],
+          "lip": [
+            "full"
+          ]
+        },
+        "text": "Đuôi mắt mềm đi cùng môi đầy tạo thế đồng điệu về nét biểu cảm: một bên gợi sự dịu dàng, một bên gợi sự ấm áp. Trong luận tình duyên, đây là tổ hợp dễ tạo cảm giác gần gũi; điều cần tránh là cho đi quá nhiều mà quên ranh giới của mình."
+      },
+      {
+        "keys": [
+          "slant",
+          "lip"
+        ],
+        "when": {
+          "slant": [
+            "up"
+          ],
+          "lip": [
+            "thin"
+          ]
+        },
+        "text": "Đuôi mắt sắc hơn đi cùng môi thanh tạo nét tương phản giữa sức hút mạnh và cách bộc lộ tình cảm có chừng mực. Tổ hợp này dễ tạo ấn tượng độc lập, khó đoán; muốn gắn bó bền cần nói rõ cảm xúc thay vì chờ đối phương tự hiểu."
+      },
+      {
+        "keys": [
+          "slant",
+          "open",
+          "lip"
+        ],
+        "when": {
+          "slant": [
+            "down"
+          ],
+          "open": [
+            "big"
+          ],
+          "lip": [
+            "full"
+          ]
+        },
+        "text": "Đuôi mắt mềm, ánh mắt mở và môi đầy tạo một tổng thể biểu cảm ấm áp, dễ bộc lộ thiện ý. Trong lối luận tình duyên, đây là thế dễ tạo cảm giác gần gũi và biết quan tâm; điều cần cân bằng là đừng để sự bao dung biến thành nhường nhịn một chiều."
+      }
+    ],
+    "hau": [
+      {
+        "keys": [
+          "thirds",
+          "jaw"
+        ],
+        "when": {
+          "thirds": [
+            "L"
+          ],
+          "jaw": [
+            "square"
+          ]
+        },
+        "text": "Hạ đình nổi bật đi cùng địa các vuông tạo thế tương hỗ về ý niệm nền tảng và sức bền. Theo cách luận tam đình – địa các, đây là tổ hợp thiên về tích lũy lâu dài và gánh vác trách nhiệm; nên tránh cố chấp với lối cũ."
+      }
+    ],
+    "binh": [
+      {
+        "keys": [
+          "open",
+          "smile"
+        ],
+        "when": {
+          "open": [
+            "big"
+          ],
+          "smile": [
+            "lift"
+          ]
+        },
+        "text": "Ánh mắt mở và khóe môi nâng nhẹ cùng tạo biểu cảm cởi mở, dễ gần. Đây là thế thuận cho giao tiếp và kết nối; tuy vậy, vẻ ngoài vui vẻ không có nghĩa lúc nào ngươi cũng phải chiều lòng người khác."
+      },
+      {
+        "keys": [
+          "open",
+          "browGap",
+          "smile"
+        ],
+        "when": {
+          "open": [
+            "big"
+          ],
+          "browGap": [
+            "high"
+          ],
+          "smile": [
+            "lift"
+          ]
+        },
+        "text": "Ánh mắt mở, khoảng mày–mắt thoáng và khóe môi nâng nhẹ cùng tạo diện mạo thư thái, thân thiện. Theo cách luận biểu cảm, đây là tổ hợp thuận cho giao tiếp và giữ hòa khí; hãy dành cho mình khoảng nghỉ, không cần lúc nào cũng tỏ ra vui vẻ."
+      }
+    ],
+    "nay": [
+      {
+        "keys": [
+          "smile",
+          "browGap",
+          "spacing"
+        ],
+        "when": {
+          "smile": [
+            "lift"
+          ],
+          "browGap": [
+            "high"
+          ],
+          "spacing": [
+            "wide"
+          ]
+        },
+        "text": "Khóe môi nhẹ, khoảng mày–mắt thoáng và hai mắt cách nhau rộng tạo tổng thể cởi mở, dễ tiếp nhận điều mới. Khi luận khí sắc trong ngày, đây là thế hợp với gặp gỡ và trao đổi; việc quan trọng vẫn nên được cân nhắc bằng thông tin cụ thể, tránh quyết định chỉ vì hứng khởi."
+      }
+    ]
+  }
 }

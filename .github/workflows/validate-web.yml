@@ -1,0 +1,117 @@
+name: Validate MIRRORA Web Release
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'content/**'
+      - 'locales/**'
+      - '.github/workflows/**'
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'content/**'
+      - 'locales/**'
+      - '.github/workflows/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validate bilingual JSON and reading-bank structure
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+
+          const read = path => JSON.parse(fs.readFileSync(path, 'utf8'));
+          const vi = read('content/vi.json');
+          const en = read('content/en.json');
+          const viLocale = read('locales/vi.json');
+          const enLocale = read('locales/en.json');
+
+          const sameShape = (a, b, path = '$') => {
+            assert.equal(Array.isArray(a), Array.isArray(b), path + ': array/object mismatch');
+            if (Array.isArray(a)) {
+              assert.equal(a.length, b.length, path + ': VI/EN array lengths differ');
+              a.forEach((v, i) => sameShape(v, b[i], path + '[' + i + ']'));
+            } else if (a && typeof a === 'object') {
+              assert.deepEqual(Object.keys(a).sort(), Object.keys(b || {}).sort(), path + ': VI/EN keys differ');
+              for (const key of Object.keys(a)) sameShape(a[key], b[key], path + '.' + key);
+            } else {
+              assert.equal(typeof a, typeof b, path + ': VI/EN value types differ');
+              if (typeof a === 'string') {
+                assert.ok(a.trim(), path + ': Vietnamese text is empty');
+                assert.ok(b.trim(), path + ': English text is empty');
+              }
+            }
+          };
+
+          assert.equal(vi.locale, 'vi');
+          assert.equal(en.locale, 'en');
+          sameShape(vi, en, 'content');
+          assert.deepEqual(Object.keys(viLocale).sort(), Object.keys(enLocale).sort(), 'Interface locale keys differ');
+          for (const [key, value] of Object.entries(viLocale)) {
+            assert.equal(typeof value, 'string', 'Invalid VI locale value: ' + key);
+            assert.ok(value.trim(), 'Empty VI locale value: ' + key);
+            assert.equal(typeof enLocale[key], 'string', 'Invalid EN locale value: ' + key);
+            assert.ok(enLocale[key].trim(), 'Empty EN locale value: ' + key);
+          }
+
+          assert.equal(Object.keys(vi.traits || {}).length, 14, 'Expected 14 facial feature groups');
+          assert.equal(Object.keys(vi.open || {}).length, 7, 'Expected 7 face-shape profiles');
+          assert.equal((vi.combos || []).length, 7, 'Expected 7 combined reading groups');
+          assert.equal(Object.keys(vi.close || {}).length, 6, 'Expected 6 closing groups');
+          assert.equal((vi.lessons || []).length, 14, 'Expected 14 lessons');
+          assert.ok(vi.traitDepth && en.traitDepth, 'Deep trait profiles are required');
+          assert.ok(vi.combinationProfiles && en.combinationProfiles, 'Combination profiles are required');
+
+          let depthCount = 0;
+          for (const [group, traits] of Object.entries(vi.traits)) {
+            assert.deepEqual(Object.keys(vi.traitDepth[group] || {}).sort(), Object.keys(traits).sort(),
+              'Missing depth profile in ' + group);
+            for (const [trait, profile] of Object.entries(vi.traitDepth[group])) {
+              assert.ok(profile.strength?.trim(), 'Missing strength: ' + group + '.' + trait);
+              assert.ok(profile.watchout?.trim(), 'Missing watchout: ' + group + '.' + trait);
+              depthCount++;
+            }
+          }
+          assert.equal(depthCount, 43, 'Expected 43 detailed trait profiles');
+
+          for (const [topic, rules] of Object.entries(vi.combinationProfiles)) {
+            assert.ok(Array.isArray(rules) && rules.length > 0, 'Empty combination topic: ' + topic);
+            assert.equal(rules.length, en.combinationProfiles[topic].length, 'VI/EN combination counts differ: ' + topic);
+            rules.forEach((rule, i) => {
+              const translated = en.combinationProfiles[topic][i];
+              assert.deepEqual(rule.keys, translated.keys, 'Combination feature keys differ');
+              assert.deepEqual(Object.keys(rule.when).sort(), rule.keys.slice().sort(), 'Combination conditions incomplete');
+              assert.ok(rule.keys.length >= 2, 'Combination needs at least two facial features');
+              for (const key of rule.keys) {
+                assert.ok(vi.traits[key], 'Unknown facial feature: ' + key);
+                for (const value of rule.when[key]) assert.ok(vi.traits[key][value], 'Unknown trait value: ' + key + '.' + value);
+              }
+              assert.ok(rule.text.trim() && translated.text.trim(), 'Empty combination interpretation');
+            });
+          }
+
+          const html = fs.readFileSync('index.html', 'utf8');
+          assert.match(html, /locales\/i18n\.js/, 'Web app must load the locale helper');
+          assert.match(html, /content\//, 'Web app must load its interpretation bank');
+          assert.match(html, /getUserMedia/, 'Web camera integration is missing');
+          assert.match(html, /speechSynthesis/, 'Web speech output is missing');
+          console.log('Web bilingual data QA passed: 14 feature groups, 43 deep profiles, and matching VI/EN structures.');
+          NODE
