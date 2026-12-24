@@ -7,9 +7,11 @@ on:
       - 'index.html'
       - 'content/**'
       - 'locales/**'
+      - 'ai/**'
+      - 'scripts/**'
       - '.github/workflows/**'
   push:
-    branches: [main]
+    branches: [main, feature/mirrora-online-ai-first]
     paths:
       - 'index.html'
       - 'content/**'
@@ -34,6 +36,12 @@ jobs:
 
       - name: Run question-routing regression tests
         run: node scripts/test-question-routing.mjs
+
+      - name: Run AI orchestration regression tests
+        run: node scripts/test-ai-intelligence.mjs
+
+      - name: Run online AI consent and fallback tests
+        run: node scripts/test-online-client.mjs
 
       - name: Validate bilingual JSON and reading-bank structure
         run: |
