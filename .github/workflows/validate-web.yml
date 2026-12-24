@@ -32,6 +32,9 @@ jobs:
         with:
           node-version: '20'
 
+      - name: Run question-routing regression tests
+        run: node scripts/test-question-routing.mjs
+
       - name: Validate bilingual JSON and reading-bank structure
         run: |
           node --input-type=module <<'NODE'
