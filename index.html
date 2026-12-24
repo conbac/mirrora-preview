@@ -1016,8 +1016,8 @@ function buildReading(L, topic, dateStr, f, salt, profile = {}, question = '') {
     // questions do not always receive the same fixed paragraph sequence.
     const relevant = chooseRelevant(readings, 2);
     const topicLabels = isEnglish
-      ? { tinh:'relationships', nghiep:'career', tai:'finances', binh:'peace of mind', nay:'today', hauvan:'later life' }
-      : { tinh:'tình duyên', nghiep:'sự nghiệp', tai:'tài lộc', binh:'bình an', nay:'hôm nay', hauvan:'hậu vận' };
+      ? { tinh:'relationships', nghiep:'career', tai:'finances', binh:'peace of mind', nay:'today', hau:'later life' }
+      : { tinh:'tình duyên', nghiep:'sự nghiệp', tai:'tài lộc', binh:'bình an', nay:'hôm nay', hau:'hậu vận' };
     const topicLabel = topicLabels[readingTopic] || (isEnglish ? 'your question' : 'điều ngươi hỏi');
     if (relevant.length) {
       paras.push({
