@@ -77,7 +77,7 @@ for (const [question, expected] of [
 ]) {
   assert.equal(detectIntent(question), expected, question + ' should detect intent ' + expected);
 }
-assert.ok(html.includes('buildFeatureReading(L, feature, f, confidence, topic, question)'), 'Feature reading must receive the original question');
+assert.ok(html.includes('buildFeatureReading(L, feature, f, confidence, readingTopic, question)'), 'Feature reading must receive the resolved topic and original question');
 assert.ok(html.includes('featureIntentTemplates?.[intent]'), 'Feature reading must select a template for the detected question intent');
 assert.ok(html.includes('const depth = activeReadingContent?.traitDepth || {}'), 'Feature reading must load trait-specific depth content');
 assert.ok(html.includes("replaceAll('{strengths}',strengths || meanings)"), 'Intent templates must receive positive trait strengths');
