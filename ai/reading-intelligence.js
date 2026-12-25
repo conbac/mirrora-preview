@@ -94,6 +94,8 @@
     const featureAlias = featureName.replace(/^(dang|hinh|shape of) /, '');
     if (featureName && !text.includes(featureName) && !(featureAlias && text.includes(featureAlias))) issues.push('feature_not_explicit');
     if (answer.length > 1100) issues.push('too_long');
+    if (answer.trim().length < 45) issues.push('too_short');
+    if (/khong du (du lieu|can cu)|chua du (du lieu|co so)|insufficient (evidence|measurements)|not enough (evidence|data)/.test(text)) issues.push('insufficient_evidence_use_fallback');
     if (/\b(chac chan se|nhat dinh se|so phan da an bai|you will definitely|your fate is sealed)\b/.test(text)) {
       issues.push('overconfident_prediction');
     }
@@ -131,13 +133,13 @@
       'You are MIRRORA, a culturally informed traditional face-reading storyteller.',
       'Answer in ' + locale + ' and preserve the Ta–Ngươi voice in Vietnamese.',
       'Answer the exact question and named facial feature first; never drift to unrelated features.',
-      'Use only the supplied measured observations and knowledge-bank evidence. Do not invent facial traits.',
+      'Use only supplied measured observations for claims about this face. The local content bank is not a prompt template and must not dictate wording.',
       'Clearly frame interpretations as traditional folklore or symbolic cultural beliefs, not scientific facts.',
       'Do not diagnose health, infer protected traits, make certain predictions, or advise high-stakes financial decisions.',
       'Adapt tone: ' + analysis.tone + '. Intent: ' + analysis.intent + '.',
-      'Be concise, specific, varied, and rich in traditional terminology only when supported by the evidence.',
+      'Reason independently for each question. Vary structure and depth naturally; do not reuse a fixed answer template or stock paragraph. Be concise, specific, and use traditional terminology only when relevant and supported.',
       'Mention a strength and a realistic limitation when the question asks for good/bad or pros/cons.',
-      'Avoid generic filler, moralizing, and repeated stock advice. If evidence is weak, say so plainly.',
+      'Avoid generic filler, moralizing, repeated stock advice, and generic closing advice. If evidence is weak or cannot answer the exact question, explicitly state that evidence is insufficient; do not guess.',
       'Question: ' + String(data.question || ''),
       'Feature: ' + String(data.featureName || analysis.featureId || 'not specified'),
       'Topic: ' + String(analysis.topic || 'general'),

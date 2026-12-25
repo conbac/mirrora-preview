@@ -9,8 +9,8 @@
    if(prior==="no")return false;
    const en=root.i18n&&root.i18n.getLocale&&root.i18n.getLocale()==="en";
    const message=en
-    ?"Use online AI for this session? MIRRORA sends only your question, the selected face-feature name, and short text observations from its local reading bank. No face photo, camera video, microphone audio, or raw face landmarks are sent. Cancel keeps local readings."
-    :"Dùng AI trực tuyến trong phiên này? MIRRORA chỉ gửi câu hỏi, tên bộ phận được hỏi và mô tả chữ ngắn từ ngân hàng luận giải. Không gửi ảnh khuôn mặt, video camera, âm thanh micro hay tọa độ nhận diện. Chọn Hủy để tiếp tục dùng luận giải cục bộ.";
+    ?"Use online AI for this session? MIRRORA sends your question, selected face-feature name, and measured text observations only. No face photo, camera video, microphone audio, or raw face landmarks are sent. Cancel uses the local fallback."
+    :"Dùng AI trực tuyến trong phiên này? MIRRORA chỉ gửi câu hỏi, tên bộ phận được hỏi và mô tả hình học đo được. Không gửi ảnh khuôn mặt, video camera, âm thanh micro hay tọa độ nhận diện. Chọn Hủy để dùng ngân hàng nội dung dự phòng.";
    const accepted=typeof root.confirm==="function"&&root.confirm(message);
    sessionStorage.setItem("mirrora_online_ai_consent",accepted?"yes":"no");
    return accepted;
@@ -22,13 +22,11 @@
   try{
    const evidence=Array.isArray(input.evidence)?input.evidence.slice(0,5):[];
    const observation=evidence.map((item,index)=>{
-    if(typeof item==="string")return "LOCAL READING CONTEXT "+(index+1)+": "+item;
     if(!item||typeof item!=="object")return "";
     const confidence=Number.isFinite(item.confidence)?Math.round(item.confidence*100)+"%":"not supplied";
     return [
-     "OBSERVED FEATURE "+(index+1)+" ("+(item.key||"unspecified")+")",
-     "Camera/landmark observation: "+String(item.observation||"not supplied"),
-     "Traditional interpretation-bank entry (cultural belief, not a measured fact): "+String(item.traditionalInterpretation||"not supplied"),
+     "MEASURED FEATURE "+(index+1)+" ("+(item.key||"unspecified")+")",
+     "Camera-derived geometric observation: "+String(item.observation||"not supplied"),
      "Measurement stability: "+confidence
     ].join("\n");
    }).filter(Boolean).join("\n\n");
@@ -36,9 +34,12 @@
     method:"POST",
     headers:{"content-type":"application/json"},
     body:JSON.stringify({
-     question:String(input.question||"").slice(0,320)+"\nAnswer intent: "+String(input.intent||"direct answer")+". Answer only this question.",
+     question:String(input.question||"").slice(0,320)+
+      "\\nIntent: "+String(input.intent||"direct answer")+
+      ". Answer the user's actual question using independent reasoning. Do not imitate a fixed template or reuse stock paragraphs. Begin with the direct answer, then explain only relevant measured features and their traditional cultural meaning. Vary structure naturally according to the question. Never invent observations, personality, fate, dates, or outcomes. If measurements are insufficient, say so clearly so the app can use its local fallback.",
      facePart:String(input.featureName||input.featureId||"toàn bộ khuôn mặt").slice(0,100),
-     observation:(observation+"\n\nBOUNDARIES: Distinguish measured geometry from traditional symbolism. Do not invent facial details, measurements, Five-Element assignments, personality traits, or predictions. If the bank does not support a claim, omit it.").slice(0,1400),
+     observation:(observation+
+      "\\n\\nBOUNDARIES: These are the only available observations about this face. They describe geometry, not personality or destiny. Independently reason from the exact question and traditional face-reading culture. Do not use local-bank wording. Do not invent facial details, measurements, Five-Element assignments, personality traits, or predictions. If evidence is insufficient, say so explicitly.").slice(0,1400),
      language:input.locale==="en"?"en":"vi"
     }),
     signal:controller.signal,
@@ -62,6 +63,7 @@
   let answer=await request({...data,evidence,intent:analysis.intent});
   if(!answer)return null;
   let review=ai.reviewAnswer({answer,featureName:data.featureName,analysis,intent:analysis.intent,evidence});
+  if(review.issues.includes("insufficient_evidence_use_fallback"))return null;
   if(!review.ok){
    answer=await request({
     ...data,
@@ -71,6 +73,7 @@
    });
    if(!answer)return null;
    review=ai.reviewAnswer({answer,featureName:data.featureName,analysis,intent:analysis.intent,evidence});
+   if(review.issues.includes("insufficient_evidence_use_fallback"))return null;
   }
   return review.ok?{answer,provider:"Groq"}:null;
  }
