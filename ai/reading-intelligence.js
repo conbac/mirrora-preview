@@ -94,6 +94,8 @@
     const featureAlias = featureName.replace(/^(dang|hinh|shape of) /, '');
     if (featureName && !text.includes(featureName) && !(featureAlias && text.includes(featureAlias))) issues.push('feature_not_explicit');
     if (answer.length > 1100) issues.push('too_long');
+    if (answer.trim().length < 45) issues.push('too_short');
+    if (/khong du (du lieu|can cu)|chua du (du lieu|co so)|insufficient (evidence|measurements)|not enough (evidence|data)/.test(text)) issues.push('insufficient_evidence_use_fallback');
     if (/\b(chac chan se|nhat dinh se|so phan da an bai|you will definitely|your fate is sealed)\b/.test(text)) {
       issues.push('overconfident_prediction');
     }
