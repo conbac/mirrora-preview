@@ -63,6 +63,7 @@
   let answer=await request({...data,evidence,intent:analysis.intent});
   if(!answer)return null;
   let review=ai.reviewAnswer({answer,featureName:data.featureName,analysis,intent:analysis.intent,evidence});
+  if(review.issues.includes("insufficient_evidence_use_fallback"))return null;
   if(!review.ok){
    answer=await request({
     ...data,
@@ -72,6 +73,7 @@
    });
    if(!answer)return null;
    review=ai.reviewAnswer({answer,featureName:data.featureName,analysis,intent:analysis.intent,evidence});
+   if(review.issues.includes("insufficient_evidence_use_fallback"))return null;
   }
   return review.ok?{answer,provider:"Groq"}:null;
  }
