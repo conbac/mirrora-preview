@@ -59,7 +59,7 @@
   }
   if(!hasConsent())return null;
   const evidence=Array.isArray(data.evidence)?data.evidence.slice(0,5):[];
-  let answer=await request({...data,evidence});
+  let answer=await request({...data,evidence,intent:analysis.intent});
   if(!answer)return null;
   let review=ai.reviewAnswer({answer,featureName:data.featureName,analysis,intent:analysis.intent,evidence});
   if(!review.ok){
