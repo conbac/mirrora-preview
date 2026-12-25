@@ -1651,7 +1651,7 @@ async function ask(raw) {
       featureId: resolvedQuestion.featureId || null,
       topic: resolvedQuestion.topic || det.topic,
       featureName: reading.name || resolvedQuestion.featurePhrase || '',
-      evidence: reading.aiEvidence || (reading.paras || []).filter(p => p.cls !== 'note').map(p => p.text)
+      evidence: Array.isArray(reading.aiEvidence) ? reading.aiEvidence : []
     });
     if (onlineResult && onlineResult.answer) {
       const onlineParas = onlineResult.answer.split(/\n{2,}/).map(text => text.trim()).filter(Boolean);
