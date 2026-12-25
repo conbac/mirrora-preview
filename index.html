@@ -1065,7 +1065,14 @@ function buildReading(L, topic, dateStr, f, salt, profile = {}, question = '') {
     name: TOPIC_NAME[readingTopic] || TOPIC_NAME.chung,
     closing: paras[paras.length - 1]?.text || '',
     cardText: speech.slice(0, 330),
-    speech
+    speech,
+    // Structured evidence is supplied to the online model; local prose remains fallback only.
+    aiEvidence: readings.map(item => ({
+      key: item.key,
+      observation: item.observation,
+      traditionalInterpretation: item.meaning,
+      confidence: confidence[item.key] ?? 0
+    }))
   };
 }
 
