@@ -91,7 +91,8 @@
     const text = norm(answer);
     const issues = [];
     const featureName = norm(data.featureName || '');
-    if (featureName && !text.includes(featureName)) issues.push('feature_not_explicit');
+    const featureAlias = featureName.replace(/^(dang|hinh|shape of) /, '');
+    if (featureName && !text.includes(featureName) && !(featureAlias && text.includes(featureAlias))) issues.push('feature_not_explicit');
     if (answer.length > 1100) issues.push('too_long');
     if (/\b(chac chan se|nhat dinh se|so phan da an bai|you will definitely|your fate is sealed)\b/.test(text)) {
       issues.push('overconfident_prediction');
@@ -99,6 +100,23 @@
     if (/loi khuyen thuc te|quyet dinh cuoi cung|di san nhan tuong hoc/.test(text)) {
       issues.push('generic_filler');
     }
+    const evidenceText = (Array.isArray(data.evidence) ? data.evidence : []).map(item =>
+      typeof item === 'string' ? item : [item?.observation, item?.traditionalInterpretation].filter(Boolean).join(' ')
+    ).join(' ').toLowerCase();
+    const elements = [
+      ['moc', /\b(hinh moc|ngu hanh moc|wood element)\b/],
+      ['kim', /\b(hinh kim|ngu hanh kim|metal element)\b/],
+      ['thuy', /\b(hinh thuy|ngu hanh thuy|water element)\b/],
+      ['tho', /\b(hinh tho|ngu hanh tho|earth element)\b/],
+      ['hoa', /\b(hinh hoa|ngu hanh hoa|fire element)\b/]
+    ];
+    if (elements.some(([key, pattern]) => pattern.test(text) && !pattern.test(norm(evidenceText)))) {
+      issues.push('unsupported_five_element_assignment');
+    }
+    if ((data.intent === 'pros_cons' || data.intent === 'compare') &&
+        !/(uu diem|diem manh|mat thuan|strength|advantage)/.test(text)) issues.push('missing_strength');
+    if ((data.intent === 'pros_cons' || data.intent === 'compare') &&
+        !/(nhuoc diem|han che|mat trai|diem yeu|limitation|drawback|weakness)/.test(text)) issues.push('missing_limitation');
     if (data.analysis && data.analysis.restrictedDomain) issues.push('restricted_domain_needs_safe_handling');
     if (data.analysis && data.analysis.needsHumanCare) issues.push('crisis_needs_supportive_handling');
     return { ok: issues.length === 0, issues };
