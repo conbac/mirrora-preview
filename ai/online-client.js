@@ -22,13 +22,11 @@
   try{
    const evidence=Array.isArray(input.evidence)?input.evidence.slice(0,5):[];
    const observation=evidence.map((item,index)=>{
-    if(typeof item==="string")return "LOCAL READING CONTEXT "+(index+1)+": "+item;
     if(!item||typeof item!=="object")return "";
     const confidence=Number.isFinite(item.confidence)?Math.round(item.confidence*100)+"%":"not supplied";
     return [
-     "OBSERVED FEATURE "+(index+1)+" ("+(item.key||"unspecified")+")",
-     "Camera/landmark observation: "+String(item.observation||"not supplied"),
-     "Traditional interpretation-bank entry (cultural belief, not a measured fact): "+String(item.traditionalInterpretation||"not supplied"),
+     "MEASURED FEATURE "+(index+1)+" ("+(item.key||"unspecified")+")",
+     "Camera-derived geometric observation: "+String(item.observation||"not supplied"),
      "Measurement stability: "+confidence
     ].join("\n");
    }).filter(Boolean).join("\n\n");
