@@ -36,9 +36,9 @@
     method:"POST",
     headers:{"content-type":"application/json"},
     body:JSON.stringify({
-     question:String(input.question||"").slice(0,320)+"\nAnswer intent: "+String(input.intent||"direct answer")+". Answer only this question.",
+     question:String(input.question||"").slice(0,320)+"\nAnswer intent: "+String(input.intent||"direct answer")+". Answer this exact question first. Generate an original, evidence-grounded interpretation; do not copy or merely rephrase local knowledge-bank wording. Use the bank only as secondary cultural reference. If evidence is insufficient, say what cannot be assessed.",
      facePart:String(input.featureName||input.featureId||"toàn bộ khuôn mặt").slice(0,100),
-     observation:(observation+"\n\nBOUNDARIES: Distinguish measured geometry from traditional symbolism. Do not invent facial details, measurements, Five-Element assignments, personality traits, or predictions. If the bank does not support a claim, omit it.").slice(0,1400),
+     observation:(observation+"\n\nPRIORITY: Your own AI reasoning and synthesis is the primary answer. Camera observations are the factual anchor; traditional interpretation is secondary cultural context, not a script to copy.\nBOUNDARIES: Distinguish measured geometry from traditional symbolism. Do not invent facial details, measurements, Five-Element assignments, personality traits, or predictions. If evidence does not support a claim, omit it. Directly answer the requested feature and topic; avoid generic advice and filler.").slice(0,1400),
      language:input.locale==="en"?"en":"vi"
     }),
     signal:controller.signal,
