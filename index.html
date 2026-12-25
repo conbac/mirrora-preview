@@ -372,7 +372,7 @@ let OPEN = {
   thuy: 'Khuôn mặt tròn đầy thuộc hình Thủy — linh hoạt, dễ thích nghi, giàu thấu cảm nên đi đến đâu cũng dễ được lòng người.',
   hoa: 'Trán gọn, hàm rộng thuộc hình Hỏa — nhiệt huyết, can đảm, làm gì cũng dốc hết mình.',
   heart: 'Trán rộng, cằm thon — người xưa cho là tướng thiên về trí tuệ: nhạy cảm, tinh tế, có duyên được quý nhân để mắt.',
-  mix: 'Khuôn mặt trái xoan cân đối, vừa dài vừa tròn — hòa giữa Mộc và Thủy (có trường phái xếp vào hình Kim): hài hòa, mềm mỏng mà vẫn có nội lực.'
+  mix: 'Tỷ lệ khuôn mặt nằm ở nhóm trung gian, chưa nghiêng rõ về một hình Ngũ hình đơn lẻ. Ta chỉ ghi nhận sự hài hòa tương đối, không tự gán Mộc, Kim, Thủy hay hành khác khi thiếu tiêu chí rõ ràng.'
 };
 
 /* focus = bộ phận để luồng sáng chiếu tới; tags = chủ đề mà đặc điểm này phù hợp để luận */
@@ -855,11 +855,17 @@ function buildFeatureReading(L, feature, f, confidence, topic, question = '') {
   for (const key of keys) {
     if (key === 'shape') {
       const meaning = OPEN[L.shape] || OPEN.mix;
-      readings.push({key,focus:'face',observation:activeReadingContent?.observations?.shape || 'dáng khuôn mặt được nhận diện qua tỷ lệ tổng thể',meaning});
+      readings.push({key,focus:'face',observation:SHAPE_OBS[L.shape] || 'Tỷ lệ hình học tổng thể được xếp vào nhóm ' + L.shape + '.',meaning});
+      continue;
+    }
+    const value = L[key];
+    if (key === 'jaw') {
+      const observation = FEATURE_OBS.jaw?.[value];
+      const meaning = activeReadingContent?.traits?.jaw?.[value] || '';
+      if (observation && meaning) readings.push({key,focus:'jaw',observation,meaning});
       continue;
     }
     const trait = TRAITS.find(item => item.key === key);
-    const value = L[key];
     if (!trait || !trait.lines || !trait.lines[value]) continue;
     const line = trait.lines[value], splitAt = line.indexOf(': ');
     readings.push({
@@ -898,7 +904,7 @@ function buildFeatureReading(L, feature, f, confidence, topic, question = '') {
     {text:topicText,cls:'close',focus:readings[0].focus || 'face'}
   ];
   if (combinationText) paras.push({text:combinationText,cls:'close',focus:'face'});
-  return {paras,topic,name:feature.title,closing:topicText,cardText:paras.map(p=>p.text).join(' ').slice(0,330),speech:paras.map(p=>p.text).join(' '),focused:true};
+  return {paras,topic,name:feature.title,closing:topicText,cardText:paras.map(p=>p.text).join(' ').slice(0,330),speech:paras.map(p=>p.text).join(' '),focused:true,aiEvidence:readings.map(item=>({key:item.key,observation:item.observation,traditionalInterpretation:item.meaning,confidence:confidence[item.key] ?? 0}))};
 }
 function buildReading(L, topic, dateStr, f, salt, profile = {}, question = '') {
   const confidence = confidenceFor(L, window.__gtSamples || []);
@@ -1635,7 +1641,7 @@ async function ask(raw) {
       featureId: resolvedQuestion.featureId || null,
       topic: resolvedQuestion.topic || det.topic,
       featureName: reading.name || resolvedQuestion.featurePhrase || '',
-      evidence: (reading.paras || []).filter(p => p.cls !== 'note').map(p => p.text)
+      evidence: reading.aiEvidence || (reading.paras || []).filter(p => p.cls !== 'note').map(p => p.text)
     });
     if (onlineResult && onlineResult.answer) {
       const onlineParas = onlineResult.answer.split(/\n{2,}/).map(text => text.trim()).filter(Boolean);

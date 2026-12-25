@@ -1,0 +1,38 @@
+name: MIRRORA reading quality
+on:
+  pull_request:
+    paths:
+      - "ai/**"
+      - "content/**"
+      - "index.html"
+      - "scripts/test-online-client.mjs"
+      - ".github/workflows/reading-quality.yml"
+  push:
+    branches:
+      - "feature/refine-evidence-grounded-reading"
+    paths:
+      - "ai/**"
+      - "content/**"
+      - "index.html"
+      - "scripts/test-online-client.mjs"
+      - ".github/workflows/reading-quality.yml"
+
+jobs:
+  reading-quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check JavaScript syntax
+        run: |
+          node --check ai/reading-intelligence.js
+          node --check ai/online-client.js
+          node --check scripts/test-online-client.mjs
+      - name: Validate bilingual content JSON
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('content/vi.json','utf8'))"
+          node -e "JSON.parse(require('fs').readFileSync('content/en.json','utf8'))"
+      - name: Run online AI contract and quality tests
+        run: node scripts/test-online-client.mjs
