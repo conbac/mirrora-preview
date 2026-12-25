@@ -17,13 +17,13 @@
     "Ánh sáng đang tụ lại nơi trán ngươi…"
   ],
   "open": {
-    "moc": "Khuôn mặt thanh dài thuộc hình Mộc — tướng cây cao: tầm nhìn xa, có chí, hợp đường học hỏi và vươn lên bền bỉ.",
-    "kim": "Khuôn mặt vuông vức thuộc hình Kim — ngay thẳng, có nguyên tắc, đã nói là làm, rất đáng tin.",
-    "tho": "Khuôn mặt đầy đặn, rộng, hơi ngắn thuộc hình Thổ — điềm tĩnh, vững chãi, ai cũng muốn nương tựa.",
-    "thuy": "Khuôn mặt tròn đầy thuộc hình Thủy — linh hoạt, dễ thích nghi, giàu thấu cảm nên đi đến đâu cũng dễ được lòng người.",
-    "hoa": "Trán gọn, hàm rộng thuộc hình Hỏa — nhiệt huyết, can đảm, làm gì cũng dốc hết mình.",
-    "heart": "Trán rộng, cằm thon — người xưa cho là tướng thiên về trí tuệ: nhạy cảm, tinh tế, có duyên được quý nhân để mắt.",
-    "mix": "Khuôn mặt có tỷ lệ trung gian, chưa nghiêng rõ về một hình Ngũ hình đơn lẻ. Chỉ nên mô tả là dáng mặt tương đối hài hòa; không tự gán Mộc, Kim, Thủy hay hành khác khi chưa đủ tiêu chí phân loại."
+    "moc": "Theo ngũ hình dân gian, dáng mặt thanh dài được xếp gần hình Mộc, biểu trưng cho học hỏi, tầm nhìn và sự vươn lên. Mặt thuận là tinh thần phát triển; điều cần cân bằng là tránh ôm quá nhiều mục tiêu.",
+    "kim": "Theo ngũ hình dân gian, dáng mặt vuông vức được xếp gần hình Kim, biểu trưng cho nguyên tắc, trật tự và chữ tín. Mặt thuận là tính nhất quán; điều cần cân bằng là tránh quá cứng khi hoàn cảnh đổi thay.",
+    "tho": "Theo ngũ hình dân gian, dáng mặt đầy và rộng được xếp gần hình Thổ, biểu trưng cho nền tảng, sự ổn định và tích lũy. Mặt thuận là sức bền; điều cần cân bằng là đừng để an toàn làm chậm bước tiến.",
+    "thuy": "Theo ngũ hình dân gian, dáng mặt tròn đầy được xếp gần hình Thủy, biểu trưng cho thích nghi, giao kết và sự linh hoạt. Mặt thuận là khả năng xoay xở; điều cần cân bằng là giữ hướng đi rõ ràng.",
+    "hoa": "Theo ngũ hình dân gian, trán gọn và hàm rộng được xếp gần hình Hỏa, biểu trưng cho hành động, nhiệt huyết và sự quyết liệt. Mặt thuận là tinh thần dám làm; điều cần cân bằng là tránh nóng vội.",
+    "heart": "Dáng trán rộng, cằm thon thường được xếp vào nhóm mặt trái tim trong mô tả hình học. Trong lối luận dân gian, hình này gợi sự nhạy bén và tinh tế; không đủ căn cứ để kết luận tính cách.",
+    "mix": "Tỷ lệ khuôn mặt hiện ở nhóm trung gian, chưa đủ tiêu chí để xếp chắc vào một hình ngũ hành. Có thể mô tả là dáng mặt tương đối hài hòa; không nên tự gán Mộc, Kim, Thủy, Hỏa hay Thổ."
   },
   "traits": {
     "slant": {
@@ -705,5 +705,161 @@
         "text": "Khóe môi nhẹ, khoảng mày–mắt thoáng và hai mắt cách nhau rộng tạo tổng thể cởi mở, dễ tiếp nhận điều mới. Khi luận khí sắc trong ngày, đây là thế hợp với gặp gỡ và trao đổi; việc quan trọng vẫn nên được cân nhắc bằng thông tin cụ thể, tránh quyết định chỉ vì hứng khởi."
       }
     ]
+  },
+  "shapeDepth": {
+    "moc": {
+      "strength": "Biểu tượng Mộc nhấn vào tầm nhìn dài hạn, ham học và khả năng phát triển từng bước.",
+      "watchout": "Nhiều dự định có thể làm sức lực phân tán; chọn một hướng ưu tiên và theo đến cùng."
+    },
+    "kim": {
+      "strength": "Biểu tượng Kim nhấn vào nguyên tắc, sự rõ ràng và khả năng giữ cam kết.",
+      "watchout": "Quá coi trọng khuôn phép có thể làm giảm sự linh hoạt khi cần thỏa hiệp."
+    },
+    "tho": {
+      "strength": "Biểu tượng Thổ nhấn vào tích lũy, sức bền và việc xây nền tảng lâu dài.",
+      "watchout": "Quá chuộng chắc chắn có thể khiến ngươi chậm nắm cơ hội phù hợp."
+    },
+    "thuy": {
+      "strength": "Biểu tượng Thủy nhấn vào thích nghi, kết nối và xoay xở trước hoàn cảnh.",
+      "watchout": "Dễ phân tán nếu cùng lúc theo quá nhiều hướng; cần một mục tiêu làm trục chính."
+    },
+    "hoa": {
+      "strength": "Biểu tượng Hỏa nhấn vào chủ động, nhiệt huyết và tinh thần mở lối.",
+      "watchout": "Hành động quá nhanh có thể vượt trước sự chuẩn bị; hãy kiểm tra bước kế tiếp."
+    },
+    "heart": {
+      "strength": "Dáng trái tim gợi chủ đề nhạy bén, tinh tế và chú ý sắc thái.",
+      "watchout": "Không nên đồng nhất vẻ ngoài với nội tâm; cần dựa vào hành vi và hoàn cảnh thực tế."
+    },
+    "mix": {
+      "strength": "Dáng trung gian gợi sự dung hòa, không bị một khuôn hình đơn lẻ chi phối.",
+      "watchout": "Không có một nhóm nổi trội để luận sâu; tránh gán ngũ hành hoặc dự đoán vận mệnh."
+    }
+  },
+  "traitDepthByTopic": {
+    "tai": {
+      "noseW": {
+        "wide": {
+          "strength": "Trong cung Tài bạch, cánh mũi đầy được dân gian xem là biểu tượng của khả năng giữ nguồn lực và tích lũy.",
+          "watchout": "Giữ được tiền chưa đồng nghĩa biết làm tiền sinh lời; cần phân biệt tiết kiệm, đầu tư và quản trị rủi ro."
+        },
+        "slim": {
+          "strength": "Cánh mũi thanh thường được diễn giải theo hướng chi tiêu có chọn lọc, coi trọng sự gọn gàng trong quản lý.",
+          "watchout": "Tiết chế quá mức có thể khiến thiếu dự phòng hoặc bỏ qua khoản đầu tư cần thiết cho năng lực lâu dài."
+        },
+        "mid": {
+          "strength": "Cánh mũi cân đối thường tượng trưng cho cách điều hòa giữa thu vào, chi ra và tích lũy.",
+          "watchout": "Hình dáng không cho biết tài sản thực tế; thói quen, thu nhập và quyết định tài chính mới là yếu tố quyết định."
+        }
+      },
+      "glabella": {
+        "wide": {
+          "strength": "Ấn đường thoáng được luận như biểu tượng của tầm nhìn rộng khi cân nhắc cơ hội.",
+          "watchout": "Nhiều lựa chọn dễ khiến vốn và công sức bị chia nhỏ; nên đặt tiêu chí ưu tiên rõ ràng."
+        },
+        "narrow": {
+          "strength": "Ấn đường gọn gợi lối cân nhắc tập trung, hợp việc theo dõi chi tiết và kiểm soát kế hoạch.",
+          "watchout": "Quá bám một phương án có thể làm chậm việc điều chỉnh khi dữ kiện thay đổi."
+        },
+        "mid": {
+          "strength": "Ấn đường cân đối gợi sự điều hòa giữa tập trung và nhìn rộng.",
+          "watchout": "Không thể suy ra năng lực quản lý tiền từ tỷ lệ này; cần xem hành vi tài chính thực tế."
+        }
+      }
+    },
+    "tinh": {
+      "slant": {
+        "up": {
+          "strength": "Trong luận tình duyên, đuôi mắt hướng lên thường tượng trưng cho cách biểu lộ chủ động, tạo ấn tượng rõ.",
+          "watchout": "Sự mạnh mẽ đôi khi bị hiểu thành áp đảo; lắng nghe và nhường nhịp giúp quan hệ cân bằng."
+        },
+        "flat": {
+          "strength": "Đuôi mắt ngang thường được gắn với biểu tượng ổn định, coi trọng sự nhất quán trong gắn bó.",
+          "watchout": "Giữ cảm xúc quá kín có thể khiến đối phương khó hiểu nhu cầu của ngươi."
+        },
+        "down": {
+          "strength": "Đuôi mắt xuôi nhẹ thường tượng trưng cho vẻ mềm mỏng và sự chú ý đến cảm xúc người bên cạnh.",
+          "watchout": "Dễ nhường nhịn quá mức; cần nói rõ giới hạn và mong muốn của mình."
+        }
+      },
+      "lip": {
+        "full": {
+          "strength": "Môi đầy trong lối luận dân gian tượng trưng cho sự ấm áp và cách bày tỏ tình cảm trực tiếp.",
+          "watchout": "Cho đi nhiều không bảo đảm được đáp lại tương xứng; hãy giữ ranh giới lành mạnh."
+        },
+        "thin": {
+          "strength": "Môi thanh thường được gắn với sự tiết chế và cách bộc lộ tình cảm có chừng mực.",
+          "watchout": "Đối phương có thể khó nhận ra sự quan tâm nếu ngươi ít nói ra cảm xúc."
+        },
+        "mid": {
+          "strength": "Môi hài hòa tượng trưng cho sự cân bằng giữa bộc lộ và giữ chừng mực.",
+          "watchout": "Không thể đo độ sâu tình cảm qua hình môi; cách cư xử mới là căn cứ đáng tin."
+        }
+      }
+    },
+    "nghiep": {
+      "browShape": {
+        "arch": {
+          "strength": "Trong luận công danh, mày cong mềm tượng trưng cho sự khéo léo và khả năng điều hòa quan hệ.",
+          "watchout": "Ngại va chạm quá mức có thể khiến ý kiến chuyên môn không được nói rõ."
+        },
+        "rise": {
+          "strength": "Mày hướng lên thường tượng trưng cho khí thế chủ động và tinh thần nhận việc khó.",
+          "watchout": "Quyết liệt cần đi cùng phối hợp; áp đặt dễ làm giảm sự đồng thuận của cộng sự."
+        },
+        "flat": {
+          "strength": "Mày ngang thường được luận là biểu tượng của tính thực tế, rõ nguyên tắc và thích kế hoạch cụ thể.",
+          "watchout": "Bám quy trình cũ quá lâu có thể làm chậm thích nghi với cách làm mới."
+        },
+        "down": {
+          "strength": "Mày xuôi nhẹ gợi phong cách điềm đạm, ít phô trương và biết giữ hòa khí.",
+          "watchout": "Cần thể hiện năng lực và quan điểm đúng lúc, tránh để sự kín đáo thành thiệt thòi."
+        }
+      },
+      "thirds": {
+        "U": {
+          "strength": "Thượng đình nổi bật thường gắn với học hỏi, hoạch định và chuẩn bị nền tảng nghề nghiệp.",
+          "watchout": "Kế hoạch cần được chuyển thành kỹ năng và sản phẩm cụ thể, không chỉ dừng ở ý tưởng."
+        },
+        "M": {
+          "strength": "Trung đình nổi bật thường gắn với giai đoạn gây dựng năng lực, vị thế và thành quả công việc.",
+          "watchout": "Đừng để mục tiêu thành tựu lấn át hợp tác, sức khỏe và đời sống riêng."
+        },
+        "L": {
+          "strength": "Hạ đình nổi bật thường gắn với sức bền và việc củng cố thành quả dài hạn.",
+          "watchout": "Ổn định là lợi thế nhưng cần cập nhật kỹ năng khi môi trường nghề nghiệp thay đổi."
+        },
+        "B": {
+          "strength": "Tam đình cân đối tượng trưng cho tiến trình phát triển từng bước, không quá lệch về một giai đoạn.",
+          "watchout": "Tỷ lệ cân đối không bảo đảm thành công; kết quả phụ thuộc năng lực và cơ hội thực tế."
+        }
+      }
+    },
+    "hau": {
+      "jaw": {
+        "square": {
+          "strength": "Địa các vuông trong luận hậu vận tượng trưng cho nền tảng, sức bền và khả năng gánh vác lâu dài.",
+          "watchout": "Cần tránh cố chấp với nếp cũ; tuổi về sau vẫn cần linh hoạt và biết đón nhận hỗ trợ."
+        },
+        "taper": {
+          "strength": "Địa các thon thường được luận như nét tinh tế, chú ý chi tiết và thích nghi theo hoàn cảnh.",
+          "watchout": "Không nên suy ra hậu vận yếu hay cô độc; nền tảng sống còn tùy quan hệ, tài chính và chăm sóc thực tế."
+        },
+        "soft": {
+          "strength": "Địa các mềm tròn tượng trưng cho sự hòa hợp và khả năng duy trì quan hệ gần gũi.",
+          "watchout": "Giữ hòa khí không có nghĩa phải nhận hết phần thiệt; cần ranh giới và kế hoạch riêng."
+        }
+      },
+      "thirds": {
+        "L": {
+          "strength": "Hạ đình nổi bật được xem là biểu tượng của nền tảng, trách nhiệm và tích lũy về sau.",
+          "watchout": "Không thể dự đoán tuổi già sung túc từ tỷ lệ này; sự chuẩn bị tài chính và mạng lưới hỗ trợ quan trọng hơn."
+        },
+        "B": {
+          "strength": "Tam đình cân đối tượng trưng cho nhịp phát triển hài hòa qua các giai đoạn.",
+          "watchout": "Cân đối hình thể không bảo đảm hậu vận; hoàn cảnh và sự chuẩn bị mới tạo nên khác biệt."
+        }
+      }
+    }
   }
 }
