@@ -25,9 +25,11 @@ const input={question:'Mũi của ta tốt hay xấu về tài lộc?',locale:'v
  assert.match(result.answer,/Mũi/);
  assert.equal(calls.length,1);
  assert.equal(calls[0].url,'https://mirrora-ai-gateway.nhactui2017.workers.dev/v1/interpret');
- assert.equal(calls[0].body.question,input.question);
+ assert.ok(calls[0].body.question.startsWith(input.question));
+ assert.match(calls[0].body.question,/Answer intent:/);
  assert.equal(calls[0].body.facePart,'Mũi');
  assert.ok(calls[0].body.observation.includes('Sống mũi thẳng'));
+ assert.ok(calls[0].body.observation.includes('BOUNDARIES'));
  assert.equal(calls[0].body.language,'vi');
 }
 {
@@ -48,4 +50,30 @@ const input={question:'Mũi của ta tốt hay xấu về tài lộc?',locale:'v
  assert.equal(result,null);
  assert.equal(calls.length,1);
 }
-console.log('Passed Groq Gateway integration, consent denial, local safety routing, and gateway failure fallback.');
+
+{
+ const {sandbox,calls}=makeSandbox({
+  answer:'Dáng khuôn mặt trái xoan có tổng thể mềm mại. Ưu điểm: các đường nét hài hòa, tạo cảm giác cân đối. Nhược điểm: nếu cằm và hàm đều ít góc cạnh, cách luận truyền thống có thể xem đây là nét mềm, nhưng không đủ căn cứ kết luận Ngươi thiếu quyết đoán.'
+ });
+ const structured={...input,question:'Dáng khuôn mặt của ta có ưu và nhược điểm gì?',featureId:'faceShape',featureName:'dáng khuôn mặt',intent:'pros_cons',evidence:[
+  {key:'shape',observation:'Tỷ lệ hình học tổng thể thuộc nhóm mặt trung gian.',traditionalInterpretation:'Trong lối luận dân gian, dáng mặt hài hòa được xem là biểu tượng của sự dung hòa.',confidence:0.94},
+  {key:'jaw',observation:'Đường hàm có đường nét trung gian, không quá vuông hoặc quá thuôn.',traditionalInterpretation:'Địa các mềm tròn thường được luận là nét thiên về hòa hợp.',confidence:0.91}
+ ]};
+ const result=await sandbox.window.MIRRORA_ONLINE.generate(structured);
+ assert.ok(result && result.answer.includes('Ưu điểm') && result.answer.includes('Nhược điểm'));
+ assert.ok(calls[0].body.observation.includes('Camera/landmark observation: Tỷ lệ hình học'));
+ assert.ok(calls[0].body.observation.includes('Traditional interpretation-bank entry'));
+ assert.ok(calls[0].body.observation.includes('Measurement stability: 94%'));
+ assert.ok(calls[0].body.question.includes('pros_cons'));
+}
+{
+ const sandbox={window:{}};
+ runInNewContext(aiSource,sandbox);
+ const bad=sandbox.window.MIRRORA_AI.reviewAnswer({
+  answer:'Hình Mộc và hình Thủy đem lại nhiều ưu điểm, nhưng có nhược điểm.',
+  featureName:'dáng khuôn mặt',intent:'pros_cons',
+  evidence:[{observation:'Dáng mặt trung gian',traditionalInterpretation:'Sự hài hòa'}]
+ });
+ assert.ok(bad.issues.includes('unsupported_five_element_assignment'));
+}
+console.log('Passed structured evidence, intent routing, unsupported-element review, consent, safety routing, and fallback tests.');
