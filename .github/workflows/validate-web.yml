@@ -91,6 +91,19 @@ jobs:
           assert.equal(Object.keys(vi.close || {}).length, 6, 'Expected 6 closing groups');
           assert.equal((vi.lessons || []).length, 14, 'Expected 14 lessons');
           assert.ok(vi.traitDepth && en.traitDepth, 'Deep trait profiles are required');
+          assert.ok(vi.shapeDepth && en.shapeDepth, 'Face-shape depth profiles are required');
+          assert.ok(vi.traitDepthByTopic && en.traitDepthByTopic, 'Topic-specific depth profiles are required');
+          assert.deepEqual(Object.keys(vi.shapeDepth).sort(), Object.keys(vi.open).sort(), 'Face-shape depth coverage differs');
+          assert.deepEqual(Object.keys(vi.traitDepthByTopic).sort(), Object.keys(en.traitDepthByTopic).sort(), 'Topic-specific depth locales differ');
+          for (const [topic, groups] of Object.entries(vi.traitDepthByTopic)) {
+            for (const [group, values] of Object.entries(groups)) {
+              for (const [value, profile] of Object.entries(values)) {
+                const translated = en.traitDepthByTopic[topic]?.[group]?.[value];
+                assert.ok(profile.strength?.trim() && profile.watchout?.trim(), 'Incomplete VI topic profile: ' + topic + '.' + group + '.' + value);
+                assert.ok(translated?.strength?.trim() && translated?.watchout?.trim(), 'Incomplete EN topic profile: ' + topic + '.' + group + '.' + value);
+              }
+            }
+          }
           assert.ok(vi.combinationProfiles && en.combinationProfiles, 'Combination profiles are required');
 
           let depthCount = 0;
