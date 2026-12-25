@@ -29,6 +29,8 @@
      "OBSERVED FEATURE "+(index+1)+" ("+(item.key||"unspecified")+")",
      "Camera/landmark observation: "+String(item.observation||"not supplied"),
      "Traditional interpretation-bank entry (cultural belief, not a measured fact): "+String(item.traditionalInterpretation||"not supplied"),
+     "Topic-specific traditional strength (only if supplied): "+String(item.strength||"not supplied"),
+     "Topic-specific traditional limitation/watch-out (only if supplied): "+String(item.watchout||"not supplied"),
      "Measurement stability: "+confidence
     ].join("\n");
    }).filter(Boolean).join("\n\n");
@@ -36,9 +38,9 @@
     method:"POST",
     headers:{"content-type":"application/json"},
     body:JSON.stringify({
-     question:String(input.question||"").slice(0,320)+"\nAnswer intent: "+String(input.intent||"direct answer")+". Answer only this question.",
+     question:String(input.question||"").slice(0,320)+"\nAnswer intent: "+String(input.intent||"direct answer")+". Answer this exact question first. For EACH supplied observation, explain what was observed, its traditional face-reading meaning, and how that symbolism relates specifically to the asked topic. Do not skip a supplied feature. For good/bad or pros/cons questions, discuss both sides using only supplied topic-specific strength/watch-out evidence; if no limitation is supplied, say the evidence does not establish a specific weakness rather than inventing one. Then synthesize all features into one concise overall reading. Generate original reasoning; do not copy or merely rephrase local bank wording. Keep measured geometry separate from folklore. If evidence is insufficient, state exactly what cannot be assessed.",
      facePart:String(input.featureName||input.featureId||"toàn bộ khuôn mặt").slice(0,100),
-     observation:(observation+"\n\nBOUNDARIES: Distinguish measured geometry from traditional symbolism. Do not invent facial details, measurements, Five-Element assignments, personality traits, or predictions. If the bank does not support a claim, omit it.").slice(0,1400),
+     observation:(observation+"\n\nPRIORITY: AI reasoning and synthesis is the primary answer. Treat every supplied feature as a separate evidence item and account for all of them before concluding. Structure the reading naturally: direct answer; feature-by-feature interpretation tied to the topic; balanced synthesis. Use traditional terminology only when supported by the supplied cultural reference.\nBOUNDARIES: Camera observations are the only visual facts. Traditional meanings, strengths and watch-outs are cultural references, not measured facts. Do not invent facial details, measurements, Five-Element assignments, traits, weaknesses, financial outcomes, or predictions. A missing watch-out is not permission to fabricate a negative point. Do not add generic advice, boilerplate disclaimers, or repetitive safety language. Keep the answer focused and natural in the Ta–Ngươi voice.").slice(0,1400),
      language:input.locale==="en"?"en":"vi"
     }),
     signal:controller.signal,

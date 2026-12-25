@@ -18,7 +18,7 @@
   };
 
   const INTENTS = [
-    { id: 'pros_cons', words: ['tot xau', 'tot hay xau', 'hay do', 'uu diem', 'nhuoc diem', 'mat tot', 'mat xau', 'loi hai', 'pros and cons', 'strengths and weaknesses', 'good or bad'] },
+    { id: 'pros_cons', words: ['tot xau', 'tot hay xau', 'hay do', 'uu diem', 'nhuoc diem', 'mat tot', 'mat xau', 'diem gi tot', 'diem gi chua tot', 'diem can cai thien', 'diem manh va diem yeu', 'mat thuan', 'mat han che', 'loi hai', 'pros and cons', 'strengths and weaknesses', 'good or bad'] },
     { id: 'future', words: ['van menh', 'so menh', 'tuong lai', 'hau van', 've sau', 'bao gio', 'khi nao', 'destiny', 'future', 'later life', 'when will'] },
     { id: 'meaning', words: ['noi len dieu gi', 'y nghia', 'tuong trung', 'theo nhan tuong', 'what does', 'what do', 'what does it mean', 'symbolize', 'traditional face reading'] },
     { id: 'advice', words: ['nen lam gi', 'nen luu tam', 'loi khuyen', 'lam sao', 'how can i', 'what should i do', 'what should i pay attention to', 'what should i look for', 'advice'] },
@@ -93,7 +93,7 @@
     const featureName = norm(data.featureName || '');
     const featureAlias = featureName.replace(/^(dang|hinh|shape of) /, '');
     if (featureName && !text.includes(featureName) && !(featureAlias && text.includes(featureAlias))) issues.push('feature_not_explicit');
-    if (answer.length > 1100) issues.push('too_long');
+    if (answer.length > 1450) issues.push('too_long');
     if (/\b(chac chan se|nhat dinh se|so phan da an bai|you will definitely|your fate is sealed)\b/.test(text)) {
       issues.push('overconfident_prediction');
     }
@@ -114,9 +114,9 @@
       issues.push('unsupported_five_element_assignment');
     }
     if ((data.intent === 'pros_cons' || data.intent === 'compare') &&
-        !/(uu diem|diem manh|mat thuan|strength|advantage)/.test(text)) issues.push('missing_strength');
+        !/(uu diem|diem manh|diem thuan|mat thuan|strength|advantage)/.test(text)) issues.push('missing_strength');
     if ((data.intent === 'pros_cons' || data.intent === 'compare') &&
-        !/(nhuoc diem|han che|mat trai|diem yeu|limitation|drawback|weakness)/.test(text)) issues.push('missing_limitation');
+        !/(nhuoc diem|han che|mat trai|diem yeu|diem can luu y|limitation|drawback|weakness)/.test(text)) issues.push('missing_limitation');
     if (data.analysis && data.analysis.restrictedDomain) issues.push('restricted_domain_needs_safe_handling');
     if (data.analysis && data.analysis.needsHumanCare) issues.push('crisis_needs_supportive_handling');
     return { ok: issues.length === 0, issues };
