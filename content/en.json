@@ -17,13 +17,13 @@
     "Light gathers around your brow…"
   ],
   "open": {
-    "moc": "An elongated face is associated with Wood in traditional Five Forms reading: long-range vision, ambition, and steady growth through learning.",
-    "kim": "A squarer face is associated with Metal: principles, directness, and a reputation for keeping one's word.",
-    "tho": "A broad, softly rounded face is associated with Earth: steadiness, patience, and a reassuring presence.",
-    "thuy": "A rounder face is associated with Water: adaptability, sensitivity, and ease in connecting with others.",
-    "hoa": "A compact forehead with a broader jaw is associated with Fire: drive, courage, and wholehearted action.",
-    "heart": "A broader forehead and tapered chin are traditionally linked with sensitivity, perception, and thoughtful insight.",
-    "mix": "The measured proportions fall between the app's Five Forms categories. Describe the face as relatively balanced; do not assign Wood, Metal, Water, or another element without clear classification criteria."
+    "moc": "In the traditional five-shape system, a longer, slimmer face is grouped near the Wood type, symbolizing learning, vision, and gradual growth. Its favorable theme is development; the balance is to avoid taking on too many goals.",
+    "kim": "In the traditional five-shape system, a squarer face is grouped near the Metal type, symbolizing order, principles, and trust. Its favorable theme is consistency; the balance is to stay flexible when circumstances change.",
+    "tho": "In the traditional five-shape system, a fuller, broader face is grouped near the Earth type, symbolizing foundations, stability, and accumulation. Its favorable theme is endurance; the balance is not to let caution delay progress.",
+    "thuy": "In the traditional five-shape system, a rounder face is grouped near the Water type, symbolizing adaptability, connection, and flexibility. Its favorable theme is resourcefulness; the balance is to keep a clear direction.",
+    "hoa": "In the traditional five-shape system, a compact forehead with a broader jaw is grouped near the Fire type, symbolizing initiative, drive, and determination. Its favorable theme is action; the balance is to avoid haste.",
+    "heart": "A broad forehead and tapered chin describe a heart-shaped outline geometrically. In traditional folklore, this shape is associated with sensitivity and refinement; it is not enough to establish personality.",
+    "mix": "The measured proportions fall between categories and do not meet clear criteria for one five-shape type. A balanced outline is the most accurate description; do not assign an unsupported element."
   },
   "traits": {
     "slant": {
@@ -705,5 +705,161 @@
         "text": "Gently lifted mouth corners, a spacious brow-to-eye area, and wider eye spacing create an open expression receptive to new ideas. For a daily reading, this pairing suits meetings and discussion; important decisions should still rely on concrete information, not excitement alone."
       }
     ]
+  },
+  "shapeDepth": {
+    "moc": {
+      "strength": "The Wood symbol emphasizes long-range vision, learning, and gradual development.",
+      "watchout": "Many plans can scatter effort; choose one priority and follow it through."
+    },
+    "kim": {
+      "strength": "The Metal symbol emphasizes principles, clarity, and keeping commitments.",
+      "watchout": "Too much attachment to rules can reduce flexibility when compromise is needed."
+    },
+    "tho": {
+      "strength": "The Earth symbol emphasizes accumulation, endurance, and building lasting foundations.",
+      "watchout": "Excessive caution can delay suitable opportunities."
+    },
+    "thuy": {
+      "strength": "The Water symbol emphasizes adaptation, connection, and responding to changing circumstances.",
+      "watchout": "Effort can become scattered across too many directions; keep one central goal."
+    },
+    "hoa": {
+      "strength": "The Fire symbol emphasizes initiative, drive, and opening new paths.",
+      "watchout": "Moving too quickly can get ahead of preparation; check the next step."
+    },
+    "heart": {
+      "strength": "The heart-shaped outline is traditionally associated with sensitivity, refinement, and attention to nuance.",
+      "watchout": "Appearance should not be equated with inner character; behavior and context matter."
+    },
+    "mix": {
+      "strength": "An intermediate outline suggests balance rather than one dominant traditional category.",
+      "watchout": "There is no clear single type for deeper classification; avoid assigning an element or predicting destiny."
+    }
+  },
+  "traitDepthByTopic": {
+    "tai": {
+      "noseW": {
+        "wide": {
+          "strength": "In the Wealth Palace tradition, fuller nostril wings symbolize preserving resources and building reserves.",
+          "watchout": "Keeping money is not the same as making it grow; distinguish saving, investing, and risk management."
+        },
+        "slim": {
+          "strength": "Slimmer nostril wings are interpreted as selective spending and lean resource management.",
+          "watchout": "Excessive restraint can leave too little preparation or underfund skills that matter over time."
+        },
+        "mid": {
+          "strength": "Balanced nostril wings symbolize moderation between earning, spending, and accumulation.",
+          "watchout": "Shape cannot reveal actual assets; habits, income, and financial decisions matter in real life."
+        }
+      },
+      "glabella": {
+        "wide": {
+          "strength": "A spacious brow center is traditionally treated as a symbol of seeing several opportunities.",
+          "watchout": "Too many options can divide capital and effort; define clear priorities."
+        },
+        "narrow": {
+          "strength": "A compact brow center suggests focused consideration and attention to a plan's details.",
+          "watchout": "Sticking to one option too firmly can delay adjustment when facts change."
+        },
+        "mid": {
+          "strength": "A balanced brow center symbolizes a middle ground between focus and a wider view.",
+          "watchout": "This proportion cannot establish money-management ability; real financial behavior matters."
+        }
+      }
+    },
+    "tinh": {
+      "slant": {
+        "up": {
+          "strength": "In relationship folklore, lifted eye corners symbolize direct expression and a noticeable presence.",
+          "watchout": "Strong expression may feel overpowering; listening and sharing the pace help keep a bond balanced."
+        },
+        "flat": {
+          "strength": "Level eye corners are traditionally associated with steadiness and consistency in close bonds.",
+          "watchout": "Keeping feelings private can make genuine needs difficult for a partner to understand."
+        },
+        "down": {
+          "strength": "Gently lowered eye corners symbolize softness and attentiveness to another person's feelings.",
+          "watchout": "Too much yielding can become one-sided; state your needs and boundaries clearly."
+        }
+      },
+      "lip": {
+        "full": {
+          "strength": "Fuller lips traditionally symbolize warmth and direct emotional expression.",
+          "watchout": "Giving generously does not guarantee equal return; maintain healthy boundaries."
+        },
+        "thin": {
+          "strength": "Slimmer lips are associated with restraint and measured emotional expression.",
+          "watchout": "A partner may not recognize your care if feelings are rarely expressed."
+        },
+        "mid": {
+          "strength": "Balanced lips symbolize moderation between expression and restraint.",
+          "watchout": "Lip shape cannot measure emotional depth; behavior is a more reliable guide."
+        }
+      }
+    },
+    "nghiep": {
+      "browShape": {
+        "arch": {
+          "strength": "For career symbolism, arched brows are associated with tact and the ability to smooth working relationships.",
+          "watchout": "Avoiding friction too often can leave important professional views unspoken."
+        },
+        "rise": {
+          "strength": "Rising brows symbolize initiative and willingness to take on demanding work.",
+          "watchout": "Drive needs collaboration; pressure can reduce a team's willingness to contribute."
+        },
+        "flat": {
+          "strength": "Flatter brows are associated with practicality, clear principles, and concrete plans.",
+          "watchout": "Relying too long on old processes can slow adaptation to new methods."
+        },
+        "down": {
+          "strength": "Gently descending brows suggest a composed, understated, harmony-seeking style.",
+          "watchout": "Show your skills and position when it matters; reserve should not become a disadvantage."
+        }
+      },
+      "thirds": {
+        "U": {
+          "strength": "A prominent upper third is associated with learning, planning, and preparing a career foundation.",
+          "watchout": "Turn plans into practical skills and visible work, not ideas alone."
+        },
+        "M": {
+          "strength": "A prominent middle third is traditionally linked with building capability, standing, and professional results.",
+          "watchout": "Do not let achievement crowd out collaboration, health, or life beyond work."
+        },
+        "L": {
+          "strength": "A prominent lower third symbolizes endurance and consolidating long-term results.",
+          "watchout": "Stability is useful, but skills must keep pace with a changing workplace."
+        },
+        "B": {
+          "strength": "Balanced facial thirds symbolize gradual development without overemphasis on one life stage.",
+          "watchout": "Balanced proportions do not guarantee success; ability and opportunity shape real outcomes."
+        }
+      }
+    },
+    "hau": {
+      "jaw": {
+        "square": {
+          "strength": "In later-life folklore, a squarer lower face symbolizes foundations, endurance, and long-term responsibility.",
+          "watchout": "Avoid becoming fixed in old routines; later life also calls for flexibility and accepting support."
+        },
+        "taper": {
+          "strength": "A tapered lower face is traditionally associated with sensitivity, detail, and adapting to circumstances.",
+          "watchout": "It cannot imply a weak or lonely old age; relationships, finances, and practical care matter."
+        },
+        "soft": {
+          "strength": "A softly rounded lower face symbolizes harmony and maintaining close connections.",
+          "watchout": "Keeping peace does not mean accepting every burden; maintain boundaries and personal plans."
+        }
+      },
+      "thirds": {
+        "L": {
+          "strength": "A prominent lower third symbolizes foundations, responsibility, and later-life accumulation.",
+          "watchout": "It cannot predict a prosperous old age; financial preparation and support networks matter more."
+        },
+        "B": {
+          "strength": "Balanced facial thirds symbolize a more even rhythm across life stages.",
+          "watchout": "Balanced proportions do not guarantee later-life outcomes; circumstances and preparation matter."
+        }
+      }
+    }
   }
 }
