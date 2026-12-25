@@ -195,6 +195,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
 
 <noscript>Thần Gương cần bật JavaScript.</noscript>
 <script src="./locales/i18n.js"></script>
+<script src="./ai/reading-intelligence.js"></script>
+<script src="./ai/config.js"></script>
+<script src="./ai/online-client.js"></script>
 
 <script>
 (function(){
@@ -1624,6 +1627,26 @@ async function ask(raw) {
   const med = median(buf);
   window.__gtSamples = buf.slice(-24);
   const reading = buildReading(classify(med), resolvedQuestion.topic || det.topic, todayStr(), med, nextSalt(), det, resolvedQuestion.question);
+  // Online LLM is the primary reading engine. Any failure preserves the proven local reading.
+  if (window.MIRRORA_ONLINE && typeof window.MIRRORA_ONLINE.generate === 'function') {
+    const onlineResult = await window.MIRRORA_ONLINE.generate({
+      question: resolvedQuestion.question,
+      locale: i18n && i18n.getLocale ? i18n.getLocale() : 'vi',
+      featureId: resolvedQuestion.featureId || null,
+      topic: resolvedQuestion.topic || det.topic,
+      featureName: reading.name || resolvedQuestion.featurePhrase || '',
+      evidence: (reading.paras || []).filter(p => p.cls !== 'note').map(p => p.text)
+    });
+    if (onlineResult && onlineResult.answer) {
+      const onlineParas = onlineResult.answer.split(/\n{2,}/).map(text => text.trim()).filter(Boolean);
+      if (onlineParas.length) {
+        reading.paras = onlineParas.slice(0, 2).map(text => ({ text, cls: 'trait' }));
+        reading.speech = reading.paras.map(p => p.text).join(' ');
+        reading.cardText = reading.speech.slice(0, 330);
+        reading.onlineGenerated = true;
+      }
+    }
+  }
   lastQuestionContext = {
     featureId: resolvedQuestion.featureId,
     featurePhrase: resolvedQuestion.featurePhrase,
