@@ -65,6 +65,7 @@
   if(!review.ok){
    answer=await request({
     ...data,
+    intent:analysis.intent,
     question:String(data.question||"")+"\nPlease revise the reading to fix these issues: "+review.issues.join(", ")+". Return only the corrected reading.",
     evidence
    });
