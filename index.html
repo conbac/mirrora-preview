@@ -885,8 +885,11 @@ function buildFeatureReading(L, feature, f, confidence, topic, question = '') {
     : 'Ngươi hỏi về ' + feature.title + '. Ta đã quan sát được: ' + observations + '.';
   const intent = detectQuestionIntent(question);
   const depth = activeReadingContent?.traitDepth || {};
-  const strengths = readings.map(r => depth[r.key]?.[L[r.key]]?.strength).filter(Boolean).join(' ');
-  const watchouts = readings.map(r => depth[r.key]?.[L[r.key]]?.watchout).filter(Boolean).join(' ');
+  const topicDepth = activeReadingContent?.traitDepthByTopic?.[topic] || {};
+  const profileFor = r => topicDepth[r.key]?.[L[r.key]]
+    || (r.key === 'shape' ? activeReadingContent?.shapeDepth?.[L.shape] : depth[r.key]?.[L[r.key]]);
+  const strengths = readings.map(r => profileFor(r)?.strength).filter(Boolean).join(' ');
+  const watchouts = readings.map(r => profileFor(r)?.watchout).filter(Boolean).join(' ');
   const intentTemplate = activeReadingContent?.phrases?.featureIntentTemplates?.[intent];
   const topicTemplate = activeReadingContent?.phrases?.featureTopics?.[topic]
     || activeReadingContent?.phrases?.featureTopics?.chung
