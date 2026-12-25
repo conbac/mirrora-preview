@@ -8,10 +8,10 @@ function makeSandbox({answer='Mũi của ngươi theo nhân tướng học dân 
  const calls=[];
  const store=new Map();
  const sandbox={
-  window:{MIRRORA_CONFIG:{aiGatewayUrl:'https://gateway.example.workers.dev'},i18n:{getLocale:()=> 'vi'},confirm:()=>consent},
+  window:{MIRRORA_CONFIG:{aiGatewayUrl:'https://mirrora-ai-gateway.nhactui2017.workers.dev'},i18n:{getLocale:()=> 'vi'},confirm:()=>consent},
   sessionStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v)},
   AbortController, setTimeout, clearTimeout,
-  fetch:async(url,options)=>{calls.push({url,body:JSON.parse(options.body)});return {ok:status>=200&&status<300,status,json:async()=>({answer})};}
+  fetch:async(url,options)=>{calls.push({url,body:JSON.parse(options.body)});return {ok:status>=200&&status<300,status,json:async()=>({ok:status>=200&&status<300,answer})};}
  };
  runInNewContext(aiSource,sandbox);
  runInNewContext(clientSource,sandbox);
@@ -21,11 +21,14 @@ const input={question:'Mũi của ta tốt hay xấu về tài lộc?',locale:'v
 {
  const {sandbox,calls}=makeSandbox();
  const result=await sandbox.window.MIRRORA_ONLINE.generate(input);
- assert.equal(result.provider,'online');
+ assert.equal(result.provider,'Groq');
  assert.match(result.answer,/Mũi/);
  assert.equal(calls.length,1);
- assert.ok(calls[0].body.prompt.includes(input.question));
- assert.ok(calls[0].body.prompt.includes('Sống mũi thẳng'));
+ assert.equal(calls[0].url,'https://mirrora-ai-gateway.nhactui2017.workers.dev/v1/interpret');
+ assert.equal(calls[0].body.question,input.question);
+ assert.equal(calls[0].body.facePart,'Mũi');
+ assert.ok(calls[0].body.observation.includes('Sống mũi thẳng'));
+ assert.equal(calls[0].body.language,'vi');
 }
 {
  const {sandbox,calls}=makeSandbox({consent:false});
@@ -45,4 +48,4 @@ const input={question:'Mũi của ta tốt hay xấu về tài lộc?',locale:'v
  assert.equal(result,null);
  assert.equal(calls.length,1);
 }
-console.log('Passed online AI success, consent denial, local safety routing, and gateway failure fallback.');
+console.log('Passed Groq Gateway integration, consent denial, local safety routing, and gateway failure fallback.');
