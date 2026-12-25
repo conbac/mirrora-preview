@@ -26,7 +26,7 @@
     body:JSON.stringify({
      question:String(input.question||"").slice(0,320),
      facePart:String(input.featureName||input.featureId||"toàn bộ khuôn mặt").slice(0,100),
-     observation:(Array.isArray(input.evidence)?input.evidence:[]).slice(0,5).join("\\n").slice(0,1400),
+     observation:(Array.isArray(input.evidence)?input.evidence:[]).slice(0,5).join("\n").slice(0,1400),
      language:input.locale==="en"?"en":"vi"
     }),
     signal:controller.signal,
@@ -53,7 +53,7 @@
   if(!review.ok){
    answer=await request({
     ...data,
-    question:String(data.question||"")+"\\nPlease revise the reading to fix these issues: "+review.issues.join(", ")+". Return only the corrected reading.",
+    question:String(data.question||"")+"\nPlease revise the reading to fix these issues: "+review.issues.join(", ")+". Return only the corrected reading.",
     evidence
    });
    if(!answer)return null;
