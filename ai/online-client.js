@@ -20,13 +20,25 @@
   if(!endpoint)return null;
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),18000);
   try{
+   const evidence=Array.isArray(input.evidence)?input.evidence.slice(0,5):[];
+   const observation=evidence.map((item,index)=>{
+    if(typeof item==="string")return "LOCAL READING CONTEXT "+(index+1)+": "+item;
+    if(!item||typeof item!=="object")return "";
+    const confidence=Number.isFinite(item.confidence)?Math.round(item.confidence*100)+"%":"not supplied";
+    return [
+     "OBSERVED FEATURE "+(index+1)+" ("+(item.key||"unspecified")+")",
+     "Camera/landmark observation: "+String(item.observation||"not supplied"),
+     "Traditional interpretation-bank entry (cultural belief, not a measured fact): "+String(item.traditionalInterpretation||"not supplied"),
+     "Measurement stability: "+confidence
+    ].join("\n");
+   }).filter(Boolean).join("\n\n");
    const response=await fetch(endpoint+"/v1/interpret",{
     method:"POST",
     headers:{"content-type":"application/json"},
     body:JSON.stringify({
-     question:String(input.question||"").slice(0,320),
+     question:String(input.question||"").slice(0,320)+"\nAnswer intent: "+String(input.intent||"direct answer")+". Answer only this question.",
      facePart:String(input.featureName||input.featureId||"toàn bộ khuôn mặt").slice(0,100),
-     observation:(Array.isArray(input.evidence)?input.evidence:[]).slice(0,5).join("\n").slice(0,1400),
+     observation:(observation+"\n\nBOUNDARIES: Distinguish measured geometry from traditional symbolism. Do not invent facial details, measurements, Five-Element assignments, personality traits, or predictions. If the bank does not support a claim, omit it.").slice(0,1400),
      language:input.locale==="en"?"en":"vi"
     }),
     signal:controller.signal,
@@ -49,7 +61,7 @@
   const evidence=Array.isArray(data.evidence)?data.evidence.slice(0,5):[];
   let answer=await request({...data,evidence});
   if(!answer)return null;
-  let review=ai.reviewAnswer({answer,featureName:data.featureName,analysis});
+  let review=ai.reviewAnswer({answer,featureName:data.featureName,analysis,intent:analysis.intent,evidence});
   if(!review.ok){
    answer=await request({
     ...data,
@@ -57,7 +69,7 @@
     evidence
    });
    if(!answer)return null;
-   review=ai.reviewAnswer({answer,featureName:data.featureName,analysis});
+   review=ai.reviewAnswer({answer,featureName:data.featureName,analysis,intent:analysis.intent,evidence});
   }
   return review.ok?{answer,provider:"Groq"}:null;
  }
