@@ -907,7 +907,23 @@ function buildFeatureReading(L, feature, f, confidence, topic, question = '') {
     {text:topicText,cls:'close',focus:readings[0].focus || 'face'}
   ];
   if (combinationText) paras.push({text:combinationText,cls:'close',focus:'face'});
-  return {paras,topic,name:feature.title,closing:topicText,cardText:paras.map(p=>p.text).join(' ').slice(0,330),speech:paras.map(p=>p.text).join(' '),focused:true,aiEvidence:readings.map(item=>({key:item.key,observation:item.observation,traditionalInterpretation:item.meaning,confidence:confidence[item.key] ?? 0}))};
+  return {
+    paras,topic,name:feature.title,closing:topicText,
+    cardText:paras.map(p=>p.text).join(' ').slice(0,330),
+    speech:paras.map(p=>p.text).join(' '),focused:true,
+    // Give AI the complete per-feature evidence, including only banked topic-specific depth.
+    aiEvidence:readings.map(item=>{
+      const depthProfile=profileFor(item)||{};
+      return {
+        key:item.key,featureId:feature.id,topic,
+        observation:item.observation,
+        traditionalInterpretation:item.meaning,
+        strength:depthProfile.strength||'',
+        watchout:depthProfile.watchout||'',
+        confidence:confidence[item.key]??0
+      };
+    })
+  };
 }
 function buildReading(L, topic, dateStr, f, salt, profile = {}, question = '') {
   const confidence = confidenceFor(L, window.__gtSamples || []);
@@ -1059,6 +1075,8 @@ function buildReading(L, topic, dateStr, f, salt, profile = {}, question = '') {
   if (combinationText) paras.push({ text: combinationText, cls: 'close', focus: 'face' });
 
   const speech = paras.map(p => p.text).join(' ');
+  const topicDepth = bank.traitDepthByTopic?.[readingTopic] || {};
+  const generalDepth = bank.traitDepth || {};
   return {
     paras,
     topic: readingTopic,
@@ -1067,12 +1085,20 @@ function buildReading(L, topic, dateStr, f, salt, profile = {}, question = '') {
     cardText: speech.slice(0, 330),
     speech,
     // Structured evidence is supplied to the online model; local prose remains fallback only.
-    aiEvidence: readings.map(item => ({
-      key: item.key,
-      observation: item.observation,
-      traditionalInterpretation: item.meaning,
-      confidence: confidence[item.key] ?? 0
-    }))
+    aiEvidence: readings.map(item => {
+      const depthProfile = topicDepth[item.key]?.[L[item.key]]
+        || generalDepth[item.key]?.[L[item.key]]
+        || {};
+      return {
+        key: item.key,
+        topic: readingTopic,
+        observation: item.observation,
+        traditionalInterpretation: item.meaning,
+        strength: depthProfile.strength || '',
+        watchout: depthProfile.watchout || '',
+        confidence: confidence[item.key] ?? 0
+      };
+    })
   };
 }
 
