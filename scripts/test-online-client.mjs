@@ -4,7 +4,7 @@ import { runInNewContext } from 'node:vm';
 
 const aiSource=readFileSync(new URL('../ai/reading-intelligence.js',import.meta.url),'utf8');
 const clientSource=readFileSync(new URL('../ai/online-client.js',import.meta.url),'utf8');
-function makeSandbox({answer='Mũi của ngươi theo nhân tướng học dân gian tượng trưng cho khả năng tích lũy.',status=200,consent=true}={}){
+function makeSandbox({answer='Mũi của ngươi theo nhân tướng học dân gian tượng trưng cho cách tạo lập và giữ nguồn lực. Mặt thuận là biết coi trọng tích lũy; điểm hạn chế là cần tránh quá thận trọng trước cơ hội phù hợp.',status=200,consent=true}={}){
  const calls=[];
  const store=new Map();
  const sandbox={
