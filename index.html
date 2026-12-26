@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <title>Thần Gương</title>
 <style>
-#brandSplash{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;z-index:99999;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#140c2b;opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
+#brandSplash{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;z-index:99999;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#140c2b;opacity:1;visibility:visible;transition:opacity 1.35s cubic-bezier(.22,1,.36,1),visibility 1.35s ease}
 #brandSplash img{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center center}#brandSplash .preview-mirror{width:min(62vw,340px);aspect-ratio:1;border:8px double #d8b35f;border-radius:50%;display:grid;place-items:center;color:#f0cf7a;font-size:clamp(90px,24vw,180px);text-shadow:0 0 30px #e2b75d;box-shadow:0 0 70px #b8862b,inset 0 0 50px #b8862b;background:radial-gradient(circle,#49316c 0%,#21123d 58%,#10091f 100%)}
 #brandSplash.hide{opacity:0;visibility:hidden;pointer-events:none}
 :root{--gold:#f0cf7a;--gold2:#b8862b;--ink:#f6efe0;--muted:#b9acd6}
@@ -299,20 +299,40 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--focus-ring);out
 <script src="./locales/i18n.js"></script>
 <script src="./ai/reading-intelligence.js"></script>
 <script src="./ai/config.js"></script>
-<script src="./ai/online-client.js"></script>
+<script src="./ai/online-client.j(function(){
+  const splash = document.getElementById('brandSplash');
+  const image = splash && splash.querySelector('img');
+  if (!splash) return;
 
-<script>
-(function(){
-  const splash=document.getElementById('brandSplash');
-  const hide=()=>{ if(splash) splash.classList.add('hide'); };
-  // Sau splash logo Android, giữ ảnh gương đồng toàn màn hình rồi mới vào giao diện.
-  let dismissed=false;
-  const dismiss=()=>{if(dismissed)return;dismissed=true;hide();};
-  // Giữ hình gương đồng đủ lâu để tạo cảm giác mở màn trang trọng.
-  // Thời gian tính từ khi trang đã tải xong; lớp phủ tự mờ dần sau 4,8 giây.
-  window.addEventListener('load',()=>setTimeout(dismiss,4800),{once:true});
-  // Dự phòng trên máy tải chậm; vẫn bảo đảm ứng dụng không bị che vô hạn.
-  setTimeout(dismiss,8000);
+  let dismissed = false;
+  let holdTimer = 0;
+  const dismiss = () => {
+    if (dismissed) return;
+    dismissed = true;
+    splash.classList.add('hide');
+  };
+
+  // Chỉ bắt đầu thời gian giữ ảnh sau khi ảnh thực sự tải xong và được giải mã.
+  const beginDisplay = async () => {
+    if (dismissed || splash.dataset.ready === 'true') return;
+    splash.dataset.ready = 'true';
+    if (image && image.decode) {
+      try { await image.decode(); } catch (_) { /* ảnh vẫn có thể hiển thị bằng sự kiện load */ }
+    }
+    if (dismissed) return;
+    // Giữ ảnh trọn 3,6 giây, sau đó mờ dần trong 1,35 giây.
+    holdTimer = window.setTimeout(dismiss, 3600);
+  };
+
+  if (!image || image.complete) {
+    beginDisplay();
+  } else {
+    image.addEventListener('load', beginDisplay, { once: true });
+    image.addEventListener('error', beginDisplay, { once: true });
+  }
+
+  // Dự phòng cho mạng chậm hoặc trình duyệt không phát sự kiện ảnh.
+  window.setTimeout(dismiss, 12000);
 })();
 </script>
 <script type="module">
