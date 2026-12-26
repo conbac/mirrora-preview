@@ -17,9 +17,9 @@
   };
 
   const INTENTS = [
-    { id: 'pros_cons', words: ['tot xau', 'tot hay xau', 'hay do', 'uu diem', 'nhuoc diem', 'mat tot', 'mat xau', 'loi hai', 'duoc mat', 'pros and cons', 'strengths and weaknesses', 'good or bad', 'advantages and disadvantages'] },
-    { id: 'positive', words: ['co tot khong', 'tot khong', 'co loi khong', 'mat tot', 'thuan loi', 'favorable', 'is it good', 'is this positive', 'beneficial'] },
-    { id: 'negative', words: ['co xau khong', 'xau khong', 'xau ve', 'xau cho', 'bat loi', 'can than dieu gi', 'diem yeu', 'unfavorable', 'is it bad', 'bad sign', 'negative sign', 'drawback'] },
+    { id: 'pros_cons', words: ['tot xau', 'tot hay xau', 'hay do', 'uu diem', 'nhuoc diem', 'loi hai', 'duoc mat', 'pros and cons', 'strengths and weaknesses', 'good or bad', 'advantages and disadvantages'] },
+    { id: 'positive', words: ['co tot khong', 'tot khong', 'tot ve', 'tot cho', 'co loi khong', 'mat tot', 'thuan loi', 'favorable', 'is it good', 'is this positive', 'good for', 'beneficial'] },
+    { id: 'negative', words: ['co xau khong', 'xau khong', 'xau ve', 'xau cho', 'xau ve', 'xau cho', 'bat loi', 'can than dieu gi', 'diem yeu', 'unfavorable', 'is it bad', 'bad sign', 'negative sign', 'drawback'] },
     { id: 'detail', words: ['noi ro hon', 'phan tich sau', 'noi sau hon', 'chi tiet hon', 'giai thich them', 'explain further', 'in more detail', 'go deeper'] },
     { id: 'future', words: ['van menh', 'so menh', 'tuong lai', 'hau van', 've sau', 'bao gio', 'khi nao', 'destiny', 'future', 'later life', 'when will'] },
     { id: 'meaning', words: ['noi len dieu gi', 'y nghia', 'tuong trung', 'theo nhan tuong', 'what does', 'what do', 'what does it mean', 'symbolize', 'traditional face reading'] },
