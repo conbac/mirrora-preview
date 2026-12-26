@@ -9,7 +9,7 @@ const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
   .filter(Boolean);
 assert.ok(scripts.length > 0, 'The page must contain inline application scripts.');
 for (const [index, source] of scripts.entries()) {
-  new vm.Script(`(async function(){\\n${source}\\n})`, { filename: `index-inline-${index}.js` });
+  new vm.Script(`(async function(){\n${source}\n})`, { filename: `index-inline-${index}.js` });
 }
 
 assert.match(html, /function cancelSpeech\(\)[\s\S]*?speechSynthesis\.cancel\(\)/,
