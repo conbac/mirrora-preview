@@ -92,19 +92,22 @@
     nose: ['nose', 'noseW', 'noseL'],
     noseWing: ['noseW'],
     noseLength: ['noseL'],
+    noseBridge: ['noseL'],
     eye: ['slant', 'open', 'spacing'],
     eyeOpen: ['open'],
     eyeSpacing: ['spacing'],
     eyeTail: ['slant'],
+    brow: ['browGap', 'browShape', 'browLen'],
     eyebrow: ['browGap', 'browShape', 'browLen', 'glabella'],
     eyebrows: ['browGap', 'browShape', 'browLen', 'glabella'],
-    forehead: ['thirds', 'glabella', 'browGap'],
+    forehead: ['thirds'],
     glabella: ['glabella'],
     lips: ['mouthW', 'lip', 'smile'],
     mouth: ['mouthW', 'lip', 'smile'],
     faceShape: ['shape', 'jaw', 'thirds'],
     jaw: ['jaw', 'shape'],
-    chin: ['jaw']
+    chin: ['jaw'],
+    chinJaw: ['jaw']
   };
 
   function buildReadingPlan(input) {
