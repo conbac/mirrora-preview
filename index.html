@@ -257,8 +257,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--focus-ring);out
     <b data-i18n="mirror.title">🪞 Thần Gương</b>
     <div style="display:flex;gap:6px">
       <button class="icon" id="spotToggle" title="Bật/tắt hiệu ứng soi khuôn mặt" aria-label="Bật/tắt hiệu ứng soi" data-i18n-title="mirror.spotlight" data-i18n-aria-label="mirror.spotlight" aria-pressed="false">🔦</button>
-      <button class="icon" id="geometryToggle" aria-pressed="false" title="Bật/tắt bản đồ hình học" data-i18n-title="mirror.geometry">📐</button>
-      <button class="icon" id="sound" aria-pressed="false" title="Bật/tắt giọng gương" data-i18n-title="mirror.sound">🔇</button>
+      <button class="icon" id="geometryToggle" aria-pressed="false" title="Bật/tắt bản đồ hình học" data-i18n-aria-label="mirror.geometry" data-i18n-title="mirror.geometry">📐</button>
+      <button class="icon" id="sound" aria-pressed="false" title="Bật/tắt giọng gương" data-i18n-aria-label="mirror.sound" data-i18n-title="mirror.sound">🔇</button>
     </div>
   </div>
   <div class="mirror" id="mirror">
@@ -268,7 +268,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--focus-ring);out
     </div>
   </div>
   <div id="hint" role="status" aria-live="polite" aria-atomic="true"></div>
-  <div class="bubble" id="bubble" role="region" aria-label="Mirror reading"><div id="speech" aria-live="polite" aria-atomic="false"></div></div>
+  <div class="bubble" id="bubble" role="region" aria-label="Mirror reading" data-i18n-aria-label="mirror.readingRegion"><div id="speech" aria-live="polite" aria-atomic="false"></div></div>
   <button class="ghost" id="retry" style="max-width:460px;width:100%" data-i18n="actions.retry">Thử lại</button>
   <div id="actions">
     <button class="ghost" id="replayBtn" data-i18n="actions.replay">🔊 Nghe lại</button>
@@ -1426,6 +1426,9 @@ window.addEventListener('mirrora:localechange', () => {
 $('#sound').onclick = () => {
   soundOn = !soundOn;
   $('#sound').textContent = soundOn ? '🔊' : '🔇';
+  $('#sound').setAttribute('aria-pressed', String(soundOn));
+  $('#sound').setAttribute('aria-label', tr(soundOn ? 'mirror.soundOn' : 'mirror.soundOff', soundOn ? 'Turn mirror voice off' : 'Turn mirror voice on'));
+  $('#sound').title = tr(soundOn ? 'mirror.soundOn' : 'mirror.soundOff', soundOn ? 'Turn mirror voice off' : 'Turn mirror voice on');
   if (!soundOn) cancelSpeech();
   else if (soundOn && lastSpokenText) speak(lastSpokenText);
 };
@@ -2071,7 +2074,8 @@ spotBtn.onclick = () => {
   manualSpotOn = !manualSpotOn;
   spotBtn.classList.toggle('active', manualSpotOn);
   spotBtn.setAttribute('aria-pressed', String(manualSpotOn));
-  spotBtn.title = manualSpotOn ? 'Tắt hiệu ứng soi khuôn mặt' : 'Bật hiệu ứng soi khuôn mặt';
+  spotBtn.title = tr(manualSpotOn ? 'mirror.spotlightOff' : 'mirror.spotlight', manualSpotOn ? 'Turn facial spotlight off' : 'Turn facial spotlight on');
+  spotBtn.setAttribute('aria-label', spotBtn.title);
   setSpot(manualSpotOn ? 'scan' : 'off');
 };
 const geometryBtn = $('#geometryToggle');
@@ -2079,7 +2083,8 @@ geometryBtn.onclick = () => {
   geometryMapOn = !geometryMapOn;
   geometryBtn.classList.toggle('active', geometryMapOn);
   geometryBtn.setAttribute('aria-pressed', String(geometryMapOn));
-  geometryBtn.title = geometryMapOn ? 'Tắt bản đồ hình học' : 'Bật bản đồ hình học';
+  geometryBtn.title = tr(geometryMapOn ? 'mirror.geometryOff' : 'mirror.geometry', geometryMapOn ? 'Turn geometry overlay off' : 'Turn geometry overlay on');
+  geometryBtn.setAttribute('aria-label', geometryBtn.title);
 };
 const REGION = { // Mỗi vùng có bộ landmark riêng.
   eyes:    { pts: [33, 133, 159, 145, 153, 154, 155, 263, 362, 386, 374, 380, 381, 382], padX: .035, padY: .045, minX: .12, minY: .065, label: 'đôi mắt' },
