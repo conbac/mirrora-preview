@@ -17,7 +17,7 @@ function makeSandbox({answer='Mũi của ngươi theo nhân tướng học dân 
  runInNewContext(clientSource,sandbox);
  return {sandbox,calls};
 }
-const input={question:'Mũi của ta tốt hay xấu về tài lộc?',locale:'vi',featureId:'nose',topic:'tai',featureName:'Mũi',evidence:[{key:'nose',observation:'Sống mũi thẳng theo quan sát hiện có.',confidence:0.92}]};
+const input={question:'Mũi của ta tốt hay xấu về tài lộc?',locale:'vi',featureId:'nose',topic:'tai',featureName:'Mũi',evidence:[{key:'nose',observation:'Sống mũi thẳng theo quan sát hiện có.',traditionalInterpretation:'Trong lối luận dân gian, sống mũi thẳng gợi sự ngay thẳng.',strength:'Biểu tượng của sự rõ ràng.',watchout:'Tránh quá cứng nhắc.',confidence:0.92}]};
 {
  const {sandbox,calls}=makeSandbox();
  const result=await sandbox.window.MIRRORA_ONLINE.generate(input);
@@ -30,6 +30,8 @@ const input={question:'Mũi của ta tốt hay xấu về tài lộc?',locale:'v
  assert.ok(calls[0].body.question.includes('Response contract:'), 'The gateway must receive the structured reading contract.');
  assert.equal(calls[0].body.facePart,'Mũi');
  assert.ok(calls[0].body.observation.includes('Sống mũi thẳng'));
+ assert.ok(calls[0].body.observation.includes('Traditional strength reference: Biểu tượng của sự rõ ràng.'));
+ assert.ok(calls[0].body.observation.includes('Traditional caution reference: Tránh quá cứng nhắc.'));
  assert.ok(calls[0].body.observation.includes('BOUNDARIES'));
  assert.equal(calls[0].body.language,'vi');
 }
