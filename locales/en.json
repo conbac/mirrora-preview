@@ -83,5 +83,7 @@
   "camera.noFace": "I cannot see your face clearly yet.",
   "camera.faceNotCentered": "Keep your face straight and fully within the frame.",
   "voice.recognitionError": "🎤 Speech recognition is unavailable or could not understand the audio. You can type your question instead.",
-  "voice.stopListening": "Stop listening"
+  "voice.stopListening": "Stop listening",
+  "app.splashSubtitle": "THE MYSTIC MIRROR",
+  "app.splashLoading": "THE MIRROR IS AWAKENING"
 }
