@@ -61,7 +61,7 @@ const input={question:'Mũi của ta tốt hay xấu về tài lộc?',locale:'v
  ]};
  const result=await sandbox.window.MIRRORA_ONLINE.generate(structured);
  assert.ok(result && result.answer.includes('Ưu điểm') && result.answer.includes('Nhược điểm'));
- assert.ok(calls[0].body.observation.includes('Camera/landmark observation: Tỷ lệ hình học'));
+ assert.ok(calls[0].body.observation.includes('Camera-derived geometric observation: Tỷ lệ hình học'));
  assert.ok(calls[0].body.observation.includes('Traditional interpretation-bank entry'));
  assert.ok(calls[0].body.observation.includes('Measurement stability: 94%'));
  assert.ok(calls[0].body.question.includes('pros_cons'));
