@@ -121,6 +121,106 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
 .lang-switch{display:flex;align-items:center;gap:4px;padding:3px;border:1px solid rgba(240,207,122,.28);border-radius:999px;background:rgba(8,5,25,.55)}
 .lang-switch button{border:0;border-radius:999px;padding:5px 9px;background:transparent;color:var(--muted);font:600 12px/1.2 Arial,sans-serif}
 .lang-switch button.active{background:linear-gradient(145deg,#fbe9a8,#d9a73e);color:#2a1a05}
+
+/* ---------- Phase 4: polished visual system and responsive experience ---------- */
+:root{
+  color-scheme:dark;
+  --surface:rgba(18,13,43,.78);
+  --surface-line:rgba(240,207,122,.22);
+  --focus-ring:rgba(240,207,122,.55);
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.22;
+  background-image:radial-gradient(circle at 12% 18%,rgba(255,236,180,.8) 0 1px,transparent 1.8px),
+    radial-gradient(circle at 82% 26%,rgba(178,157,255,.8) 0 1px,transparent 1.8px),
+    radial-gradient(circle at 66% 78%,rgba(255,236,180,.6) 0 1px,transparent 1.8px);
+  background-size:173px 191px,229px 211px,197px 233px;
+}
+.screen{position:relative;z-index:1}
+#brandSplash{
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(93,62,145,.62),transparent 42%),
+    radial-gradient(ellipse at 50% 100%,rgba(44,25,82,.8),transparent 58%),
+    linear-gradient(155deg,#09091f 0%,#17102f 54%,#08091d 100%);
+}
+#brandSplash::before,#brandSplash::after{
+  content:"";position:absolute;left:50%;top:42%;border:1px solid rgba(240,207,122,.18);
+  border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;
+}
+#brandSplash::before{width:min(78vw,440px);aspect-ratio:1;box-shadow:0 0 80px rgba(179,133,64,.09),inset 0 0 50px rgba(179,133,64,.06)}
+#brandSplash::after{width:min(66vw,370px);aspect-ratio:1;border-style:dashed;opacity:.55}
+.splash-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:13px;text-align:center;padding:24px}
+.splash-emblem{
+  width:clamp(112px,30vw,158px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
+  border:2px solid #d7b363;outline:1px solid rgba(240,207,122,.3);outline-offset:8px;
+  background:radial-gradient(circle at 42% 34%,#60477e 0%,#2a1b4c 56%,#100b24 100%);
+  box-shadow:0 0 38px rgba(240,207,122,.24),inset 0 0 26px rgba(240,207,122,.12);
+}
+.splash-emblem span{font-size:clamp(58px,17vw,88px);filter:drop-shadow(0 0 15px rgba(240,207,122,.45))}
+.splash-wordmark{margin-top:14px;color:#f4d98f;font:600 clamp(28px,8vw,40px)/1.1 Georgia,serif;letter-spacing:.22em;text-indent:.22em;text-shadow:0 0 24px rgba(240,207,122,.25)}
+.splash-subtitle{color:#c7b8e0;font:500 11px/1.4 Arial,sans-serif;letter-spacing:.24em;text-indent:.24em}
+.splash-divider{width:150px;height:1px;background:linear-gradient(90deg,transparent,rgba(240,207,122,.75),transparent);margin:8px 0}
+.splash-divider i{display:block;width:5px;height:5px;margin:-2px auto 0;transform:rotate(45deg);background:#f0cf7a;box-shadow:0 0 10px #f0cf7a}
+.splash-loading{color:#9d8dbb;font:10px/1.4 Arial,sans-serif;letter-spacing:.2em;text-indent:.2em;animation:splashBreath 2.2s ease-in-out infinite}
+@keyframes splashBreath{50%{opacity:.45}}
+#intro{gap:12px}
+#intro .logo{
+  width:112px;height:112px;display:grid;place-items:center;border:1px solid rgba(240,207,122,.55);
+  border-radius:50%;font-size:62px;background:radial-gradient(circle at 40% 32%,rgba(101,75,142,.8),rgba(18,12,42,.95) 72%);
+  box-shadow:0 0 0 7px rgba(240,207,122,.045),0 0 36px rgba(240,207,122,.18),inset 0 0 22px rgba(240,207,122,.12);
+}
+#intro h1{font-size:clamp(36px,10vw,48px);letter-spacing:.08em}
+#intro .sub{max-width:360px;font-size:16px}
+#intro .fine{max-width:350px;margin-top:8px}
+.big{position:relative;overflow:hidden;min-width:190px;transition:transform .18s ease,box-shadow .18s ease}
+.big::after{content:"";position:absolute;inset:0;transform:translateX(-120%);background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.32),transparent 65%);transition:transform .65s ease}
+.big:hover::after{transform:translateX(120%)}
+.big:hover{box-shadow:0 8px 34px rgba(240,207,122,.48)}
+.top{padding:2px 1px 4px}
+.top b{font-size:17px;letter-spacing:.08em;text-shadow:0 0 16px rgba(240,207,122,.24)}
+.icon,.chip,.ghost,.lang-switch button{transition:background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.icon{background:rgba(13,9,32,.58);border-color:var(--surface-line);backdrop-filter:blur(8px)}
+.icon:hover,.ghost:hover,.chip:hover{border-color:rgba(240,207,122,.72);background:rgba(240,207,122,.15)}
+.icon:active,.chip:active,.ghost:active{transform:scale(.97)}
+.mirror{
+  border:1px solid rgba(255,239,190,.7);
+  box-shadow:0 0 0 4px rgba(240,207,122,.07),0 0 42px rgba(240,207,122,.27),0 0 110px rgba(120,80,220,.32),inset 0 0 14px rgba(0,0,0,.62);
+}
+.glass{background:radial-gradient(circle at 50% 38%,#4a347c,#0b0a1a 72%)}
+.bubble{
+  background:linear-gradient(145deg,rgba(35,25,67,.86),rgba(12,10,31,.88));
+  border-color:rgba(240,207,122,.24);box-shadow:inset 0 1px rgba(255,255,255,.045),0 8px 28px rgba(0,0,0,.12);
+  backdrop-filter:blur(10px);overscroll-behavior:contain;
+}
+.chip{border-color:rgba(240,207,122,.27);background:rgba(17,12,39,.62)}
+.row input{background:rgba(9,7,25,.82);border-color:rgba(240,207,122,.32);box-shadow:inset 0 1px 5px rgba(0,0,0,.2)}
+.row input::placeholder{color:#a99bbf;opacity:1}
+.row input:focus{box-shadow:0 0 0 3px rgba(240,207,122,.1)}
+.row .go{box-shadow:0 4px 18px rgba(217,167,62,.22)}
+.lang-switch{border-color:rgba(240,207,122,.22);background:rgba(8,5,25,.72)}
+.lang-switch button{min-width:34px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--focus-ring);outline-offset:3px}
+#hint{padding:1px 8px;color:#d4c8ec}
+#mic.on{box-shadow:0 0 0 4px rgba(192,57,43,.16),0 0 22px rgba(192,57,43,.32)}
+@media(min-width:700px){
+  #intro{gap:16px}
+  #main{width:min(100%,560px);margin-inline:auto}
+  .mirror{width:min(300px,32vh)}
+  .bubble{font-size:16px}
+}
+@media(max-height:650px){
+  #intro{gap:7px}
+  #intro .logo{width:76px;height:76px;font-size:44px}
+  #intro .fine{font-size:11px;line-height:1.35}
+  #intro .big{padding:11px 28px}
+}
+@media(hover:none){
+  .big::after{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
 </style>
 <meta name="description" content="Thần Gương: soi khuôn mặt, hỏi theo từng bộ phận và nhận lời luận giải nhân tướng học mang tính giải trí." data-i18n-content="app.metaDescription">
 <meta property="og:type" content="website">
@@ -129,7 +229,15 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
 <meta property="og:url" content="https://conbac.github.io/guong-than/">
 </head>
 <body>
-<div id="brandSplash" aria-hidden="true"><div class="preview-mirror">◉</div></div>
+<div id="brandSplash" aria-hidden="true">
+  <div class="splash-content">
+    <div class="splash-emblem"><span>🪞</span></div>
+    <div class="splash-wordmark" data-i18n="app.name">MIRRORA</div>
+    <div class="splash-subtitle" data-i18n="app.splashSubtitle">THE MYSTIC MIRROR</div>
+    <div class="splash-divider"><i></i></div>
+    <div class="splash-loading" data-i18n="app.splashLoading">THE MIRROR IS AWAKENING</div>
+  </div>
+</div>
 <pre id="dbg"></pre>
 
 <!-- ============ MÀN GIỚI THIỆU ============ -->
@@ -149,8 +257,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
     <b data-i18n="mirror.title">🪞 Thần Gương</b>
     <div style="display:flex;gap:6px">
       <button class="icon" id="spotToggle" title="Bật/tắt hiệu ứng soi khuôn mặt" aria-label="Bật/tắt hiệu ứng soi" data-i18n-title="mirror.spotlight" data-i18n-aria-label="mirror.spotlight" aria-pressed="false">🔦</button>
-      <button class="icon" id="geometryToggle" title="Bật/tắt bản đồ hình học" data-i18n-title="mirror.geometry">📐</button>
-      <button class="icon" id="sound" title="Bật/tắt giọng gương" data-i18n-title="mirror.sound">🔇</button>
+      <button class="icon" id="geometryToggle" aria-pressed="false" title="Bật/tắt bản đồ hình học" data-i18n-title="mirror.geometry">📐</button>
+      <button class="icon" id="sound" aria-pressed="false" title="Bật/tắt giọng gương" data-i18n-title="mirror.sound">🔇</button>
     </div>
   </div>
   <div class="mirror" id="mirror">
@@ -159,8 +267,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
       <canvas id="sparkles"></canvas>
     </div>
   </div>
-  <div id="hint"></div>
-  <div class="bubble" id="bubble"><div id="speech"></div></div>
+  <div id="hint" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div class="bubble" id="bubble" role="region" aria-label="Mirror reading"><div id="speech" aria-live="polite" aria-atomic="false"></div></div>
   <button class="ghost" id="retry" style="max-width:460px;width:100%" data-i18n="actions.retry">Thử lại</button>
   <div id="actions">
     <button class="ghost" id="replayBtn" data-i18n="actions.replay">🔊 Nghe lại</button>
