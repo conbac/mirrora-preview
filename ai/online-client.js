@@ -37,10 +37,10 @@
     body:JSON.stringify({
      question:String(input.question||"").slice(0,320)+
       "\\nIntent: "+String(input.intent||"direct answer")+
-      ". Answer the user's actual question using independent reasoning. Do not imitate a fixed template or reuse stock paragraphs. Begin with the direct answer, then explain only relevant measured features and their traditional cultural meaning. Vary structure naturally according to the question. Never invent observations, personality, fate, dates, or outcomes. If measurements are insufficient, say so clearly so the app can use its local fallback.",
+      ". Answer the user's actual question using independent reasoning. Do not imitate a fixed template or reuse stock paragraphs. Use the supplied interpretation-bank entries as cultural references, synthesizing only what is relevant. For good/bad questions, give the requested favorable side or caution; for pros/cons, include both. Begin with the direct answer, then explain only relevant measured features and their traditional cultural meaning. Vary structure naturally according to the question. Never invent observations, personality, fate, dates, or outcomes. If measurements are insufficient, say so clearly so the app can use its local fallback.",
      facePart:String(input.featureName||input.featureId||"toàn bộ khuôn mặt").slice(0,100),
      observation:(observation+
-      "\\n\\nBOUNDARIES: These are the only available observations about this face. They describe geometry, not personality or destiny. Independently reason from the exact question and traditional face-reading culture. Do not use local-bank wording. Do not invent facial details, measurements, Five-Element assignments, personality traits, or predictions. If evidence is insufficient, say so explicitly.").slice(0,1400),
+      "\\n\\nBOUNDARIES: These are the only available observations about this face. They describe geometry, not personality or destiny. Independently reason from the exact question and traditional face-reading culture. Treat the supplied interpretation-bank entries as curated cultural references, selecting and synthesizing only what is relevant rather than copying stock paragraphs. Do not invent facial details, measurements, Five-Element assignments, personality traits, or predictions. If evidence is insufficient, say so explicitly.").slice(0,1400),
      language:input.locale==="en"?"en":"vi"
     }),
     signal:controller.signal,
@@ -60,8 +60,10 @@
    return safe?{answer:safe,provider:"local-safe"}:null;
   }
   if(!hasConsent())return null;
-  const evidence=Array.isArray(data.evidence)?data.evidence.slice(0,5):[];
-  let answer=await request({...data,evidence,intent:analysis.intent});
+  const plan=ai.buildReadingPlan({...data,locale:analysis.locale});
+  if(!plan.hasSufficientEvidence)return null;
+  const evidence=plan.evidence;
+  let answer=await request({...data,evidence,intent:analysis.intent,instruction:ai.buildModelInstruction({...data,plan})});
   if(!answer)return null;
   let review=ai.reviewAnswer({answer,featureName:data.featureName,analysis,intent:analysis.intent,evidence});
   if(review.issues.includes("insufficient_evidence_use_fallback"))return null;
