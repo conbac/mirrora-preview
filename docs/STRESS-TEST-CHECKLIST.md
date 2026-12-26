@@ -29,6 +29,7 @@ This phase combines automated regression guards with real-device testing. A gree
 ## Pass criteria
 - No crash, frozen UI, unreleased camera stream, duplicate active recognition, stuck speech, or unrecoverable state.
 - No duplicate camera stream after repeated start/retry actions.
+- No stuck speech playback after repeated speak, cancel, locale-switch, and retry actions.
 - A recoverable failure always gives the user a clear next action.
 - Existing face tracking, question routing, reading quality, VI/EN, and voice behavior do not regress.
 - Record device model, Android version, browser version, test duration, and any observed issue before marking a test complete.
