@@ -9,11 +9,13 @@ on:
       - "scripts/test-ai-intelligence.mjs"
       - "scripts/test-question-routing.mjs"
       - "scripts/test-voice-interaction.mjs"
+      - "scripts/test-ui-experience.mjs"
       - "locales/**"
       - ".github/workflows/reading-quality.yml"
   push:
     branches:
       - "phase3/voice-interaction"
+      - "phase4/ui-experience"
     paths:
       - "ai/**"
       - "content/**"
@@ -39,6 +41,7 @@ jobs:
           node --check scripts/test-ai-intelligence.mjs
           node --check scripts/test-question-routing.mjs
           node --check scripts/test-voice-interaction.mjs
+          node --check scripts/test-ui-experience.mjs
       - name: Validate bilingual content JSON
         run: |
           node -e "JSON.parse(require('fs').readFileSync('content/vi.json','utf8'))"
@@ -47,6 +50,8 @@ jobs:
           node -e "JSON.parse(require('fs').readFileSync('locales/en.json','utf8'))"
       - name: Run voice interaction regression tests
         run: node scripts/test-voice-interaction.mjs
+      - name: Run UI experience regression tests
+        run: node scripts/test-ui-experience.mjs
       - name: Run question and feature routing regression tests
         run: node scripts/test-question-routing.mjs
       - name: Run AI intent and evidence-planning tests
