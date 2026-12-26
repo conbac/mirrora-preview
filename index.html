@@ -1640,10 +1640,11 @@ function takeSnapshot() {
 
 let lastQuestionContext = null;
 
-function collectAiEvidence(labels, question, featureId) {
+function collectAiEvidence(labels, question, featureId, topic) {
   const confidence = confidenceFor(labels, window.__gtSamples || []);
   const feature = FEATURE_QUESTIONS.find(item => item.id === featureId) || detectFeatureQuestion(question);
   const keys = feature ? feature.keys : ['shape', 'jaw'];
+  const readingTopic = topic || detectTopic(question).topic;
   const evidence = [];
   for (const key of keys) {
     const score = confidence[key] ?? 0;
@@ -1651,7 +1652,17 @@ function collectAiEvidence(labels, question, featureId) {
     const observation = key === 'shape'
       ? (SHAPE_OBS[labels.shape] || '')
       : (FEATURE_OBS[key]?.[labels[key]] || '');
-    if (observation) evidence.push({ key, observation, confidence: score });
+    const traditionalInterpretation = activeReadingContent?.traits?.[key]?.[labels[key]] || '';
+    const depth = activeReadingContent?.traitDepthByTopic?.[readingTopic]?.[key]?.[labels[key]]
+      || activeReadingContent?.traitDepth?.[key]?.[labels[key]];
+    if (observation) evidence.push({
+      key,
+      observation,
+      traditionalInterpretation,
+      strength: depth?.strength || '',
+      watchout: depth?.watchout || '',
+      confidence: score
+    });
   }
   return { featureName: feature?.title || 'toàn bộ khuôn mặt', featureId: feature?.id || featureId || null, evidence };
 }
@@ -1689,12 +1700,12 @@ async function ask(raw) {
   const med = median(buf);
   window.__gtSamples = buf.slice(-24);
   const labels = classify(med);
-  const aiContext = collectAiEvidence(labels, resolvedQuestion.question, resolvedQuestion.featureId);
+  const aiContext = collectAiEvidence(labels, resolvedQuestion.question, resolvedQuestion.featureId, resolvedQuestion.topic || det.topic);
   let reading = null;
   let aiSucceeded = false;
 
-  // AI-first: send measured geometry only; local-bank interpretations are never
-  // passed to the model as a template or source of wording.
+  // AI-first: send stable measured geometry plus the selected cultural-bank entries
+  // and topic-specific strengths/cautions as references, never as fixed answer text.
   if (aiContext.evidence.length && window.MIRRORA_ONLINE &&
       typeof window.MIRRORA_ONLINE.generate === 'function') {
     try {
