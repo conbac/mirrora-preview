@@ -6,8 +6,6 @@ on:
       - "content/**"
       - "index.html"
       - "scripts/test-online-client.mjs"
-      - "scripts/test-voice-interaction.mjs"
-      - "locales/**"
       - "scripts/test-ai-intelligence.mjs"
       - "scripts/test-question-routing.mjs"
       - "scripts/test-voice-interaction.mjs"
@@ -21,6 +19,8 @@ on:
       - "content/**"
       - "index.html"
       - "scripts/test-online-client.mjs"
+      - "scripts/test-voice-interaction.mjs"
+      - "locales/**"
       - ".github/workflows/reading-quality.yml"
 
 jobs:
