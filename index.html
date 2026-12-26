@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070a1f">
+<link rel="icon" type="image/png" href="./assets/than-guong-icon.png">
+<link rel="apple-touch-icon" href="./assets/than-guong-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Thần Gương</title>
@@ -230,7 +232,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--focus-ring);out
 </head>
 <body>
 <div id="brandSplash" aria-hidden="true">
-  <div class="splash-content">
+  <img src="./assets/than-guong-splash.png" alt="">
+  <div class="splash-content" hidden>
     <div class="splash-emblem"><span>🪞</span></div>
     <div class="splash-wordmark" data-i18n="app.name">MIRRORA</div>
     <div class="splash-subtitle" data-i18n="app.splashSubtitle">THE MYSTIC MIRROR</div>
@@ -241,7 +244,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--focus-ring);out
 <pre id="dbg"></pre>
 
 <!-- ============ MÀN GIỚI THIỆU ============ -->
-<section id="intro" class="screen active">
+<section id="intro" class="screen">
   <div class="lang-switch" aria-label="Language"><button type="button" data-locale="vi">VI</button><button type="button" data-locale="en">EN</button></div>
   <div class="logo">🪞</div>
   <h1 data-i18n="app.name">Thần Gương</h1>
@@ -251,7 +254,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--focus-ring);out
 </section>
 
 <!-- ============ MÀN GƯƠNG ============ -->
-<section id="main" class="screen">
+<section id="main" class="screen active">
   <div class="top">
     <span class="lang-switch" aria-label="Language"><button type="button" data-locale="vi">VI</button><button type="button" data-locale="en">EN</button></span>
     <b data-i18n="mirror.title">🪞 Thần Gương</b>
@@ -2383,6 +2386,9 @@ document.addEventListener('visibilitychange', () => {
   }
 });
 startRenderLoop();
+
+// MIRRORA mở thẳng màn hình gương; tự khởi động camera và AI, không cần màn hình giới thiệu.
+requestAnimationFrame(() => start());
 
 </script>
 </body>
