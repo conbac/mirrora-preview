@@ -88,15 +88,39 @@
       .sort((a, b) => b.relevanceScore - a.relevanceScore || a.originalOrder - b.originalOrder);
   }
 
+  const FEATURE_EVIDENCE_KEYS = {
+    nose: ['nose', 'noseW', 'noseL'],
+    noseWing: ['noseW'],
+    noseLength: ['noseL'],
+    eye: ['slant', 'open', 'spacing'],
+    eyeOpen: ['open'],
+    eyeSpacing: ['spacing'],
+    eyeTail: ['slant'],
+    eyebrow: ['browGap', 'browShape', 'browLen', 'glabella'],
+    eyebrows: ['browGap', 'browShape', 'browLen', 'glabella'],
+    forehead: ['thirds', 'glabella', 'browGap'],
+    glabella: ['glabella'],
+    lips: ['mouthW', 'lip', 'smile'],
+    mouth: ['mouthW', 'lip', 'smile'],
+    faceShape: ['shape', 'jaw', 'thirds'],
+    jaw: ['jaw', 'shape'],
+    chin: ['jaw']
+  };
+
   function buildReadingPlan(input) {
     const data = input || {};
     const analysis = analyzeQuestion(data);
     const evidence = Array.isArray(data.evidence) ? data.evidence.slice(0, 5) : [];
-    const usableEvidence = evidence.filter(item =>
-      item && typeof item === 'object' &&
-      typeof item.observation === 'string' && item.observation.trim() &&
-      Number.isFinite(item.confidence) && item.confidence >= 0.68
-    );
+    const allowedKeys = FEATURE_EVIDENCE_KEYS[analysis.featureId] || null;
+    const usableEvidence = evidence.filter(item => {
+      if (!item || typeof item !== 'object' ||
+          typeof item.observation !== 'string' || !item.observation.trim() ||
+          !Number.isFinite(item.confidence) || item.confidence < 0.68) return false;
+      if (!analysis.featureId) return true;
+      if (item.featureId) return item.featureId === analysis.featureId;
+      if (allowedKeys && item.key) return allowedKeys.includes(item.key);
+      return true;
+    }).sort((a, b) => b.confidence - a.confidence);
     const requiredPoints = analysis.intent === 'pros_cons'
       ? ['specific_strength', 'specific_limitation']
       : analysis.intent === 'positive' ? ['direct_positive_assessment', 'one_relevant_strength']
