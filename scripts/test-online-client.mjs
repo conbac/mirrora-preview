@@ -17,7 +17,7 @@ function makeSandbox({answer='Mũi của ngươi theo nhân tướng học dân 
  runInNewContext(clientSource,sandbox);
  return {sandbox,calls};
 }
-const input={question:'Mũi của ta tốt hay xấu về tài lộc?',locale:'vi',featureId:'nose',topic:'tai',featureName:'Mũi',evidence:['Sống mũi thẳng theo quan sát hiện có.']};
+const input={question:'Mũi của ta tốt hay xấu về tài lộc?',locale:'vi',featureId:'nose',topic:'tai',featureName:'Mũi',evidence:[{key:'nose',observation:'Sống mũi thẳng theo quan sát hiện có.',confidence:0.92}]};
 {
  const {sandbox,calls}=makeSandbox();
  const result=await sandbox.window.MIRRORA_ONLINE.generate(input);
