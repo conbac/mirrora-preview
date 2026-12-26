@@ -85,5 +85,10 @@
   "voice.recognitionError": "🎤 Nhận diện giọng nói chưa sẵn sàng hoặc không nghe rõ. Ngươi có thể nhập câu hỏi bằng bàn phím.",
   "voice.stopListening": "Dừng nghe",
   "app.splashSubtitle": "GƯƠNG HUYỀN BÍ PHƯƠNG ĐÔNG",
-  "app.splashLoading": "GƯƠNG ĐANG THỨC TỈNH"
+  "app.splashLoading": "GƯƠNG ĐANG THỨC TỈNH",
+  "mirror.readingRegion": "Nội dung luận giải",
+  "mirror.spotlightOff": "Tắt hiệu ứng soi khuôn mặt",
+  "mirror.geometryOff": "Tắt bản đồ hình học",
+  "mirror.soundOn": "Bật giọng gương",
+  "mirror.soundOff": "Tắt giọng gương"
 }
