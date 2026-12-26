@@ -6,15 +6,29 @@ on:
       - "content/**"
       - "index.html"
       - "scripts/test-online-client.mjs"
+      - "scripts/test-ai-intelligence.mjs"
+      - "scripts/test-question-routing.mjs"
+      - "scripts/test-voice-interaction.mjs"
+      - "scripts/test-ui-experience.mjs"
+      - "scripts/test-stress-resilience.mjs"
+      - "docs/STRESS-TEST-CHECKLIST.md"
+      - "locales/**"
       - ".github/workflows/reading-quality.yml"
   push:
     branches:
-      - "feature/refine-evidence-grounded-reading"
+      - "phase3/voice-interaction"
+      - "phase4/ui-experience"
+      - "phase5/stress-resilience"
     paths:
       - "ai/**"
       - "content/**"
       - "index.html"
       - "scripts/test-online-client.mjs"
+      - "scripts/test-voice-interaction.mjs"
+      - "scripts/test-ui-experience.mjs"
+      - "scripts/test-stress-resilience.mjs"
+      - "docs/STRESS-TEST-CHECKLIST.md"
+      - "locales/**"
       - ".github/workflows/reading-quality.yml"
 
 jobs:
@@ -30,9 +44,26 @@ jobs:
           node --check ai/reading-intelligence.js
           node --check ai/online-client.js
           node --check scripts/test-online-client.mjs
+          node --check scripts/test-ai-intelligence.mjs
+          node --check scripts/test-question-routing.mjs
+          node --check scripts/test-voice-interaction.mjs
+          node --check scripts/test-ui-experience.mjs
+          node --check scripts/test-stress-resilience.mjs
       - name: Validate bilingual content JSON
         run: |
           node -e "JSON.parse(require('fs').readFileSync('content/vi.json','utf8'))"
           node -e "JSON.parse(require('fs').readFileSync('content/en.json','utf8'))"
+          node -e "JSON.parse(require('fs').readFileSync('locales/vi.json','utf8'))"
+          node -e "JSON.parse(require('fs').readFileSync('locales/en.json','utf8'))"
+      - name: Run voice interaction regression tests
+        run: node scripts/test-voice-interaction.mjs
+      - name: Run UI experience regression tests
+        run: node scripts/test-ui-experience.mjs
+      - name: Run stress and resilience regression tests
+        run: node scripts/test-stress-resilience.mjs
+      - name: Run question and feature routing regression tests
+        run: node scripts/test-question-routing.mjs
+      - name: Run AI intent and evidence-planning tests
+        run: node scripts/test-ai-intelligence.mjs
       - name: Run online AI contract and quality tests
         run: node scripts/test-online-client.mjs
