@@ -27,6 +27,7 @@ const input={question:'Mũi của ta tốt hay xấu về tài lộc?',locale:'v
  assert.equal(calls[0].url,'https://mirrora-ai-gateway.nhactui2017.workers.dev/v1/interpret');
  assert.ok(calls[0].body.question.startsWith(input.question));
  assert.ok(calls[0].body.question.includes('\\nIntent: pros_cons.'));
+ assert.ok(calls[0].body.question.includes('Response contract:'), 'The gateway must receive the structured reading contract.');
  assert.equal(calls[0].body.facePart,'Mũi');
  assert.ok(calls[0].body.observation.includes('Sống mũi thẳng'));
  assert.ok(calls[0].body.observation.includes('BOUNDARIES'));
@@ -75,5 +76,12 @@ const input={question:'Mũi của ta tốt hay xấu về tài lộc?',locale:'v
   evidence:[{observation:'Dáng mặt trung gian',traditionalInterpretation:'Sự hài hòa'}]
  });
  assert.ok(bad.issues.includes('unsupported_five_element_assignment'));
+}
+
+{
+ const {sandbox,calls}=makeSandbox();
+ const result=await sandbox.window.MIRRORA_ONLINE.generate({...input,evidence:[{key:'nose',observation:'Unstable reading.',confidence:0.42}]});
+ assert.equal(result,null,'Low-confidence evidence must use the local fallback.');
+ assert.equal(calls.length,0,'Insufficient evidence must not be sent to the online model.');
 }
 console.log('Passed structured evidence, intent routing, unsupported-element review, consent, safety routing, and fallback tests.');
