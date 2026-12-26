@@ -17,7 +17,7 @@ function makeSandbox({answer='Mũi của ngươi theo nhân tướng học dân 
  runInNewContext(clientSource,sandbox);
  return {sandbox,calls};
 }
-const input={question:'Mũi của ta tốt hay xấu về tài lộc?',locale:'vi',featureId:'nose',topic:'tai',featureName:'Mũi',evidence:['Sống mũi thẳng theo quan sát hiện có.']};
+const input={question:'Mũi của ta tốt hay xấu về tài lộc?',locale:'vi',featureId:'nose',topic:'tai',featureName:'Mũi',evidence:[{key:'nose',observation:'Sống mũi thẳng theo quan sát hiện có.',confidence:0.92}]};
 {
  const {sandbox,calls}=makeSandbox();
  const result=await sandbox.window.MIRRORA_ONLINE.generate(input);
@@ -26,7 +26,7 @@ const input={question:'Mũi của ta tốt hay xấu về tài lộc?',locale:'v
  assert.equal(calls.length,1);
  assert.equal(calls[0].url,'https://mirrora-ai-gateway.nhactui2017.workers.dev/v1/interpret');
  assert.ok(calls[0].body.question.startsWith(input.question));
- assert.match(calls[0].body.question,/Answer intent:/);
+ assert.ok(calls[0].body.question.includes('\\nIntent: pros_cons.'));
  assert.equal(calls[0].body.facePart,'Mũi');
  assert.ok(calls[0].body.observation.includes('Sống mũi thẳng'));
  assert.ok(calls[0].body.observation.includes('BOUNDARIES'));
@@ -53,7 +53,7 @@ const input={question:'Mũi của ta tốt hay xấu về tài lộc?',locale:'v
 
 {
  const {sandbox,calls}=makeSandbox({
-  answer:'Dáng khuôn mặt trái xoan có tổng thể mềm mại. Ưu điểm: các đường nét hài hòa, tạo cảm giác cân đối. Nhược điểm: nếu cằm và hàm đều ít góc cạnh, cách luận truyền thống có thể xem đây là nét mềm, nhưng không đủ căn cứ kết luận Ngươi thiếu quyết đoán.'
+  answer:'Dáng khuôn mặt trái xoan có tổng thể mềm mại. Ưu điểm: các đường nét hài hòa, tạo cảm giác cân đối. Nhược điểm: nếu cằm và hàm đều ít góc cạnh, cách luận truyền thống có thể xem đây là nét mềm, nhưng chưa thể kết luận Ngươi thiếu quyết đoán.'
  });
  const structured={...input,question:'Dáng khuôn mặt của ta có ưu và nhược điểm gì?',featureId:'faceShape',featureName:'dáng khuôn mặt',intent:'pros_cons',evidence:[
   {key:'shape',observation:'Tỷ lệ hình học tổng thể thuộc nhóm mặt trung gian.',traditionalInterpretation:'Trong lối luận dân gian, dáng mặt hài hòa được xem là biểu tượng của sự dung hòa.',confidence:0.94},
@@ -61,7 +61,7 @@ const input={question:'Mũi của ta tốt hay xấu về tài lộc?',locale:'v
  ]};
  const result=await sandbox.window.MIRRORA_ONLINE.generate(structured);
  assert.ok(result && result.answer.includes('Ưu điểm') && result.answer.includes('Nhược điểm'));
- assert.ok(calls[0].body.observation.includes('Camera/landmark observation: Tỷ lệ hình học'));
+ assert.ok(calls[0].body.observation.includes('Camera-derived geometric observation: Tỷ lệ hình học'));
  assert.ok(calls[0].body.observation.includes('Traditional interpretation-bank entry'));
  assert.ok(calls[0].body.observation.includes('Measurement stability: 94%'));
  assert.ok(calls[0].body.question.includes('pros_cons'));

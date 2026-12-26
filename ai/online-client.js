@@ -27,6 +27,7 @@
     return [
      "MEASURED FEATURE "+(index+1)+" ("+(item.key||"unspecified")+")",
      "Camera-derived geometric observation: "+String(item.observation||"not supplied"),
+     "Traditional interpretation-bank entry: "+String(item.traditionalInterpretation||"not supplied"),
      "Measurement stability: "+confidence
     ].join("\n");
    }).filter(Boolean).join("\n\n");
