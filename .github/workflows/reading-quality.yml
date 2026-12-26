@@ -10,12 +10,15 @@ on:
       - "scripts/test-question-routing.mjs"
       - "scripts/test-voice-interaction.mjs"
       - "scripts/test-ui-experience.mjs"
+      - "scripts/test-stress-resilience.mjs"
+      - "docs/STRESS-TEST-CHECKLIST.md"
       - "locales/**"
       - ".github/workflows/reading-quality.yml"
   push:
     branches:
       - "phase3/voice-interaction"
       - "phase4/ui-experience"
+      - "phase5/stress-resilience"
     paths:
       - "ai/**"
       - "content/**"
@@ -23,6 +26,8 @@ on:
       - "scripts/test-online-client.mjs"
       - "scripts/test-voice-interaction.mjs"
       - "scripts/test-ui-experience.mjs"
+      - "scripts/test-stress-resilience.mjs"
+      - "docs/STRESS-TEST-CHECKLIST.md"
       - "locales/**"
       - ".github/workflows/reading-quality.yml"
 
@@ -43,6 +48,7 @@ jobs:
           node --check scripts/test-question-routing.mjs
           node --check scripts/test-voice-interaction.mjs
           node --check scripts/test-ui-experience.mjs
+          node --check scripts/test-stress-resilience.mjs
       - name: Validate bilingual content JSON
         run: |
           node -e "JSON.parse(require('fs').readFileSync('content/vi.json','utf8'))"
@@ -53,6 +59,8 @@ jobs:
         run: node scripts/test-voice-interaction.mjs
       - name: Run UI experience regression tests
         run: node scripts/test-ui-experience.mjs
+      - name: Run stress and resilience regression tests
+        run: node scripts/test-stress-resilience.mjs
       - name: Run question and feature routing regression tests
         run: node scripts/test-question-routing.mjs
       - name: Run AI intent and evidence-planning tests
