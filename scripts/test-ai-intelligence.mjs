@@ -7,7 +7,7 @@ const sandbox = { window: {} };
 runInNewContext(source, sandbox);
 const ai = sandbox.window.MIRRORA_AI;
 
-assert.equal(ai.version, '0.1.0');
+assert.equal(ai.version, '0.2.0');
 
 // Intent classification across Vietnamese and English.
 const intentCases = [
@@ -26,6 +26,16 @@ for (const [question, expected, locale] of intentCases) {
   const result = ai.analyzeQuestion({ question, locale, featureId: 'nose', topic: 'tai' });
   assert.equal(result.intent, expected, question);
   assert.equal(result.locale, locale);
+}
+
+for (const [question, expected] of [
+  ['Mũi của ta có tốt về tài lộc không?', 'positive'],
+  ['Cánh mũi có điểm bất lợi gì?', 'negative'],
+  ['Nói rõ hơn về chiếc mũi.', 'detail'],
+  ['Is this a bad sign?', 'negative'],
+  ['Is this favorable?', 'positive']
+]) {
+  assert.equal(ai.analyzeQuestion({question, featureId:'nose'}).intent, expected, question);
 }
 
 // Emotional tone and high-stakes routing.
@@ -85,15 +95,46 @@ const filler = ai.reviewAnswer({
 });
 assert.ok(filler.issues.includes('generic_filler'));
 
+const plan = ai.buildReadingPlan({
+  question:'Mũi của ta tốt hay xấu về tài lộc?',
+  locale:'vi',
+  featureId:'nose',
+  featureName:'Mũi',
+  topic:'tai',
+  evidence:[
+    {key:'noseW',observation:'Cánh mũi đầy đặn.',traditionalInterpretation:'Trong lối luận dân gian, cánh mũi đầy gắn với ý niệm giữ nguồn lực.',confidence:0.91},
+    {key:'eye',observation:'Đuôi mắt ngang.',confidence:0.99}
+  ]
+});
+assert.equal(plan.hasSufficientEvidence, true);
+assert.equal(plan.evidence.length, 1, 'Only stable, measured evidence should enter the online reading');
+assert.deepEqual(Array.from(plan.requiredPoints), ['specific_strength','specific_limitation']);
+assert.equal(plan.analysis.intent, 'pros_cons');
+
+const positiveReview = ai.reviewAnswer({
+  featureName:'Mũi',
+  intent:'positive',
+  answer:'Mũi của ngươi có mặt thuận theo lối luận truyền thống: đây là biểu tượng của khả năng tích lũy.'
+});
+assert.equal(positiveReview.ok, true);
+const incompleteCompare = ai.reviewAnswer({
+  featureName:'Mũi',
+  intent:'pros_cons',
+  answer:'Mũi của ngươi có ưu điểm là gợi ý tích lũy và giữ nguồn lực.'
+});
+assert.ok(incompleteCompare.issues.includes('missing_limitation'));
+
 const prompt = ai.buildModelInstruction({
   question:'Mũi của ta tốt hay xấu?',
   featureName:'chiếc mũi',
   analysis:wealth,
   evidence:[{meaning:'traditional wealth symbolism'}]
 });
-assert.ok(prompt.includes('Answer the exact question'));
-assert.ok(prompt.includes('not scientific facts'));
+assert.ok(prompt.includes('answering the exact question'));
+assert.ok(prompt.includes('never scientific fact'));
 assert.ok(prompt.includes('chiếc mũi'));
 assert.ok(prompt.includes('Evidence (JSON)'));
+assert.ok(prompt.includes('curated cultural references'));
+assert.ok(prompt.includes('Required points:'));
 
 console.log('Passed ' + intentCases.length + ' bilingual intent cases, 4 safety/tone checks, strict evidence ranking, and answer-quality checks.');
