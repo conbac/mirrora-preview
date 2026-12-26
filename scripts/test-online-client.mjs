@@ -26,7 +26,7 @@ const input={question:'Mũi của ta tốt hay xấu về tài lộc?',locale:'v
  assert.equal(calls.length,1);
  assert.equal(calls[0].url,'https://mirrora-ai-gateway.nhactui2017.workers.dev/v1/interpret');
  assert.ok(calls[0].body.question.startsWith(input.question));
- assert.match(calls[0].body.question,/\\nIntent: pros_cons\\./);
+ assert.ok(calls[0].body.question.includes('\\nIntent: pros_cons.'));
  assert.equal(calls[0].body.facePart,'Mũi');
  assert.ok(calls[0].body.observation.includes('Sống mũi thẳng'));
  assert.ok(calls[0].body.observation.includes('BOUNDARIES'));
