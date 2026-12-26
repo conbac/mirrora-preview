@@ -22,6 +22,7 @@ on:
       - "index.html"
       - "scripts/test-online-client.mjs"
       - "scripts/test-voice-interaction.mjs"
+      - "scripts/test-ui-experience.mjs"
       - "locales/**"
       - ".github/workflows/reading-quality.yml"
 
