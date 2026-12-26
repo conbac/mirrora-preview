@@ -145,7 +145,7 @@ body::before{
     radial-gradient(ellipse at 50% 100%,rgba(44,25,82,.8),transparent 58%),
     linear-gradient(155deg,#09091f 0%,#17102f 54%,#08091d 100%);
 }
-#brandSplash::before,#brandSplash::after{
+#brandSplash::before,#brandSplash::after{display:none;
   content:"";position:absolute;left:50%;top:42%;border:1px solid rgba(240,207,122,.18);
   border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;
 }
@@ -233,13 +233,6 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--focus-ring);out
 <body>
 <div id="brandSplash" aria-hidden="true">
   <img src="./assets/than-guong-splash.png" alt="">
-  <div class="splash-content" hidden>
-    <div class="splash-emblem"><span>🪞</span></div>
-    <div class="splash-wordmark" data-i18n="app.name">MIRRORA</div>
-    <div class="splash-subtitle" data-i18n="app.splashSubtitle">THE MYSTIC MIRROR</div>
-    <div class="splash-divider"><i></i></div>
-    <div class="splash-loading" data-i18n="app.splashLoading">THE MIRROR IS AWAKENING</div>
-  </div>
 </div>
 <pre id="dbg"></pre>
 
