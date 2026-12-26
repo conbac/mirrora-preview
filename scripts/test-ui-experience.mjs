@@ -13,8 +13,8 @@ assert.match(html, /id="geometryToggle" aria-pressed="false"/, 'Geometry toggle 
 assert.match(html, /id="sound" aria-pressed="false"/, 'Voice toggle must expose its initial state.');
 assert.match(html, /setAttribute\('aria-pressed', String\(soundOn\)\)/, 'Voice toggle must update its accessible state.');
 assert.match(html, /data-i18n-aria-label="mirror\.readingRegion"/, 'Reading region label must be localized.');
-assert.match(html, /setAttribute\('aria-label', tr\(manualSpotOn \? 'mirror\.spotlightOff'/, 'Spotlight state labels must be localized.');
-assert.match(html, /setAttribute\('aria-label', tr\(geometryMapOn \? 'mirror\.geometryOff'/, 'Geometry state labels must be localized.');
+assert.match(html, /spotBtn\.title = tr\(manualSpotOn \? 'mirror\.spotlightOff'/, 'Spotlight state labels must be localized.');
+assert.match(html, /geometryBtn\.title = tr\(geometryMapOn \? 'mirror\.geometryOff'/, 'Geometry state labels must be localized.');
 assert.match(html, /prefers-reduced-motion:reduce/, 'Respect reduced-motion preferences.');
 assert.match(html, /@media\(max-height:650px\)/, 'Keep the intro usable on short screens.');
 
