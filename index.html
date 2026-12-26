@@ -1130,6 +1130,7 @@ const qIn = $('#q'), actions = $('#actions'), retryBtn = $('#retry'), dbg = $('#
 if (DEBUG) dbg.style.display = 'block';
 
 let faceMesh = null, busy = false, errCount = 0, stream = null, running = false, lastTs = 0, loopActive = false;
+let faceMeshScriptPromise = null, faceMeshDisposePromise = Promise.resolve();
 let starting = false; // Khóa chống nhấn khởi động nhiều lần khi camera/model còn đang tải.
 let buf = [], goodFrames = 0, missingFrames = 0, state = 'boot', soundOn = false;
 let typingToken = 0, skipTyping = false, lastReading = null, snapshot = null, lastHint = '', lastSpokenText = '', activeRecognition = null;
@@ -1370,8 +1371,9 @@ async function openCamera() {
     () => video.videoWidth > 0 && video.videoHeight > 0);
   video.srcObject = cameraStream;
   try {
-    await video.play();
-    await metadataReady;
+    // Gắn handler cho cả hai Promise trước khi chờ; tránh metadataReady bị reject muộn
+    // không được xử lý nếu video.play() từ chối quyền phát.
+    await Promise.all([video.play(), metadataReady]);
     // Đợi khung hình thực đầu tiên, không chỉ metadata.
     if (video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) {
       await waitForVideo(['loadeddata', 'canplay'], 8000,
@@ -1386,22 +1388,56 @@ async function openCamera() {
   }
 }
 function loadScript(src) {
-  return new Promise((res, rej) => {
+  if (window.FaceMesh) return Promise.resolve();
+  if (faceMeshScriptPromise) return faceMeshScriptPromise;
+  faceMeshScriptPromise = new Promise((res, rej) => {
+    const existing = document.querySelector('script[data-mirrora-face-mesh]');
+    if (existing) {
+      existing.addEventListener('load', res, { once: true });
+      existing.addEventListener('error', () => rej(new Error('không tải được ' + src)), { once: true });
+      return;
+    }
     const el = document.createElement('script');
-    el.src = src; el.onload = res;
-    el.onerror = () => rej(new Error('không tải được ' + src));
+    el.src = src;
+    el.dataset.mirroraFaceMesh = 'true';
+    el.onload = res;
+    el.onerror = () => {
+      faceMeshScriptPromise = null;
+      el.remove();
+      rej(new Error('không tải được ' + src));
+    };
     document.head.appendChild(el);
   });
+  return faceMeshScriptPromise;
+}
+function disposeFaceMesh() {
+  const oldModel = faceMesh;
+  faceMesh = null;
+  if (oldModel && typeof oldModel.close === 'function') {
+    faceMeshDisposePromise = faceMeshDisposePromise
+      .then(() => oldModel.close())
+      .catch(e => console.warn('Không thể giải phóng FaceMesh sạch sẽ:', e));
+  }
+  return faceMeshDisposePromise;
 }
 /* Tải MediaPipe FaceMesh từ jsDelivr; locateFile trỏ cùng phiên bản để tải WASM và dữ liệu phụ trợ. */
 async function loadModel() {
+  await disposeFaceMesh();
   const base = 'https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh@0.4.1633559619/';
   await loadScript(base + 'face_mesh.js');
   if (!window.FaceMesh) throw new Error('không khởi tạo được FaceMesh từ CDN');
-  faceMesh = new window.FaceMesh({ locateFile: f => base + f });
-  faceMesh.setOptions({ maxNumFaces: 1, refineLandmarks: true, minDetectionConfidence: 0.5, minTrackingConfidence: 0.5 });
-  faceMesh.onResults(r => handleLandmarks((r.multiFaceLandmarks && r.multiFaceLandmarks[0]) || null));
-  await faceMesh.initialize();
+  const model = new window.FaceMesh({ locateFile: f => base + f });
+  faceMesh = model;
+  model.setOptions({ maxNumFaces: 1, refineLandmarks: true, minDetectionConfidence: 0.5, minTrackingConfidence: 0.5 });
+  model.onResults(r => {
+    if (faceMesh === model) handleLandmarks((r.multiFaceLandmarks && r.multiFaceLandmarks[0]) || null);
+  });
+  try {
+    await model.initialize();
+  } catch (e) {
+    if (faceMesh === model) await disposeFaceMesh();
+    throw e;
+  }
 }
 
 async function start() {
@@ -1442,6 +1478,7 @@ async function start() {
 }
 function fail(msg) {
   stopCamera();
+  disposeFaceMesh();
   state = 'error';
   say(msg);
   retryBtn.classList.add('show');
