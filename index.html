@@ -1587,7 +1587,7 @@ function handleLandmarks(lm) {
         state = 'scan';
         actions.classList.remove('show');
         setSpot('off');
-        if ('speechSynthesis' in window) speechSynthesis.cancel();
+        cancelSpeech();
         say(tr('camera.faceLost','Ta tạm mất dấu khuôn mặt. Hãy nhìn lại vào gương.'));
         setHint(tr('camera.waiting','👀 Đưa mặt vào giữa gương nhé — đang chờ nhận diện lại.'));
       }
