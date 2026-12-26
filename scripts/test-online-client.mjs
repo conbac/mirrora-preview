@@ -53,7 +53,7 @@ const input={question:'Mũi của ta tốt hay xấu về tài lộc?',locale:'v
 
 {
  const {sandbox,calls}=makeSandbox({
-  answer:'Dáng khuôn mặt trái xoan có tổng thể mềm mại. Ưu điểm: các đường nét hài hòa, tạo cảm giác cân đối. Nhược điểm: nếu cằm và hàm đều ít góc cạnh, cách luận truyền thống có thể xem đây là nét mềm, nhưng không đủ căn cứ kết luận Ngươi thiếu quyết đoán.'
+  answer:'Dáng khuôn mặt trái xoan có tổng thể mềm mại. Ưu điểm: các đường nét hài hòa, tạo cảm giác cân đối. Nhược điểm: nếu cằm và hàm đều ít góc cạnh, cách luận truyền thống có thể xem đây là nét mềm, nhưng chưa thể kết luận Ngươi thiếu quyết đoán.'
  });
  const structured={...input,question:'Dáng khuôn mặt của ta có ưu và nhược điểm gì?',featureId:'faceShape',featureName:'dáng khuôn mặt',intent:'pros_cons',evidence:[
   {key:'shape',observation:'Tỷ lệ hình học tổng thể thuộc nhóm mặt trung gian.',traditionalInterpretation:'Trong lối luận dân gian, dáng mặt hài hòa được xem là biểu tượng của sự dung hòa.',confidence:0.94},
