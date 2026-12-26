@@ -1,7 +1,6 @@
-/* MIRRORA AI Face Reading Intelligence — deterministic analysis and quality gate.
- * This client-side layer never invents facial observations. It analyses the question,
- * ranks only supplied evidence, and prepares a constrained instruction for a future
- * secure AI service. No API key or private face image is sent from this module.
+/* MIRRORA AI Face Reading Intelligence — evidence-grounded question planning and quality gate.
+ * This client-side layer never invents facial observations. It ranks supplied evidence,
+ * distinguishes observation from traditional symbolism, and constrains online responses.
  */
 (function (root) {
   'use strict';
@@ -18,11 +17,14 @@
   };
 
   const INTENTS = [
-    { id: 'pros_cons', words: ['tot xau', 'tot hay xau', 'hay do', 'uu diem', 'nhuoc diem', 'mat tot', 'mat xau', 'loi hai', 'pros and cons', 'strengths and weaknesses', 'good or bad'] },
+    { id: 'pros_cons', words: ['tot xau', 'tot hay xau', 'hay do', 'uu diem', 'nhuoc diem', 'mat tot', 'mat xau', 'loi hai', 'duoc mat', 'pros and cons', 'strengths and weaknesses', 'good or bad', 'advantages and disadvantages'] },
+    { id: 'positive', words: ['co tot khong', 'tot khong', 'co loi khong', 'mat tot', 'thuan loi', 'favorable', 'is it good', 'is this positive', 'beneficial'] },
+    { id: 'negative', words: ['co xau khong', 'xau khong', 'bat loi', 'can than dieu gi', 'diem yeu', 'unfavorable', 'is it bad', 'negative sign', 'drawback'] },
+    { id: 'detail', words: ['noi ro hon', 'phan tich sau', 'noi sau hon', 'chi tiet hon', 'giai thich them', 'explain further', 'in more detail', 'go deeper'] },
     { id: 'future', words: ['van menh', 'so menh', 'tuong lai', 'hau van', 've sau', 'bao gio', 'khi nao', 'destiny', 'future', 'later life', 'when will'] },
     { id: 'meaning', words: ['noi len dieu gi', 'y nghia', 'tuong trung', 'theo nhan tuong', 'what does', 'what do', 'what does it mean', 'symbolize', 'traditional face reading'] },
     { id: 'advice', words: ['nen lam gi', 'nen luu tam', 'loi khuyen', 'lam sao', 'how can i', 'what should i do', 'what should i pay attention to', 'what should i look for', 'advice'] },
-    { id: 'assessment', words: ['co tot khong', 'the nao', 'ra sao', 'danh gia', 'nhan xet', 'how are', 'is it good'] }
+    { id: 'assessment', words: ['the nao', 'ra sao', 'danh gia', 'nhan xet', 'how are', 'describe'] }
   ];
 
   function includesAny(text, words) {
@@ -39,6 +41,7 @@
     return Object.freeze({
       locale,
       featureId: data.featureId || null,
+      featureName: data.featureName || null,
       topic: data.topic || 'chung',
       intent: matched ? matched.id : 'direct_answer',
       tone: flags.includes('anxious') ? 'gentle_reassuring' : 'direct_respectful',
@@ -85,40 +88,64 @@
       .sort((a, b) => b.relevanceScore - a.relevanceScore || a.originalOrder - b.originalOrder);
   }
 
+  function buildReadingPlan(input) {
+    const data = input || {};
+    const analysis = analyzeQuestion(data);
+    const evidence = Array.isArray(data.evidence) ? data.evidence.slice(0, 5) : [];
+    const usableEvidence = evidence.filter(item =>
+      item && typeof item === 'object' &&
+      typeof item.observation === 'string' && item.observation.trim() &&
+      Number.isFinite(item.confidence) && item.confidence >= 0.68
+    );
+    const requiredPoints = analysis.intent === 'pros_cons'
+      ? ['specific_strength', 'specific_limitation']
+      : analysis.intent === 'positive' ? ['direct_positive_assessment', 'one_relevant_strength']
+      : analysis.intent === 'negative' ? ['direct_caution', 'one_relevant_limitation']
+      : analysis.intent === 'future' ? ['traditional_symbolic_scope', 'no_certain_prediction']
+      : analysis.intent === 'detail' ? ['observation', 'traditional_meaning', 'strength', 'limitation']
+      : ['direct_answer', 'relevant_traditional_meaning'];
+    return Object.freeze({
+      analysis,
+      evidence: usableEvidence,
+      hasSufficientEvidence: usableEvidence.length > 0,
+      requiredPoints,
+      responseStyle: analysis.tone === 'gentle_reassuring' ? 'warm, calm, non-alarming' : 'direct, respectful, concise'
+    });
+  }
+
   function reviewAnswer(input) {
     const data = input || {};
     const answer = String(data.answer || '');
     const text = norm(answer);
     const issues = [];
-    const featureName = norm(data.featureName || '');
+    const featureName = norm(data.featureName || data.analysis?.featureName || '');
     const featureAlias = featureName.replace(/^(dang|hinh|shape of) /, '');
     if (featureName && !text.includes(featureName) && !(featureAlias && text.includes(featureAlias))) issues.push('feature_not_explicit');
     if (answer.length > 1100) issues.push('too_long');
     if (answer.trim().length < 45) issues.push('too_short');
     if (/khong du (du lieu|can cu)|chua du (du lieu|co so)|insufficient (evidence|measurements)|not enough (evidence|data)/.test(text)) issues.push('insufficient_evidence_use_fallback');
-    if (/\b(chac chan se|nhat dinh se|so phan da an bai|you will definitely|your fate is sealed)\b/.test(text)) {
-      issues.push('overconfident_prediction');
-    }
-    if (/loi khuyen thuc te|quyet dinh cuoi cung|di san nhan tuong hoc/.test(text)) {
-      issues.push('generic_filler');
-    }
+    if (/\b(chac chan se|nhat dinh se|so phan da an bai|you will definitely|your fate is sealed|guaranteed to become)\b/.test(text)) issues.push('overconfident_prediction');
+    if (/loi khuyen thuc te|quyet dinh cuoi cung|di san nhan tuong hoc/.test(text)) issues.push('generic_filler');
+
     const evidenceText = (Array.isArray(data.evidence) ? data.evidence : []).map(item =>
       typeof item === 'string' ? item : [item?.observation, item?.traditionalInterpretation].filter(Boolean).join(' ')
     ).join(' ').toLowerCase();
     const elements = [
-      ['moc', /\b(hinh moc|ngu hanh moc|wood element)\b/],
-      ['kim', /\b(hinh kim|ngu hanh kim|metal element)\b/],
-      ['thuy', /\b(hinh thuy|ngu hanh thuy|water element)\b/],
-      ['tho', /\b(hinh tho|ngu hanh tho|earth element)\b/],
-      ['hoa', /\b(hinh hoa|ngu hanh hoa|fire element)\b/]
+      /\b(hinh moc|ngu hanh moc|wood element)\b/,
+      /\b(hinh kim|ngu hanh kim|metal element)\b/,
+      /\b(hinh thuy|ngu hanh thuy|water element)\b/,
+      /\b(hinh tho|ngu hanh tho|earth element)\b/,
+      /\b(hinh hoa|ngu hanh hoa|fire element)\b/
     ];
-    if (elements.some(([key, pattern]) => pattern.test(text) && !pattern.test(norm(evidenceText)))) {
-      issues.push('unsupported_five_element_assignment');
+    if (elements.some(pattern => pattern.test(text) && !pattern.test(norm(evidenceText)))) issues.push('unsupported_five_element_assignment');
+
+    const intent = data.intent || data.analysis?.intent;
+    if (['pros_cons', 'compare'].includes(intent)) {
+      if (!/(uu diem|diem manh|mat thuan|strength|advantage|favorable side)/.test(text)) issues.push('missing_strength');
+      if (!/(nhuoc diem|han che|mat trai|diem yeu|limitation|drawback|weakness|point to watch)/.test(text)) issues.push('missing_limitation');
     }
-    if ((data.intent === 'pros_cons' || data.intent === 'compare') &&
-        !/(uu diem|diem manh|mat thuan|strength|advantage)/.test(text)) issues.push('missing_strength');
-    if ((data.intent === 'pros_cons' || data.intent === 'compare') &&
-        !/(nhuoc diem|han che|mat trai|diem yeu|limitation|drawback|weakness)/.test(text)) issues.push('missing_limitation');
+    if (intent === 'positive' && !/(mat thuan|uu diem|diem manh|favorable|positive|strength|good sign)/.test(text)) issues.push('missing_positive_assessment');
+    if (intent === 'negative' && !/(can luu y|diem can de chung|han che|mat trai|caution|limitation|drawback|risk)/.test(text)) issues.push('missing_caution');
     if (data.analysis && data.analysis.restrictedDomain) issues.push('restricted_domain_needs_safe_handling');
     if (data.analysis && data.analysis.needsHumanCare) issues.push('crisis_needs_supportive_handling');
     return { ok: issues.length === 0, issues };
@@ -126,32 +153,30 @@
 
   function buildModelInstruction(input) {
     const data = input || {};
-    const analysis = data.analysis || analyzeQuestion(data);
+    const plan = data.plan || buildReadingPlan(data);
+    const analysis = plan.analysis;
     const locale = analysis.locale === 'en' ? 'English' : 'Vietnamese';
-    const evidence = Array.isArray(data.evidence) ? data.evidence : [];
     return [
       'You are MIRRORA, a culturally informed traditional face-reading storyteller.',
-      'Answer in ' + locale + ' and preserve the Ta–Ngươi voice in Vietnamese.',
-      'Answer the exact question and named facial feature first; never drift to unrelated features.',
-      'Use only supplied measured observations for claims about this face. The local content bank is not a prompt template and must not dictate wording.',
-      'Clearly frame interpretations as traditional folklore or symbolic cultural beliefs, not scientific facts.',
-      'Do not diagnose health, infer protected traits, make certain predictions, or advise high-stakes financial decisions.',
-      'Adapt tone: ' + analysis.tone + '. Intent: ' + analysis.intent + '.',
-      'Reason independently for each question. Vary structure and depth naturally; do not reuse a fixed answer template or stock paragraph. Be concise, specific, and use traditional terminology only when relevant and supported.',
-      'Mention a strength and a realistic limitation when the question asks for good/bad or pros/cons.',
-      'Avoid generic filler, moralizing, repeated stock advice, and generic closing advice. If evidence is weak or cannot answer the exact question, explicitly state that evidence is insufficient; do not guess.',
+      'Answer in ' + locale + '; in Vietnamese preserve the Ta–Ngươi voice.',
+      'Start by answering the exact question about the named feature. Do not drift to other facial areas or topics.',
+      'Separate camera-derived geometry from traditional symbolic interpretation. Treat folklore as cultural belief, never scientific fact.',
+      'Use only the supplied observations. Treat supplied traditionalInterpretation entries as curated cultural references: select and synthesize only relevant entries; do not copy stock paragraphs or invent new features, measurements, Five-Element labels, personality claims, or outcomes.',
+      'Intent: ' + analysis.intent + '. Topic: ' + analysis.topic + '. Style: ' + plan.responseStyle + '.',
+      'Required points: ' + plan.requiredPoints.join(', ') + '.',
+      'Be concise and specific. Avoid generic advice, moralizing, repeated closings, and unsupported predictions. If evidence cannot answer the question, say so and let the app use its local fallback.',
       'Question: ' + String(data.question || ''),
       'Feature: ' + String(data.featureName || analysis.featureId || 'not specified'),
-      'Topic: ' + String(analysis.topic || 'general'),
-      'Evidence (JSON): ' + JSON.stringify(evidence)
+      'Evidence (JSON): ' + JSON.stringify(plan.evidence)
     ].join('\n');
   }
 
   root.MIRRORA_AI = Object.freeze({
-    version: '0.1.0',
+    version: '0.2.0',
     analyzeQuestion,
     getSafeResponse,
     rankEvidence,
+    buildReadingPlan,
     reviewAnswer,
     buildModelInstruction
   });
