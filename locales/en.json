@@ -85,5 +85,10 @@
   "voice.recognitionError": "🎤 Speech recognition is unavailable or could not understand the audio. You can type your question instead.",
   "voice.stopListening": "Stop listening",
   "app.splashSubtitle": "THE MYSTIC MIRROR",
-  "app.splashLoading": "THE MIRROR IS AWAKENING"
+  "app.splashLoading": "THE MIRROR IS AWAKENING",
+  "mirror.readingRegion": "Mirror reading",
+  "mirror.spotlightOff": "Turn facial spotlight off",
+  "mirror.geometryOff": "Turn geometry overlay off",
+  "mirror.soundOn": "Turn mirror voice on",
+  "mirror.soundOff": "Turn mirror voice off"
 }
