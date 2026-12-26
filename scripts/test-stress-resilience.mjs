@@ -15,7 +15,7 @@ for (const [index, source] of scripts.entries()) {
 
 const has = (pattern, message) => assert.match(html, pattern, message);
 has(/let starting = false/, 'Startup must have a single-flight guard.');
-has(/if \(starting\) return/, 'Repeated start taps must not create overlapping startup jobs.');
+has(/if \(starting \|\| running\) return/, 'Repeated start taps must not create overlapping startup jobs.');
 has(/starting = true/, 'Startup must lock while camera/model initialization is pending.');
 has(/starting = false/, 'Startup lock must be released after startup settles.');
 has(/function stopCamera\(\)[\s\S]*?track\.stop\(\)[\s\S]*?stream = null[\s\S]*?video\.srcObject = null/,
