@@ -1225,6 +1225,25 @@ if (i18n) {
 const startBtn = $('#start');
 if (startBtn) startBtn.addEventListener('click', start);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+// Tự mở màn hình gương khi người dùng đã cấp quyền camera từ lần trước.
+// Nếu quyền còn ở trạng thái hỏi/chưa cấp, giữ màn giới thiệu để người dùng chủ động nhấn.
+window.addEventListener('load', () => {
+  setTimeout(async () => {
+    const splash = $('#brandSplash');
+    if (splash && !splash.classList.contains('hide')) return;
+    if (document.hidden || !navigator.mediaDevices?.getUserMedia || !navigator.permissions?.query) return;
+    try {
+      const cameraPermission = await navigator.permissions.query({ name: 'camera' });
+      if (cameraPermission.state === 'granted' && !starting && !running) {
+        start();
+      }
+    } catch (error) {
+      // Một số trình duyệt không hỗ trợ Permissions API cho camera; khi đó dùng nút Soi gương.
+      console.info('Không thể kiểm tra quyền camera tự động; chờ thao tác người dùng.', error);
+    }
+  }, 5400); // 4,8 giây splash + thời gian mờ dần.
+}, { once: true });
 const DEBUG = new URLSearchParams(location.search).has('debug');
 
 const video = $('#video'), mirrorEl = $('#mirror'), hintEl = $('#hint'), bubble = $('#bubble'), speechEl = $('#speech');
