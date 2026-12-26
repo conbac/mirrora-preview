@@ -130,8 +130,8 @@ const prompt = ai.buildModelInstruction({
   analysis:wealth,
   evidence:[{meaning:'traditional wealth symbolism'}]
 });
-assert.ok(prompt.includes('Answer the exact question'));
-assert.ok(prompt.includes('not scientific facts'));
+assert.ok(prompt.includes('answering the exact question'));
+assert.ok(prompt.includes('never scientific fact'));
 assert.ok(prompt.includes('chiếc mũi'));
 assert.ok(prompt.includes('Evidence (JSON)'));
 assert.ok(prompt.includes('curated cultural references'));
