@@ -1222,7 +1222,7 @@ function cancelSpeech() {
   speechRequestToken++;
   speechPendingForVoice = '';
   voicePlaybackActive = false;
-  cancelSpeech();
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
 }
 function speak(text) {
   if (!soundOn || !text) return false;
