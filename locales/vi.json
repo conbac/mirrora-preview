@@ -82,5 +82,6 @@
   "camera.openFailed": "Không mở được camera: ",
   "camera.noFace": "Gương chưa thấy rõ mặt ngươi",
   "camera.faceNotCentered": "Giữ mặt thẳng và nằm trọn trong khung hình nhé",
-  "voice.recognitionError": "🎤 Nhận diện giọng nói chưa sẵn sàng hoặc không nghe rõ. Ngươi có thể nhập câu hỏi bằng bàn phím."
+  "voice.recognitionError": "🎤 Nhận diện giọng nói chưa sẵn sàng hoặc không nghe rõ. Ngươi có thể nhập câu hỏi bằng bàn phím.",
+  "voice.stopListening": "Dừng nghe"
 }

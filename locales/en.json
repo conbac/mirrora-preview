@@ -82,5 +82,6 @@
   "camera.openFailed": "Could not open the camera: ",
   "camera.noFace": "I cannot see your face clearly yet.",
   "camera.faceNotCentered": "Keep your face straight and fully within the frame.",
-  "voice.recognitionError": "🎤 Speech recognition is unavailable or could not understand the audio. You can type your question instead."
+  "voice.recognitionError": "🎤 Speech recognition is unavailable or could not understand the audio. You can type your question instead.",
+  "voice.stopListening": "Stop listening"
 }
