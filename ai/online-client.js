@@ -35,7 +35,7 @@
     method:"POST",
     headers:{"content-type":"application/json"},
     body:JSON.stringify({
-     question:String(input.question||"").slice(0,320)+
+     question:String(input.question||"").slice(0,320)+ "\\nResponse contract: "+String(input.instruction||"").slice(0,850)+
       "\\nIntent: "+String(input.intent||"direct answer")+
       ". Answer the user's actual question using independent reasoning. Do not imitate a fixed template or reuse stock paragraphs. Use the supplied interpretation-bank entries as cultural references, synthesizing only what is relevant. For good/bad questions, give the requested favorable side or caution; for pros/cons, include both. Begin with the direct answer, then explain only relevant measured features and their traditional cultural meaning. Vary structure naturally according to the question. Never invent observations, personality, fate, dates, or outcomes. If measurements are insufficient, say so clearly so the app can use its local fallback.",
      facePart:String(input.featureName||input.featureId||"toàn bộ khuôn mặt").slice(0,100),
