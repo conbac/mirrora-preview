@@ -6,6 +6,7 @@ on:
       - "content/**"
       - "index.html"
       - "scripts/test-online-client.mjs"
+      - "scripts/test-ai-intelligence.mjs"
       - ".github/workflows/reading-quality.yml"
   push:
     branches:
@@ -30,9 +31,12 @@ jobs:
           node --check ai/reading-intelligence.js
           node --check ai/online-client.js
           node --check scripts/test-online-client.mjs
+          node --check scripts/test-ai-intelligence.mjs
       - name: Validate bilingual content JSON
         run: |
           node -e "JSON.parse(require('fs').readFileSync('content/vi.json','utf8'))"
           node -e "JSON.parse(require('fs').readFileSync('content/en.json','utf8'))"
+      - name: Run AI intent and evidence-planning tests
+        run: node scripts/test-ai-intelligence.mjs
       - name: Run online AI contract and quality tests
         run: node scripts/test-online-client.mjs
