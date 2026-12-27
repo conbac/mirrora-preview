@@ -301,38 +301,24 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--focus-ring);out
 <script src="./ai/config.js"></script>
 <script src="./ai/online-client.j(function(){
   const splash = document.getElementById('brandSplash');
-  const image = splash && splash.querySelector('img');
   if (!splash) return;
 
   let dismissed = false;
-  let holdTimer = 0;
   const dismiss = () => {
     if (dismissed) return;
     dismissed = true;
     splash.classList.add('hide');
+    // Đảm bảo lớp phủ không thể chặn thao tác ngay cả khi trình duyệt xử lý transition lỗi.
+    window.setTimeout(() => {
+      splash.style.display = 'none';
+    }, 1500);
   };
 
-  // Chỉ bắt đầu thời gian giữ ảnh sau khi ảnh thực sự tải xong và được giải mã.
-  const beginDisplay = async () => {
-    if (dismissed || splash.dataset.ready === 'true') return;
-    splash.dataset.ready = 'true';
-    if (image && image.decode) {
-      try { await image.decode(); } catch (_) { /* ảnh vẫn có thể hiển thị bằng sự kiện load */ }
-    }
-    if (dismissed) return;
-    // Giữ ảnh trọn 3,6 giây, sau đó mờ dần trong 1,35 giây.
-    holdTimer = window.setTimeout(dismiss, 3600);
-  };
-
-  if (!image || image.complete) {
-    beginDisplay();
-  } else {
-    image.addEventListener('load', beginDisplay, { once: true });
-    image.addEventListener('error', beginDisplay, { once: true });
-  }
-
-  // Dự phòng cho mạng chậm hoặc trình duyệt không phát sự kiện ảnh.
-  window.setTimeout(dismiss, 12000);
+  // Không chờ image.decode(): một số WebView/Chrome Android có thể treo Promise này.
+  // Splash giữ đủ thời gian nhận diện thương hiệu rồi tự chuyển sang màn giới thiệu.
+  window.setTimeout(dismiss, 4200);
+  // Lối thoát dự phòng nếu timer đầu bị gián đoạn bởi trình duyệt.
+  window.setTimeout(dismiss, 7000);
 })();
 </script>
 <script type="module">
