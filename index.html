@@ -308,10 +308,13 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--focus-ring);out
     if (dismissed) return;
     dismissed = true;
     splash.classList.add('hide');
-    // Đảm bảo lớp phủ không thể chặn thao tác ngay cả khi trình duyệt xử lý transition lỗi.
-    window.setTimeout(() => {
-      splash.style.display = 'none';
-    }, 1500);
+    // Ép chuyển trạng thái bằng inline style để không phụ thuộc thứ tự CSS hoặc animation.
+    splash.style.transition = 'opacity 1.25s cubic-bezier(.22,1,.36,1), visibility 1.25s ease';
+    splash.style.opacity = '0';
+    splash.style.visibility = 'hidden';
+    splash.style.pointerEvents = 'none';
+    // Gỡ hẳn lớp phủ sau khi hiệu ứng mờ hoàn tất.
+    window.setTimeout(() => { splash.style.display = 'none'; }, 1350);
   };
 
   // Không chờ image.decode(): một số WebView/Chrome Android có thể treo Promise này.
@@ -1221,15 +1224,27 @@ async function applyAppLocale(locale, persist = true) {
     }
   }
 }
+// Gắn nút Soi gương TRƯỚC mọi thao tác bất đồng bộ: lỗi/tải chậm ngôn ngữ
+// không được phép làm mất chức năng khởi động camera.
+const startBtn = $('#start');
+if (startBtn) {
+  startBtn.addEventListener('click', () => {
+    if (!starting && !running) void start().catch(error => {
+      console.error('Không thể khởi động MIRRORA:', error);
+      camError(error);
+    });
+  });
+}
 if (i18n) {
   document.querySelectorAll('[data-locale]').forEach(button => {
-    button.addEventListener('click', () => applyAppLocale(button.dataset.locale));
+    button.addEventListener('click', () => {
+      void applyAppLocale(button.dataset.locale).catch(error => console.error('Lỗi đổi ngôn ngữ:', error));
+    });
   });
-  await applyAppLocale(i18n.getSavedLocale(), false);
+  // Khởi tạo ngôn ngữ không được chặn các chức năng chính của màn hình.
+  try { await applyAppLocale(i18n.getSavedLocale(), false); }
+  catch (error) { console.error('Lỗi khởi tạo ngôn ngữ; tiếp tục với nội dung mặc định:', error); }
 }
-// Gắn nút khởi động sớm: không để lỗi khởi tạo ở các phần giao diện phía sau làm nút mất tác dụng.
-const startBtn = $('#start');
-if (startBtn) startBtn.addEventListener('click', start);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 // Tự mở màn hình gương khi người dùng đã cấp quyền camera từ lần trước.
