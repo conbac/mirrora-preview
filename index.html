@@ -8,8 +8,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <title>Thần Gương</title>
 <style>
-#brandSplash{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;z-index:99999;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#140c2b;opacity:1;visibility:visible;transition:opacity 1.2s cubic-bezier(.22,1,.36,1),visibility 1.2s ease;animation:mirroraSplashAutoExit 1.2s cubic-bezier(.22,1,.36,1) 4s forwards;pointer-events:auto}@keyframes mirroraSplashAutoExit{to{opacity:0;visibility:hidden;pointer-events:none}}
-#brandSplash img{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center center}#brandSplash .preview-mirror{width:min(62vw,340px);aspect-ratio:1;border:8px double #d8b35f;border-radius:50%;display:grid;place-items:center;color:#f0cf7a;font-size:clamp(90px,24vw,180px);text-shadow:0 0 30px #e2b75d;box-shadow:0 0 70px #b8862b,inset 0 0 50px #b8862b;background:radial-gradient(circle,#49316c 0%,#21123d 58%,#10091f 100%)}
+#brandSplash{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;z-index:99999;display:none;align-items:center;justify-content:center;overflow:hidden;background:#140c2b;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 1.1s cubic-bezier(.22,1,.36,1),visibility 1.1s ease}
+#brandSplash.show{display:flex;opacity:1;visibility:visible;pointer-events:auto}
+#brandSplash.hide{opacity:0;visibility:hidden;pointer-events:none}
+#brandSplash img{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center center}
+#skipSplash{position:absolute;z-index:5;right:16px;top:calc(env(safe-area-inset-top,0px) + 16px);border:1px solid rgba(240,207,122,.65);border-radius:24px;padding:10px 15px;background:rgba(12,9,28,.72);color:#f4d98f;font:600 14px Arial,sans-serif;cursor:pointer}#brandSplash .preview-mirror{width:min(62vw,340px);aspect-ratio:1;border:8px double #d8b35f;border-radius:50%;display:grid;place-items:center;color:#f0cf7a;font-size:clamp(90px,24vw,180px);text-shadow:0 0 30px #e2b75d;box-shadow:0 0 70px #b8862b,inset 0 0 50px #b8862b;background:radial-gradient(circle,#49316c 0%,#21123d 58%,#10091f 100%)}
 #brandSplash.hide{opacity:0;visibility:hidden;pointer-events:none}
 :root{--gold:#f0cf7a;--gold2:#b8862b;--ink:#f6efe0;--muted:#b9acd6}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -231,6 +234,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--focus-ring);out
 <body>
 <div id="brandSplash" aria-hidden="true">
   <img src="./assets/than-guong-splash.png" alt="MIRRORA — Thần Gương">
+  <button id="skipSplash" type="button" aria-label="Bỏ qua màn hình khởi động">Bỏ qua ✕</button>
 </div>
 <pre id="dbg"></pre>
 
@@ -308,20 +312,21 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--focus-ring);out
     if (dismissed) return;
     dismissed = true;
     splash.classList.add('hide');
-    // Ép chuyển trạng thái bằng inline style để không phụ thuộc thứ tự CSS hoặc animation.
-    splash.style.transition = 'opacity 1.25s cubic-bezier(.22,1,.36,1), visibility 1.25s ease';
     splash.style.opacity = '0';
     splash.style.visibility = 'hidden';
     splash.style.pointerEvents = 'none';
-    // Gỡ hẳn lớp phủ sau khi hiệu ứng mờ hoàn tất.
-    window.setTimeout(() => { splash.style.display = 'none'; }, 1350);
+    window.setTimeout(() => {
+      splash.classList.remove('show');
+      splash.style.display = 'none';
+    }, 1150);
   };
 
-  // Không chờ image.decode(): một số WebView/Chrome Android có thể treo Promise này.
-  // Splash giữ đủ thời gian nhận diện thương hiệu rồi tự chuyển sang màn giới thiệu.
-  window.setTimeout(dismiss, 4200);
-  // Lối thoát dự phòng nếu timer đầu bị gián đoạn bởi trình duyệt.
-  window.setTimeout(dismiss, 7000);
+  // Splash chỉ được bật bằng script; nếu script không chạy, giao diện chính vẫn dùng được.
+  splash.classList.add('show');
+  const skip = document.getElementById('skipSplash');
+  if (skip) skip.addEventListener('click', dismiss, { once: true });
+  window.setTimeout(dismiss, 3200);
+  window.setTimeout(dismiss, 6000);
 })();
 </script>
 <script type="module">
