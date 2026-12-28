@@ -37,12 +37,12 @@
     method:"POST",
     headers:{"content-type":"application/json"},
     body:JSON.stringify({
-     question:String(input.question||"").slice(0,320)+ "\\nResponse contract: "+String(input.instruction||"").slice(0,850)+
-      "\\nIntent: "+String(input.intent||"direct answer")+
+     question:String(input.question||"").slice(0,320)+ "\nResponse contract: "+String(input.instruction||"").slice(0,1200)+
+      "\nIntent: "+String(input.intent||"direct answer")+
       ". Think as an adaptive interpreter, not a template filler. First infer what the user is really asking, then choose the most relevant reasoning path and depth. Build a fresh answer from the evidence: connect the measured feature to its traditional cultural symbolism, explain why that detail matters to this exact question, and mention a counterpoint only when it genuinely helps. Do not force the same opening, paragraph order, or closing across questions. Avoid generic advice and repeated stock phrases. For good/bad questions answer that side directly; for pros/cons balance both; for follow-ups add a genuinely new layer instead of restating earlier material. Never invent observations, personality, fate, dates, or outcomes. If evidence is insufficient, say so clearly so the app can use its local fallback.",
      facePart:String(input.featureName||input.featureId||"toàn bộ khuôn mặt").slice(0,100),
      observation:(observation+
-      "\\n\\nBOUNDARIES: These are the only available observations about this face. They describe geometry, not personality or destiny. Independently reason from the exact question and traditional face-reading culture. Treat the supplied interpretation-bank entries as curated cultural references, selecting and synthesizing only what is relevant rather than copying stock paragraphs. Do not invent facial details, measurements, Five-Element assignments, personality traits, or predictions. If evidence is insufficient, say so explicitly.").slice(0,1400),
+      "\n\nBOUNDARIES: These are the only available observations about this face. They describe geometry, not personality or destiny. Independently reason from the exact question and traditional face-reading culture. Treat the supplied interpretation-bank entries as curated cultural references, selecting and synthesizing only what is relevant rather than copying stock paragraphs. Do not invent facial details, measurements, Five-Element assignments, personality traits, or predictions. If evidence is insufficient, say so explicitly.").slice(0,1400),
      language:input.locale==="en"?"en":"vi"
     }),
     signal:controller.signal,
