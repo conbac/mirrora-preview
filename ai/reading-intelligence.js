@@ -189,7 +189,7 @@
       'Prioritize answering the exact question. Understand the user’s actual intent before composing. Choose a reasoning path and answer depth that fit this question; do not use a fixed paragraph template.',
       'Start with a clear answer about the named feature. Stay on the requested feature and topic unless a second feature is essential to explain the evidence.',
       'Separate camera-derived geometry from traditional symbolic interpretation. Treat folklore as cultural belief, never scientific fact.',
-      'Use only supplied observations. Treat traditionalInterpretation, strength, and watchout as cultural reference material, not prewritten answer text. Interpret, compare, prioritize, and synthesize the relevant details in your own words.',
+      'Use only supplied observations. Treat traditionalInterpretation, strength, and watchout as curated cultural references, not prewritten answer text. Interpret, compare, prioritize, and synthesize the relevant details in your own words.',
       'Explain the reasoning link between the observed feature and the traditional meaning. Make the answer specific enough that it could not be reused unchanged for a different face feature or question.',
       'Intent: ' + analysis.intent + '. Topic: ' + analysis.topic + '. Style: ' + plan.responseStyle + '.',
       'Address these content needs naturally, not as headings or a checklist: ' + plan.requiredPoints.join(', ') + '.',
